@@ -1,3 +1,4 @@
+import { formatMoney } from "./money";
 import useSWR from "swr";
 import { getBaseServiceURL } from "./common";
 
@@ -93,10 +94,8 @@ export function registrationOptions(products: SuiteProduct[]): RegistrationOptio
         price:
           price.unit_amount === null
             ? null
-            : new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: price.currency.toUpperCase(),
-              }).format(price.unit_amount / 100),
+            : // In the price's own currency and digits: ¥5,000, not ¥50
+              formatMoney(price.unit_amount, price.currency, "en-US"),
       };
     })
     .sort((a, b) => a.amount - b.amount)

@@ -1,5 +1,6 @@
 "use client";
 
+import { INSTITUTION_MESSAGE, institutionOk } from "@/lib/names";
 import { Alert } from "@/components/ui/alert";
 import {
   DialogBody,
@@ -685,20 +686,24 @@ const EmailCheckSchema = z.object({
 });
 
 const SignUpSchema = z.object({
+  // One character is a whole name in some scripts (林, 健); see lib/names.ts
   fname: z
     .string()
-    .min(2, {
-      error: "Invalid given name, minimum of 2 characters",
+    .trim()
+    .min(1, {
+      error: "Please provide your given name",
     })
     .describe("User's given name // Please provide your given name"),
   lname: z
     .string()
-    .min(3, { error: "Invalid given name, minimum of 2 characters" })
+    .trim()
+    .min(1, { error: "Please provide your family name" })
     .describe("User's family name // Please provide your family name"),
   institution: z
     .string()
-    .min(3, {
-      error: "Please provide your affiliated institution",
+    .trim()
+    .refine(institutionOk, {
+      error: INSTITUTION_MESSAGE,
     })
     .describe("Affiliated institution"),
   email: z
