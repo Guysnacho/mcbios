@@ -2,10 +2,8 @@
 export const SUITE_URL =
   process.env.NEXT_PUBLIC_SUITE_URL || "https://www.conferencesuite.net";
 
-// Session proposals. When NEXT_PUBLIC_PROPOSAL_FORM_ID is set the suite form is
-// embedded; until then the interim Google Form is linked.
+// Session proposals: the suite's public form, rendered natively (needs NEXT_PUBLIC_PROPOSAL_FORM_ID).
 export const PROPOSAL_FORM_ID = process.env.NEXT_PUBLIC_PROPOSAL_FORM_ID ?? "";
-export const SESSION_PROPOSAL_URL = "https://forms.gle/VDm53L7xTU91XXRi9";
 
 /** Full suite page for a form: signed-in members see and can edit their submission here. */
 export const suiteFormUrl = (formId: string) => `${SUITE_URL}/form/${formId}`;

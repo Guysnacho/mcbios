@@ -3,15 +3,14 @@
 import {
   PROPOSAL_DEADLINE_LABEL,
   PROPOSAL_FORM_ID,
-  SESSION_PROPOSAL_URL,
   suiteFormUrl,
   SUGGESTED_TOPICS,
 } from "@/lib/site";
-import { SuiteFormEmbed } from "@/components/SuiteFormEmbed";
+import { suiteConfig } from "@/suite/config";
+import { ProposalForm } from "@/suite/ui/ProposalForm";
 import {
   AlertCircle,
   Clock,
-  ExternalLink,
   Info,
   Search,
   Send,
@@ -137,13 +136,14 @@ export function SubmitPanel() {
         <div className="text-center space-y-1">
           <h2 className="text-3xl">Submit your proposal</h2>
           <p className="max-w-xl mx-auto">
-            No account needed. Prepare your proposal summary and speaker
-            details first.
+            Prepare your proposal summary and speaker details first. You can
+            send it as a guest, or sign in to keep it with your account.
           </p>
         </div>
-        <SuiteFormEmbed
+        <ProposalForm
+          config={suiteConfig}
           formId={PROPOSAL_FORM_ID}
-          title="MCBIOS 2027 session proposal"
+          fallbackUrl={suiteFormUrl(PROPOSAL_FORM_ID)}
         />
         <p className="text-center text-sm opacity-80">
           Already submitted and need to change something?{" "}
@@ -151,7 +151,7 @@ export function SubmitPanel() {
             href={suiteFormUrl(PROPOSAL_FORM_ID)}
             target="_blank"
             rel="noopener noreferrer"
-            className="link link-primary"
+            className="link font-medium text-base-content"
           >
             Sign in on Conference Suite to edit your proposal
           </a>
@@ -165,21 +165,10 @@ export function SubmitPanel() {
     <div className="card card-border bg-base-200/80 backdrop-blur-md">
       <div className="card-body items-center text-center">
         <Send className="size-10 text-primary" />
-        <h2 className="card-title text-3xl">Ready to submit?</h2>
+        <h2 className="card-title text-3xl">Proposals open soon</h2>
         <p className="max-w-xl">
-          Proposals are submitted through a Google Form. Prepare your proposal
-          summary and speaker details before opening the form.
+          The submission form isn&apos;t available yet. Please check back soon.
         </p>
-        <div className="card-actions pt-2">
-          <a
-            href={SESSION_PROPOSAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-lg"
-          >
-            Open submission form <ExternalLink className="size-5" />
-          </a>
-        </div>
       </div>
     </div>
   );
