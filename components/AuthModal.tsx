@@ -30,6 +30,36 @@ import { useRouter } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";
 import { z } from "zod";
 
+/**
+ * Add the signed-in person to this organization (PUT /api/auth). They are signed
+ * in either way, so a failure doesn't stop the flow, but it is never silent:
+ * without the link they would be signed in with no membership here.
+ */
+async function linkToOrg(body: Record<string, unknown>, headers: Record<string, string> = {}) {
+  try {
+    const res = await fetch(`${getBaseServiceURL()}/api/auth`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const detail = (await res.json().catch(() => null)) as { message?: string } | null;
+      throw new Error(detail?.message ?? `Request failed (${res.status})`);
+    }
+    return true;
+  } catch (err) {
+    console.error("Failed to sync member to org:", err);
+    toaster.error({
+      title: "You're signed in, but we couldn't add you to this conference",
+      description:
+        err instanceof Error && err.message
+          ? `${err.message}. Sign out and sign in again to retry, or contact the organizers.`
+          : "Sign out and sign in again to retry, or contact the organizers.",
+    });
+    return false;
+  }
+}
+
 export const AuthModal = ({
   isOpen,
   setIsOpen,
@@ -90,21 +120,10 @@ export const AuthModal = ({
         trackEvent(Events.AUTH.LOGIN_ATTEMPT, { error: false });
         // If email was found in another org, sync to this org's member table
         if (emailFoundInOtherOrg) {
-          try {
-            await fetch(`${getBaseServiceURL()}/api/auth`, {
-              method: "PUT",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                org_id: process.env.NEXT_PUBLIC_ORG_ID,
-                token: data.session.access_token,
-              }),
-            });
-          } catch (err) {
-            console.error("Failed to sync member to org:", err);
-            // Don't throw - user is still logged in, just log the error
-          }
+          await linkToOrg({
+            org_id: process.env.NEXT_PUBLIC_ORG_ID,
+            token: data.session.access_token,
+          });
         }
 
         toaster.success({
@@ -151,25 +170,16 @@ export const AuthModal = ({
         } else {
           trackEvent(Events.AUTH.SIGNUP_ATTEMPT, { error: false });
           // Sync member to this org's member table
-          try {
-            await fetch(`${getBaseServiceURL()}/api/auth`, {
-              method: "PUT",
-              headers: {
-                "Content-Type": "application/json",
-                signup: "true",
-              },
-              body: JSON.stringify({
-                org_id: process.env.NEXT_PUBLIC_ORG_ID,
-                token: data.session.access_token,
-                fname,
-                lname,
-                institution,
-              }),
-            });
-          } catch (err) {
-            console.error("Failed to sync member to org:", err);
-            // Don't throw - user is still logged in, just log the error
-          }
+          await linkToOrg(
+            {
+              org_id: process.env.NEXT_PUBLIC_ORG_ID,
+              token: data.session.access_token,
+              fname,
+              lname,
+              institution,
+            },
+            { signup: "true" },
+          );
 
           toaster.success({
             title: "Welcome Back!",
@@ -329,16 +339,16 @@ export const AuthModal = ({
         setStep(1);
         if (isSignUp) {
           toaster.create({
-            title: "Email found in another organization",
+            title: "You already have a Conference Suite account",
             description:
-              "This email is registered with another Conference Suite organization. You can create an account here and link it. If you prefer, go back and use a different email.",
+              "This email has an account with another organization on Conference Suite. Add your details here and we'll link it to MCBIOS. If you prefer, go back and use a different email.",
             type: "info",
           });
         } else {
           toaster.create({
-            title: "Email found in another organization",
+            title: "You already have a Conference Suite account",
             description:
-              "You may login with the same email and password as your other Conference Suite account. If you prefer, go back and use a different email.",
+              "Sign in with the same email and password as your other Conference Suite account and we'll add you to MCBIOS. If you prefer, go back and use a different email.",
             type: "info",
           });
         }
