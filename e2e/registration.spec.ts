@@ -205,16 +205,44 @@ test.describe("guest registration", () => {
     await expect(page.getByRole("alert").filter({ hasText: "not open" })).toBeVisible();
   });
 
-  test("an email that already has an account offers sign-in without blocking", async ({ page }) => {
+  test("an email that already has an account stops a guest until they sign in", async ({ page }) => {
     await mockSuite(page, { emailStatus: 200 });
     await page.goto("/register");
-    await page.getByLabel("Email").fill("ada@example.com");
+    await fillDetails(page);
     await page.getByLabel("Institution").focus(); // blur runs the lookup
     const hint = page.getByRole("status").filter({ hasText: "already has an account" });
     await expect(hint).toBeVisible();
+    await expect(hint).not.toContainText("as a guest");
     await expectNoViolations(page);
-    await hint.getByRole("button", { name: "Sign in to register faster" }).click();
+
+    // Enter in the form never blurs the email field: the check runs again on submit
+    await page.getByRole("button", { name: "Continue to payment" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "already has an account" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Payment" })).toHaveCount(0);
+
+    await hint.getByRole("button", { name: "Sign in" }).click();
     await expect(page.getByRole("dialog", { name: "Sign in" })).toBeVisible();
+  });
+
+  test("account_exists at checkout (an account made meanwhile) goes back to sign-in, details kept", async ({ page }) => {
+    await mockSuite(page, { checkout: { status: 409, body: { message: "x", code: "account_exists" } } });
+    await page.goto("/register");
+    await fillDetails(page);
+    await page.getByRole("button", { name: "Continue to payment" }).click();
+    await page.getByRole("button", { name: /Continue to payment \(/ }).click();
+    await expect(page.getByRole("dialog", { name: "Sign in" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByLabel("Email *")).toHaveValue("ada@example.com");
+    await expect(page.getByRole("status").filter({ hasText: "already has an account" })).toBeVisible();
+  });
+
+  test("payment_pending at checkout says the transfer hasn't arrived", async ({ page }) => {
+    await mockSuite(page, { checkout: { status: 409, body: { message: "x", code: "payment_pending" } } });
+    await page.goto("/register");
+    await fillDetails(page);
+    await page.getByRole("button", { name: "Continue to payment" }).click();
+    await page.getByRole("button", { name: /Continue to payment \(/ }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "bank transfer hasn't arrived" })).toBeVisible();
   });
 });
 
