@@ -14,7 +14,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"]],
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // Chrome is the default; Firefox and WebKit (Safari's engine) run the same axe checks:
+  //   yarn test:e2e:firefox | yarn test:e2e:webkit | yarn test:e2e:cross (all three, as CI does)
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+  ],
   webServer: {
     command: `yarn dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,
