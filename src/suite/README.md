@@ -13,7 +13,7 @@ Built here first, then moved into a package (see `../../CLAUDE.md` and
 
 - `core/auth`, `core/cookie-domain`: sign-in and the shared session cookie (M1).
 - `core/forms`: generic public-form calls (`getPublicForm`, `submitForm`), shared by registration and proposals.
-- `core/registration`: registration form, prices, draft, member prefill, typed guard errors (M2).
+- `core/registration`: registration form, the tiers and add-ons catalog (`catalog.ts`: selection, pricing for display), draft, member prefill, typed guard errors (M2). Registration is tiers and add-ons: there is no role to pick.
 - `core/schedule`: public schedule fetch (ETag), filters and search, agenda conflicts, local-first agenda with 3-way merge, time zones, theme variables (M3c).
 - `react/`: `AuthProvider`, `useRegistration`, `useSchedule`, `useAgenda`, `useStableConfig`, `useMediaQuery`.
 - `ui/`: `SuiteAuth`/`AuthDialog`, `RegistrationForm`/`PaymentStatus`/`CheckoutMount`, `ProposalForm` (any public form without file fields; Bearer when signed in), `SchedulePage` (grid, agenda, dialog, print), small badges and CTAs that read the suite's state.
