@@ -185,7 +185,7 @@ test.describe("sign up", () => {
     await page.keyboard.press("Enter");
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByRole("status").filter({ hasText: "Check your email" })).toBeVisible();
-    expect(calls.signup[0]).toMatchObject({ email: "new@example.com", data: { fname: "Ada", lname: "Lovelace", role: "student", institution: "MIT" } });
+    expect(calls.signup[0]).toMatchObject({ email: "new@example.com", data: { fname: "Ada", lname: "Lovelace", institution: "MIT" } });
   });
 });
 

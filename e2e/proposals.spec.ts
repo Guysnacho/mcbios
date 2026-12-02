@@ -44,7 +44,6 @@ async function fill(page: Page) {
   await page.getByLabel("Last name").fill("Lovelace");
   await page.getByLabel("Email").fill("ada@example.com");
   await page.getByLabel("Institution").fill("Analytical Engines");
-  await page.getByLabel("Role").selectOption("professional");
   await page.getByLabel(/Session title/).fill("Weaving numbers");
   await page.getByLabel(/Summary/).fill("How the loom inspired the engine.");
 }
@@ -63,7 +62,7 @@ test.describe("the proposal form", () => {
     expect(submits[0].headers.authorization).toBeUndefined();
     expect(submits[0].body).toMatchObject({
       id: FORM_ID,
-      user_json: { email: "ada@example.com", role: "professional", institution: "Analytical Engines" },
+      user_json: { email: "ada@example.com", institution: "Analytical Engines" },
     });
     // One entry per person unless the form allows more
     await expect(page.getByRole("button", { name: "Submit another" })).toHaveCount(0);
@@ -124,7 +123,7 @@ test.describe("signed in", () => {
     await page.route("**/rest/v1/member**", (r) =>
       r.request().method() === "OPTIONS"
         ? r.fulfill({ status: 204, headers: CORS })
-        : json(r, 200, { fname: "Grace", lname: "Hopper", institution: "US Navy", role: "professional" }),
+        : json(r, 200, { fname: "Grace", lname: "Hopper", institution: "US Navy" }),
     );
     await page.goto("/");
     await page.getByRole("button", { name: "Sign in" }).click();
@@ -143,7 +142,6 @@ test.describe("signed in", () => {
     const card = page.getByTestId("signed-in-card");
     await expect(card).toContainText("Grace Hopper");
     await expect(card).toContainText("US Navy");
-    await expect(card).toContainText("Professional");
     await expect(card).toContainText("grace@example.com");
     // Nothing to edit: the suite takes the identity from the session
     await expect(page.getByLabel("First name")).toHaveCount(0);
