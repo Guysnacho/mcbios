@@ -205,7 +205,7 @@ export default function Home() {
               foster networking, collaboration, and professional development at
               every career level.
             </p>
-            <Link href="/about" className="btn btn-link">
+            <Link href="/about" className="btn btn-link text-base-content underline">
               Learn more about MCBIOS <ArrowRight className="size-4" />
             </Link>
           </div>
