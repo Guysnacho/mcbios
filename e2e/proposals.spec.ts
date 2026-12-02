@@ -112,3 +112,57 @@ test.describe("the proposal form", () => {
     await expect(page.getByRole("link", { name: "Open the form" })).toHaveAttribute("href", /\/form\/22222222/);
   });
 });
+
+test.describe("signed in", () => {
+  const USER = { id: "22222222-2222-2222-2222-222222222222", aud: "authenticated", role: "authenticated", email: "grace@example.com", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
+  const SESSION = { access_token: "member-token", token_type: "bearer", expires_in: 3600, refresh_token: "ref", user: USER };
+
+  async function signIn(page: Page) {
+    await page.route(/\/auth\/v1\/token/, (r) => json(r, 200, SESSION));
+    await page.route(/\/auth\/v1\/user/, (r) => json(r, 200, USER));
+    await page.route(/\/auth\/v1\/logout/, (r) => r.fulfill({ status: 204, headers: CORS }));
+    await page.route("**/rest/v1/member**", (r) =>
+      r.request().method() === "OPTIONS"
+        ? r.fulfill({ status: 204, headers: CORS })
+        : json(r, 200, { fname: "Grace", lname: "Hopper", institution: "US Navy", role: "professional" }),
+    );
+    await page.goto("/");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Email").fill("grace@example.com");
+    await page.keyboard.press("Enter");
+    await dialog.getByLabel("Password", { exact: true }).fill("secret1");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+
+  test("shows who they submit as in a compact read-only card, with no editable details", async ({ page }) => {
+    await mockSuite(page, { emailStatus: 200 });
+    await signIn(page);
+    await page.goto("/sessions");
+    const card = page.getByTestId("signed-in-card");
+    await expect(card).toContainText("Grace Hopper");
+    await expect(card).toContainText("US Navy");
+    await expect(card).toContainText("Professional");
+    await expect(card).toContainText("grace@example.com");
+    // Nothing to edit: the suite takes the identity from the session
+    await expect(page.getByLabel("First name")).toHaveCount(0);
+    await expect(page.getByLabel("Institution")).toHaveCount(0);
+    await expect(page.getByLabel("Role")).toHaveCount(0);
+    const results = await new AxeBuilder({ page }).include("#submit").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+
+  test("submits with the Bearer token and no guest details", async ({ page }) => {
+    const submits = await mockSuite(page, { emailStatus: 200 });
+    await signIn(page);
+    await page.goto("/sessions");
+    await page.getByLabel(/Session title/).fill("Weaving numbers");
+    await page.getByLabel(/Summary/).fill("How the loom inspired the engine.");
+    await page.getByRole("button", { name: "Submit", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "We received your submission" })).toBeFocused();
+    expect(submits).toHaveLength(1);
+    expect(submits[0].headers.authorization).toBe("Bearer member-token");
+    expect(submits[0].body.user_json).toBeUndefined();
+  });
+});
