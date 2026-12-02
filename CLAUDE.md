@@ -27,6 +27,10 @@ MCBIOS main conference site: Next.js (App Router, `--webpack`), Chakra UI v3 + T
 
 Chakra dark mode via `_dark` props, e.g. `color={{ base: "gray.800", _dark: "gray.100" }}`; brand red `#800000`/`red.700`. Page-view analytics via `PageViewTracker` + `Events` in `lib/constants.ts`. Videos/content upload still writes directly via the anon client under RLS.
 
+## Tracking work
+
+Open work is tracked as GitHub issues in the `conferencesuite` org: [SDK roadmap](https://github.com/orgs/conferencesuite/projects/1) (repo `conferencesuite/sdk`; this site's adoption items carry the `adoption` label) and [Suite todo](https://github.com/orgs/conferencesuite/projects/2) (repo `conferencesuite/suite`). Before changing a feature, search for its issue (`gh issue list -R conferencesuite/sdk --search "<words>" --state all`); when you finish, close it with a comment and the commit; when you find new work or need a decision, open an issue with a milestone and labels and add it to the project. **No personal data or customer and conference names in issues.** The full rules are in the suite's `CLAUDE.md`, "Tracking work". This repo is public: nothing private goes in a commit message either.
+
 ## Roadmap: SDK extraction
 
 Auth, registration and paid-state logic here is the source being ported into a shared SDK (first built in `../2027/src/suite/`, then extracted to a package, with this site as the second consumer). **Canonical plan: `../conf_suite/suite/docs/sdk-roadmap.md`** (milestones M0-M5; tick the checkbox when you finish one). Until M4, keep the logic here working and don't restructure it; when porting, fix the a11y gaps listed in M1 rather than copying them (links without `href`, unlabeled icon buttons, no Enter on the email step, toast-only status). Chakra is being phased out in favour of Tailwind + Ark UI, page by page, only behind passing axe/keyboard tests.
