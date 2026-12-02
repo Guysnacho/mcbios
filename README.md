@@ -18,6 +18,7 @@ yarn build                    # production build (webpack)
 |----------|---------|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUB_KEY` | Supabase project (anon key) |
 | `NEXT_PUBLIC_ORG_ID` | This conference's org id in the suite |
+| `NEXT_PUBLIC_REGISTRATION_FORM_ID` | The suite's registration form (its payment field starts checkout); the same form the `2027` site uses |
 | `NEXT_PUBLIC_APP_URL` | This site's origin (must match the org's `base_url` in the suite) |
 | `NEXT_PUBLIC_SUITE_URL` | Optional suite override (default `https://www.conferencesuite.net`, `http://localhost:3001` in dev) |
 | `NEXT_PUBLIC_COOKIE_DOMAIN` | Optional. The org's base domain (e.g. `mcbios.com`): sites on it and its subdomains (like `2027.mcbios.com`) share one sign-in. Unset = host-only cookies |
@@ -27,10 +28,10 @@ Locally, run the suite on port 3001 and use an org whose `base_url` covers `http
 
 ## How registration works
 
-- **Open/closed, prices and levels come from the suite**, not from code: `GET /api/stripe/registration-product?org_id=` returns the org's Stripe products plus its registration window. Registration is open only between the org's *registration start date* and *conference date* (set in suite Settings), with an active subscription and at least one product tagged `metadata.role`.
-- **Checkout:** `components/dashboard/PaymentHandler.tsx` creates an embedded checkout via the suite (`/api/stripe/registration-checkout`); the suite's webhook marks the member paid. `/payment/[id]` reads the session status from the suite.
-- **Paid state:** the dashboard counts a member as registered only if `fees_paid_at` falls inside the window (`lib/paid.ts`, same rule as the suite).
-- **Admin tools:** registrations list, member confirmation and "re-apply payment" (suite `/api/stripe/reconcile`); promo codes are managed in the suite's Promotions page.
+- **Open/closed, tiers, add-ons and prices come from the suite**, not from code: `GET /api/registration/catalog?org_id=` returns what is on sale (the org's own registration tiers and add-ons, with what is left) plus its registration window. Registration is open only between the org's *registration start date* and *conference date* (set in suite Settings), with an active subscription and something on sale.
+- **Checkout:** `components/dashboard/PaymentHandler.tsx` creates an embedded checkout via the suite (`/api/stripe/form-checkout`, for the registration form in `NEXT_PUBLIC_REGISTRATION_FORM_ID`); the suite's webhook records the registration. `/payment/[id]` reads the session status from the suite.
+- **Registered state:** the dashboard reads the suite's `my_membership` (registered this conference, ever registered, tier and add-ons); no dates are worked out here.
+- **Admin tools:** the registrations list (tier, state, add-ons); members, comps and offline payments, add-on manifests and promo codes are managed in the suite (Members and Promotions pages).
 - **Auth:** email-first sign-in/up through the suite (`/api/auth`), cross-org accounts are synced on login.
 
 ## Deploy

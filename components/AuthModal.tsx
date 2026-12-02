@@ -197,7 +197,6 @@ export const AuthModal = ({
             data: {
               fname,
               lname,
-              role: "student",
               institution,
               org_id: process.env.NEXT_PUBLIC_ORG_ID,
             },

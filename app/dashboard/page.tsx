@@ -4,13 +4,13 @@ import { AdminPanel } from "@/components/dashboard/admin/AdminPanel";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { MemberContent } from "@/components/dashboard/admin/MemberContent";
+import { PaymentHandler } from "@/components/dashboard/PaymentHandler";
+import { RegistrationPicker } from "@/components/RegistrationPicker";
+import { emptySelection, hasSelection, type Selection } from "@/lib/catalog";
 import {
-  PaymentHandler,
-  PaymentHandlerType,
-} from "@/components/dashboard/PaymentHandler";
-import {
-  registrationOptions,
-  useRegistrationProducts,
+  fetchCatalog,
+  registrationPhase,
+  useRegistrationCatalog,
   useRegistrationStatus,
 } from "@/lib/registration";
 import { toaster } from "@/components/ui/toaster";
@@ -23,7 +23,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { authFetcher, DUPLICATE_ROW } from "@/lib";
+import { authFetcher } from "@/lib";
 import { useUserStore, UserStore } from "@/lib/store/userStore";
 import useStore from "@/lib/store/useStore";
 import { createClient } from "@/lib/supabase/client";
@@ -37,7 +37,6 @@ import {
   Heading,
   Icon,
   Link,
-  NativeSelect,
   Stack,
   Text,
 } from "@chakra-ui/react";
@@ -48,54 +47,33 @@ import useSWR from "swr";
 
 type DashboardSection = "admin" | "content" | "profile";
 
-function deriveRole(role: string | undefined | null) {
-  switch (role) {
-    case "admin":
-      return "Admin";
-    case "professional":
-      return "Professional";
-    case "postdoctorial":
-      return "Postdoctorial";
-    case "student":
-      return "Student";
-    default:
-      return "Member";
-  }
-}
-
-function roleBadgeColor(role: string | undefined | null) {
-  switch (role) {
-    case "admin":
-      return "purple";
-    case "professional":
-      return "blue";
-    case "postdoctorial":
-      return "teal";
-    case "student":
-      return "green";
-    default:
-      return "gray";
-  }
+/**
+ * The badge next to a name: an admin is "Admin" (access); everyone else shows what they registered as (their
+ * tier, an organizer's own word), or "Member" before they have.
+ */
+function badgeFor(user: { access?: string | null; registration?: { tierName: string | null } | null } | undefined | null) {
+  if (user?.access === "admin") return { label: "Admin", color: "purple" };
+  if (user?.registration?.tierName) return { label: user.registration.tierName, color: "blue" };
+  return { label: "Member", color: "gray" };
 }
 
 export default function Page() {
   const client = createClient();
   const store = useStore(useUserStore, (store) => store);
-  const [tier, setTier] = useState<PaymentHandlerType>();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const { data, error } = useSWR("/auth/user", () => authFetcher(client), {
     onSuccess(data) {
       store?.setId(data.user!.user_id);
-      store?.setRole(data.user!.role);
+      store?.setAccess(data.user!.access);
     },
   });
 
-  const isAdmin = data?.user?.role === "admin";
+  const isAdmin = data?.user?.access === "admin";
   // Registered for the upcoming conference (payment inside the org's window)
   const isRegistered = !!data?.user?.paidThisCycle;
-  // Conference recordings stay available to anyone who has ever paid
-  const isPaid = !!data?.user?.fees_paid_at;
+  // Conference recordings stay available to anyone who has ever registered
+  const isPaid = !!data?.user?.everRegistered;
 
   const defaultSection: DashboardSection = isAdmin ? "admin" : "profile";
   const [activeSection, setActiveSection] = useState<DashboardSection>();
@@ -150,11 +128,11 @@ export default function Page() {
             </Text>
             {data?.user && (
               <Badge
-                colorPalette={roleBadgeColor(data.user.role)}
+                colorPalette={badgeFor(data.user).color}
                 size="sm"
                 mt="1"
               >
-                {deriveRole(data.user.role)}
+                {badgeFor(data.user).label}
               </Badge>
             )}
           </Box>
@@ -266,8 +244,6 @@ export default function Page() {
                 client={client}
                 data={data}
                 store={store}
-                tier={tier}
-                setTier={setTier}
               />
             </Box>
           </Flex>
@@ -300,10 +276,10 @@ export default function Page() {
                   </Text>
                   {data?.user && (
                     <Badge
-                      colorPalette={roleBadgeColor(data.user.role)}
+                      colorPalette={badgeFor(data.user).color}
                       size="sm"
                     >
-                      {deriveRole(data.user.role)}
+                      {badgeFor(data.user).label}
                     </Badge>
                   )}
                 </Box>
@@ -341,8 +317,6 @@ export default function Page() {
               client={client}
               data={data}
               store={store}
-              tier={tier}
-              setTier={setTier}
             />
           </Box>
         )}
@@ -356,29 +330,30 @@ function DashboardContent({
   client,
   data,
   store,
-  tier,
-  setTier,
 }: {
   section: DashboardSection;
   client: ReturnType<typeof createClient>;
   data: Awaited<ReturnType<typeof authFetcher>> | undefined;
   store: UserStore | undefined;
-  tier: PaymentHandlerType | undefined;
-  setTier: (tier: PaymentHandlerType | undefined) => void;
 }) {
-  // Registration levels and whether registration is open come from the suite
-  const { data: productData, isLoading: productsLoading } =
-    useRegistrationProducts();
-  const options = registrationOptions(productData?.products ?? []);
+  // What is on sale, and whether registration is open, come from the suite
+  const {
+    data: catalog,
+    isLoading: catalogLoading,
+    mutate: mutateCatalog,
+  } = useRegistrationCatalog();
   const registration = useRegistrationStatus();
+  const phase = registrationPhase(catalog);
+  const [selection, setSelection] = useState<Selection>(emptySelection());
+  const [paying, setPaying] = useState(false);
 
   return (
     <>
-      {section === "admin" && data?.user?.role === "admin" && (
+      {section === "admin" && data?.user?.access === "admin" && (
         <AdminPanel client={client} />
       )}
 
-      {section === "content" && data?.user?.fees_paid_at && (
+      {section === "content" && data?.user?.everRegistered && (
         <MemberContent videos={data?.videos} />
       )}
 
@@ -416,10 +391,10 @@ function DashboardContent({
                     {data?.user?.email}
                   </Text>
                   <Badge
-                    colorPalette={roleBadgeColor(data?.user?.role)}
+                    colorPalette={badgeFor(data?.user).color}
                     size="md"
                   >
-                    MCBIOS {deriveRole(data?.user?.role)}
+                    MCBIOS {badgeFor(data?.user).label}
                   </Badge>
                 </Box>
               </Flex>
@@ -460,71 +435,7 @@ function DashboardContent({
                 </Card.Body>
               </Card.Root>
 
-              {/* Payment Confirmation Card */}
-              <Card.Root
-                variant="outline"
-                borderColor={{ base: "gray.200", _dark: "gray.700" }}
-              >
-                <Card.Body>
-                  <Stack gap="4" textAlign="center">
-                    <Text
-                      color={{ base: "gray.600", _dark: "gray.300" }}
-                      fontSize="sm"
-                    >
-                      <Text
-                        as="span"
-                        textDecoration="underline"
-                        fontWeight="semibold"
-                      >
-                        If you have paid the required fees
-                      </Text>
-                      , notify us here so we can confirm and grant access to
-                      everything MCBIOS!
-                    </Text>
-                    <Button
-                      colorPalette="green"
-                      disabled={registration.open === false}
-                      onClick={() => {
-                        client
-                          .from("confirm_request")
-                          .insert({
-                            user_id: store?.id,
-                            org_id: process.env.NEXT_PUBLIC_ORG_ID,
-                          })
-                          .then(({ error }) => {
-                            if (error) {
-                              if (error?.code === DUPLICATE_ROW) {
-                                toaster.error({
-                                  description:
-                                    "You've already submitted a confirmation request. We'll update your access as soon as we confirm.",
-                                  duration: 6000,
-                                });
-                              } else {
-                                toaster.error({
-                                  description:
-                                    "Something went wrong while submitting your membership request - " +
-                                    error.message,
-                                  duration: 6000,
-                                });
-                                console.error(error);
-                              }
-                            } else {
-                              toaster.success({
-                                description:
-                                  "Thank you for letting us know, we'll confirm your membership status ASAP!",
-                                duration: 6000,
-                              });
-                            }
-                          });
-                      }}
-                    >
-                      My fees are paid
-                    </Button>
-                  </Stack>
-                </Card.Body>
-              </Card.Root>
-
-              {/* Tier Selection Card */}
+              {/* What to register for */}
               <Card.Root
                 variant="outline"
                 borderColor={{ base: "gray.200", _dark: "gray.700" }}
@@ -534,65 +445,59 @@ function DashboardContent({
                     fontSize="md"
                     color={{ base: "gray.900", _dark: "white" }}
                   >
-                    Select Registration Tier
+                    Choose your registration
                   </Card.Title>
                 </Card.Header>
                 <Card.Body>
                   <Flex direction="column" gap="4">
-                    {tier ? (
-                      <Button
-                        variant="outline"
-                        onClick={() => setTier(undefined)}
-                        alignSelf="flex-start"
-                      >
-                        <ChevronLeft />
-                        Select a different tier
-                      </Button>
-                    ) : (
-                      <NativeSelect.Root
-                        disabled={productsLoading || !registration.open}
-                      >
-                        <NativeSelect.Field
-                          placeholder={
-                            productsLoading
-                              ? "Loading registration levels..."
-                              : "Select a registration level"
-                          }
-                          onChange={(
-                            e: React.ChangeEvent<HTMLSelectElement>,
-                          ) => {
-                            setTier(
-                              (e.currentTarget.value ||
-                                undefined) as PaymentHandlerType,
-                            );
+                    {catalogLoading && <Text role="status">Loading registration options...</Text>}
+                    {catalog && phase.kind === "open" && !paying && (
+                      <>
+                        <RegistrationPicker
+                          catalog={catalog}
+                          selection={selection}
+                          onChange={setSelection}
+                          onApplyCode={async (code) => {
+                            const next = await fetchCatalog(code);
+                            await mutateCatalog(next, { revalidate: false });
+                            return next.codeValid === true;
                           }}
+                        />
+                        <Button
+                          colorPalette="green"
+                          alignSelf="flex-start"
+                          disabled={!selection.tierOfferId}
+                          onClick={() => setPaying(true)}
                         >
-                          {options.map((option) => (
-                            <option key={option.role} value={option.role}>
-                              {option.price
-                                ? `${option.label} | ${option.price}`
-                                : option.label}
-                            </option>
-                          ))}
-                        </NativeSelect.Field>
-                        <NativeSelect.Indicator />
-                      </NativeSelect.Root>
+                          Continue to payment
+                        </Button>
+                      </>
                     )}
                     {registration.open === false && (
-                      <Text fontSize="sm" color="gray.500" role="status">
+                      <Text fontSize="sm" color={{ base: "gray.700", _dark: "gray.300" }} role="status">
                         {registration.label}. You will be able to pay here once
                         registration opens.
                       </Text>
                     )}
-                    {tier && data?.user ? (
-                      <PaymentHandler
-                        tier={tier}
-                        userId={data.user.user_id}
-                        email={data.user.email!}
-                        fname={data.user.fname}
-                        lname={data.user.lname}
-                        institution={data.user.institution ?? undefined}
-                      />
+                    {paying && catalog && hasSelection(selection) && data?.user ? (
+                      <>
+                        <Button
+                          variant="outline"
+                          onClick={() => setPaying(false)}
+                          alignSelf="flex-start"
+                        >
+                          <ChevronLeft />
+                          Change my choice
+                        </Button>
+                        <PaymentHandler
+                          catalog={catalog}
+                          selection={selection}
+                          email={data.user.email!}
+                          fname={data.user.fname}
+                          lname={data.user.lname}
+                          institution={data.user.institution ?? undefined}
+                        />
+                      </>
                     ) : undefined}
                   </Flex>
                 </Card.Body>

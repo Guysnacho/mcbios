@@ -1,100 +1,50 @@
 "use client";
 
 import { Events, getBaseServiceURL, useAnalytics } from "@/lib";
-import { fetchRegistrationProducts, SuiteProduct } from "@/lib/registration";
+import { type Catalog, type Selection, selectionBody } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/client";
 import {
   EmbeddedCheckout,
   EmbeddedCheckoutProvider,
 } from "@stripe/react-stripe-js";
-import { loadStripe, Stripe } from "@stripe/stripe-js";
-import { useCallback, useEffect, useState } from "react";
-
-export type PaymentHandlerType =
-  | "professional"
-  | "student"
-  | "postdoctorial"
-  | "member_only_professional"
-  | "member_only_student"
-  | "member_only_postdoctorial"
-  | undefined;
+import { loadStripe } from "@stripe/stripe-js";
+import { useCallback, useMemo } from "react";
 
 export type PaymentBody = {
-  tier: PaymentHandlerType;
-  userId?: string;
+  catalog: Catalog;
+  /** What to buy: a tier offer and/or add-on offers, and an access code */
+  selection: Selection;
   email: string;
   fname?: string;
   lname?: string;
   institution?: string;
+  /** Shown when checkout can't start (a sold-out tier, a closed window, ...) */
+  onError?: (message: string) => void;
 };
 
-type Checkout = { stripe: Promise<Stripe | null>; priceId: string };
-
 /**
- * Price for a tier from the suite's registration products (one product per
- * role, `metadata.role`). Member-only tiers need a product tagged
- * `metadata.type = "membership"`; everything else is the conference price.
- */
-function findPriceId(products: SuiteProduct[], tier: NonNullable<PaymentHandlerType>) {
-  const memberOnly = tier.startsWith("member_only_");
-  const role = tier.replace("member_only_", "");
-  const product = products.find(
-    (p) =>
-      p.active &&
-      p.metadata?.role === role &&
-      (p.metadata?.type === "membership") === memberOnly,
-  );
-  const price = product?.default_price;
-  return typeof price === "string" ? price : price?.id;
-}
-
-/**
- * Embedded registration checkout. Prices and the checkout session come from the
- * Conference Suite (Stripe Connect); the suite's webhook applies the payment, so
- * this site holds no Stripe secret key and no service-role key.
+ * Embedded registration checkout. What is for sale, and the checkout session, come from the Conference
+ * Suite (Stripe Connect): the suite holds the places, checks every rule, and its webhook records the
+ * payment, so this site holds no Stripe secret key and no service-role key.
  */
 export const PaymentHandler = ({
-  tier,
+  catalog,
+  selection,
   email,
   fname,
   lname,
   institution,
+  onError,
 }: PaymentBody) => {
   const { trackEvent } = useAnalytics();
-  const [checkout, setCheckout] = useState<Checkout>();
-  const [error, setError] = useState<string>();
-
-  useEffect(() => {
-    if (!tier) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const data = await fetchRegistrationProducts();
-        const priceId = findPriceId(data.products ?? [], tier);
-        const key = data.publishableKey;
-        if (!priceId || !key || !data.stripeAccount) {
-          throw new Error(
-            data.configError
-              ? "Payments are not available right now"
-              : "No matching product found for the selected tier",
-          );
-        }
-        if (!cancelled) {
-          setCheckout({
-            stripe: loadStripe(key, { stripeAccount: data.stripeAccount }),
-            priceId,
-          });
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Unable to load payments");
-        }
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [tier]);
+  const formId = process.env.NEXT_PUBLIC_REGISTRATION_FORM_ID;
+  const stripe = useMemo(
+    () =>
+      catalog.publishableKey && catalog.stripeAccount
+        ? loadStripe(catalog.publishableKey, { stripeAccount: catalog.stripeAccount })
+        : null,
+    [catalog.publishableKey, catalog.stripeAccount],
+  );
 
   const fetchClientSecret = useCallback(async () => {
     trackEvent(Events.REGISTRATION.CHECKOUT_FORM_CREATED, undefined);
@@ -103,41 +53,54 @@ export const PaymentHandler = ({
     const { data: sessionData } = await createClient().auth.getSession();
     const token = sessionData.session?.access_token;
 
-    const res = await fetch(
-      `${getBaseServiceURL()}/api/stripe/registration-checkout`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({
-          org_id: process.env.NEXT_PUBLIC_ORG_ID,
-          price_id: checkout!.priceId,
-          email,
-          fname,
-          lname,
-          institution,
-          return_url: `${window.location.origin}/payment/{CHECKOUT_SESSION_ID}`,
-        }),
-      },
+    // The registration form's payment field: the suite's registration form is where checkout starts
+    const formRes = await fetch(
+      `${getBaseServiceURL()}/api/form?id=${formId}&org_id=${process.env.NEXT_PUBLIC_ORG_ID}`,
     );
+    const form = await formRes.json();
+    const field = (form?.schema as { id: string; type: string }[] | undefined)?.find((f) => f.type === "payment");
+    if (!formRes.ok || !field) {
+      const message = "Registration isn't set up yet. Please contact the organizers.";
+      onError?.(message);
+      throw new Error(message);
+    }
+
+    const res = await fetch(`${getBaseServiceURL()}/api/stripe/form-checkout`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        org_id: process.env.NEXT_PUBLIC_ORG_ID,
+        form_id: formId,
+        field_id: field.id,
+        is_public: true,
+        ...selectionBody(selection),
+        email,
+        fname,
+        lname,
+        institution,
+        return_url: `${window.location.origin}/payment/{CHECKOUT_SESSION_ID}`,
+      }),
+    });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.message ?? "Unable to start checkout");
+    if (!res.ok) {
+      const message = data.message ?? "Unable to start checkout";
+      onError?.(message);
+      throw new Error(message);
+    }
     return data.clientSecret as string;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkout, email, fname, lname, institution]);
+  }, [selection, email, fname, lname, institution, formId]);
 
-  if (error) return <p role="alert">{error}</p>;
-  if (!checkout) return null;
+  if (!formId) return <p role="alert">Registration isn&apos;t set up yet. Please contact the organizers.</p>;
+  if (!stripe) return <p role="alert">Payments are not available right now</p>;
 
   return (
     <div id="checkout">
-      <EmbeddedCheckoutProvider
-        stripe={checkout.stripe}
-        options={{ fetchClientSecret }}
-      >
-        <EmbeddedCheckout id={`stripe-checkout-${tier}`} />
+      <EmbeddedCheckoutProvider stripe={stripe} options={{ fetchClientSecret }}>
+        <EmbeddedCheckout id="stripe-checkout" />
       </EmbeddedCheckoutProvider>
     </div>
   );

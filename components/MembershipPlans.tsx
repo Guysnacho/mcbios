@@ -9,7 +9,8 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { registrationPrices, useRegistrationProducts } from "@/lib/registration";
+import { formatMoney } from "@/lib/money";
+import { useRegistrationCatalog } from "@/lib/registration";
 import { LuStar, LuSparkles, LuZap } from "react-icons/lu";
 
 export type MembershipTier = "professional" | "postdoc" | "student";
@@ -61,11 +62,16 @@ export const MembershipPlans = ({
   showNote = true,
   variant = "card",
 }: MembershipPlansProps) => {
-  // Prices come from the org's products in the Conference Suite
-  const { data: productData } = useRegistrationProducts();
-  const prices = registrationPrices(productData?.products ?? []);
-  const priceFor = (plan: MembershipPlan) =>
-    prices[plan.id === "postdoc" ? "postdoctorial" : plan.id] ?? "—";
+  // Prices come from the tiers the org sells in the Conference Suite: a plan card shows the cheapest
+  // offer of the tier whose name starts with the plan's ("Postdoc" matches "Postdoctoral"); "—" when the
+  // org sells no such tier
+  const { data: catalog } = useRegistrationCatalog();
+  const priceFor = (plan: MembershipPlan) => {
+    const offers =
+      catalog?.tiers.find((t) => t.name.toLowerCase().startsWith(plan.id))?.offers ?? [];
+    const cheapest = [...offers].sort((a, b) => a.amount - b.amount)[0];
+    return cheapest ? (formatMoney(cheapest.amount, cheapest.currency, "en-US") ?? "—") : "—";
+  };
 
   if (variant === "inline") {
     return (

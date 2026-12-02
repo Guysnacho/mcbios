@@ -9,14 +9,14 @@ export default function AuthListener() {
   async function hydrateUser(id: string) {
     const { data } = await client
       .from("member")
-      .select("role")
+      .select("access")
       .eq("user_id", id)
       .eq("org_id", process.env.NEXT_PUBLIC_ORG_ID)
       .maybeSingle();
 
     if (data) {
       store.setId(id);
-      store.setRole(data.role);
+      store.setAccess(data.access);
     }
   }
 
@@ -28,7 +28,7 @@ export default function AuthListener() {
         hydrateUser(session.user.id);
       } else {
         store.setId();
-        store.setRole(undefined);
+        store.setAccess(undefined);
       }
     });
 

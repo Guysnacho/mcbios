@@ -15,7 +15,6 @@ import { SupabaseClient } from "@supabase/supabase-js";
 import { ChevronLeft, Ticket, Upload, UserCheck, Users } from "lucide-react";
 import { useState } from "react";
 import Registrations from "./Registrations";
-import UserConfirm from "./UserConfirm";
 
 type AdminPanelProps = {
   client: SupabaseClient<Database>;
@@ -24,7 +23,7 @@ type AdminPanelProps = {
 type AdminSection =
   | "overview"
   | "registrations"
-  | "confirm"
+  | "members"
   | "content"
   | "coupon";
 
@@ -37,9 +36,9 @@ const adminCards = [
     color: "blue",
   },
   {
-    key: "confirm" as const,
-    title: "Member Confirmation",
-    description: "Confirm user memberships and re-apply missed registration payments",
+    key: "members" as const,
+    title: "Members",
+    description: "Access, registrations, comps and add-ons, in the Conference Suite",
     icon: UserCheck,
     color: "green",
   },
@@ -112,7 +111,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
           </Stack>
         )}
 
-        {activeSection === "confirm" && (
+        {activeSection === "members" && (
           <Card.Root
             variant="outline"
             maxW="4xl"
@@ -125,11 +124,27 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 fontSize="md"
                 color={{ base: "gray.900", _dark: "white" }}
               >
-                User Account Confirmation
+                Manage members in the Conference Suite
               </Card.Title>
             </Card.Header>
             <Card.Body>
-              <UserConfirm client={client} />
+              <Stack gap="4" align="start">
+                <Text fontSize="sm" color={{ base: "gray.600", _dark: "gray.300" }}>
+                  Who is an admin, who is registered for what (tier and add-ons),
+                  complimentary and offline registrations, and the attendee and
+                  add-on exports are managed in the Conference Suite, where
+                  payments are recorded as they happen.
+                </Text>
+                <Button asChild colorPalette="blue">
+                  <a
+                    href={`${getBaseServiceURL()}/dashboard/${process.env.NEXT_PUBLIC_ORG_ID}/members`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open Members
+                  </a>
+                </Button>
+              </Stack>
             </Card.Body>
           </Card.Root>
         )}
@@ -217,7 +232,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
           Admin Dashboard
         </Heading>
         <Text fontSize="sm" color={{ base: "gray.500", _dark: "gray.400" }}>
-          Manage registrations, memberships, content, and promotions
+          Manage registrations, members, content, and promotions
         </Text>
       </Box>
 
