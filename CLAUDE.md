@@ -24,6 +24,10 @@ Rules for `src/suite/` (so extraction is a folder move):
 5. Database-first: the suite keeps rules (registration guards, limits, paid state, invariants) in Postgres functions and triggers. `core/` calls the endpoint or RPC and maps its `{message, code}`; it does not re-implement the rule (so no new copy of `isPaidThisCycle`/window math: read `windowOpen` and `my_membership`). See the suite's `CLAUDE.md`, "Database-first". This repo makes **no database changes**: a missing rule is requested in the suite, and `src/suite/` consumes it.
 6. Accessibility ratchet: a component ships only with axe + keyboard tests passing. `e2e/a11y.spec.ts` scans every page in light and dark (dark is the default theme; light is the navbar toggle) for WCAG 2.x A/AA violations. Add new pages to its `PAGES` list. Theme colors in `globals.css` are contrast-checked (text on both base colors >= 4.5:1), so check a new color before adding it.
 
+## Tracking work
+
+Open work is tracked as GitHub issues in the `conferencesuite` org: [SDK roadmap](https://github.com/orgs/conferencesuite/projects/1) (repo `conferencesuite/sdk`) for anything in `src/suite/` or this site's adoption of it, and [Suite todo](https://github.com/orgs/conferencesuite/projects/2) (repo `conferencesuite/suite`) for suite-side work. Before changing a feature, search for its issue (`gh issue list -R conferencesuite/sdk --search "<words>" --state all`); when you finish, close it with a comment and the commit (and tick the roadmap item); when you find new work or need a decision, open an issue with a milestone and labels and add it to the project. **No personal data or customer and conference names in issues** (say "the main client site"). The full rules are in the suite's `CLAUDE.md`, "Tracking work".
+
 ## Schedule (M3c)
 
 `/schedule` is `src/suite/ui/SchedulePage.tsx` over `core/schedule/` (fetch with ETag, filters, agenda sync, time zones, theme) and `react/{useSchedule,useAgenda}`. Everything comes from the suite's `GET /api/schedule` (published sessions only, speakers without emails, plus the org's `timezone` and `theme`); admins build it in the suite dashboard. Things to keep true:
