@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn test)",
+      "Bash(yarn lint)",
+      "Bash(supabase migration list)",
+      "Bash(supabase status)",
+      "Bash(podman ps)"
+    ]
+  }
+}

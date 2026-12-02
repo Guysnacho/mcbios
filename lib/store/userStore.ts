@@ -3,19 +3,20 @@ import { persist } from "zustand/middleware";
 
 export interface UserState {
   id: string | undefined;
-  role: "admin" | "student" | "postdoctorial" | "professional" | undefined;
+  /** admin | member: a permission, not what someone registered as */
+  access: "admin" | "member" | undefined;
 }
 
 export interface UserActions {
   setId: (id?: string) => void;
-  setRole: (role: UserState["role"]) => void;
+  setAccess: (access: UserState["access"]) => void;
 }
 
 export type UserStore = UserState & UserActions;
 
 export const defaultInitState: UserState = {
   id: undefined,
-  role: undefined,
+  access: undefined,
 };
 
 export const useUserStore = create<UserStore>()(
@@ -23,7 +24,7 @@ export const useUserStore = create<UserStore>()(
     (set) => ({
       ...defaultInitState,
       setId: (id?: string) => set(() => ({ id })),
-      setRole: (role: UserState["role"]) => set(() => ({ role })),
+      setAccess: (access: UserState["access"]) => set(() => ({ access })),
     }),
     {
       name: "user",

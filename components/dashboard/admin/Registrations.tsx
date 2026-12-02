@@ -5,8 +5,8 @@ import { Box, Flex, Spinner, Table } from "@chakra-ui/react";
 import useSWR from "swr";
 
 /**
- * Everyone registered for this year's conference. Registrants (paid guests and
- * signed-in members alike) are `member` rows with this year in `attended`.
+ * Everyone registered for this year's conference (paid guests and signed-in members alike), with their
+ * tier, where it stands and their add-ons, as the suite records them.
  */
 export const Registrations = () => {
   const client = createClient();
@@ -72,7 +72,13 @@ export const Registrations = () => {
                     {user.email}
                   </Table.Cell>
                   <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
-                    {user.role}
+                    {user.tierName ?? "—"}
+                  </Table.Cell>
+                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                    {user.status}
+                  </Table.Cell>
+                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                    {user.addons.length ? user.addons.map((a) => `${a.name} × ${a.quantity}`).join(", ") : "—"}
                   </Table.Cell>
                   <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
                     {user.institution}
@@ -87,6 +93,6 @@ export const Registrations = () => {
   );
 };
 
-const columns = ["#", "Name", "Email", "Type", "Institution"];
+const columns = ["#", "Name", "Email", "Tier", "Status", "Add-ons", "Institution"];
 
 export default Registrations;

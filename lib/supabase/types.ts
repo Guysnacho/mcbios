@@ -14,6 +14,65 @@ export type Database = {
   };
   public: {
     Tables: {
+      addon: {
+        Row: {
+          active: boolean;
+          capacity: number | null;
+          category: Database["public"]["Enums"]["addon_category"];
+          created_at: string;
+          description: string;
+          eligible_tier_ids: string[] | null;
+          id: string;
+          max_per_person: number;
+          name: string;
+          org_id: string;
+          requires_registration: boolean;
+          sort: number;
+          stripe_product_id: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          active?: boolean;
+          capacity?: number | null;
+          category?: Database["public"]["Enums"]["addon_category"];
+          created_at?: string;
+          description?: string;
+          eligible_tier_ids?: string[] | null;
+          id?: string;
+          max_per_person?: number;
+          name: string;
+          org_id: string;
+          requires_registration?: boolean;
+          sort?: number;
+          stripe_product_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          active?: boolean;
+          capacity?: number | null;
+          category?: Database["public"]["Enums"]["addon_category"];
+          created_at?: string;
+          description?: string;
+          eligible_tier_ids?: string[] | null;
+          id?: string;
+          max_per_person?: number;
+          name?: string;
+          org_id?: string;
+          requires_registration?: boolean;
+          sort?: number;
+          stripe_product_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "addon_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       billing_email_log: {
         Row: {
           created_at: string;
@@ -29,32 +88,54 @@ export type Database = {
         };
         Relationships: [];
       };
-      confirm_request: {
+      checkout_hold: {
         Row: {
+          addons: Json;
           created_at: string;
-          id: number;
+          email: string | null;
+          expires_at: string;
+          id: string;
           org_id: string;
-          user_id: string;
+          session_id: string | null;
+          tier_offer_id: string | null;
+          user_id: string | null;
         };
         Insert: {
+          addons?: Json;
           created_at?: string;
-          id?: number;
-          org_id?: string;
-          user_id?: string;
+          email?: string | null;
+          expires_at: string;
+          id?: string;
+          org_id: string;
+          session_id?: string | null;
+          tier_offer_id?: string | null;
+          user_id?: string | null;
         };
         Update: {
+          addons?: Json;
           created_at?: string;
-          id?: number;
+          email?: string | null;
+          expires_at?: string;
+          id?: string;
           org_id?: string;
-          user_id?: string;
+          session_id?: string | null;
+          tier_offer_id?: string | null;
+          user_id?: string | null;
         };
         Relationships: [
           {
-            foreignKeyName: "confirm_request_user_id_org_id_fkey";
-            columns: ["user_id", "org_id"];
+            foreignKeyName: "checkout_hold_org_id_fkey";
+            columns: ["org_id"];
             isOneToOne: false;
-            referencedRelation: "member";
-            referencedColumns: ["user_id", "org_id"];
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "checkout_hold_tier_offer_id_fkey";
+            columns: ["tier_offer_id"];
+            isOneToOne: false;
+            referencedRelation: "offer";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -329,41 +410,38 @@ export type Database = {
       };
       member: {
         Row: {
+          access: Database["public"]["Enums"]["member_access"];
           attended: number[];
           created_at: string | null;
           email: string | null;
-          fees_paid_at: string | null;
           fname: string;
           institution: string;
           lname: string;
           org_id: string;
-          role: Database["public"]["Enums"]["user_role"];
           updated_at: string | null;
           user_id: string;
         };
         Insert: {
+          access?: Database["public"]["Enums"]["member_access"];
           attended?: number[];
           created_at?: string | null;
           email?: string | null;
-          fees_paid_at?: string | null;
           fname: string;
           institution?: string;
           lname: string;
           org_id: string;
-          role?: Database["public"]["Enums"]["user_role"];
           updated_at?: string | null;
           user_id: string;
         };
         Update: {
+          access?: Database["public"]["Enums"]["member_access"];
           attended?: number[];
           created_at?: string | null;
           email?: string | null;
-          fees_paid_at?: string | null;
           fname?: string;
           institution?: string;
           lname?: string;
           org_id?: string;
-          role?: Database["public"]["Enums"]["user_role"];
           updated_at?: string | null;
           user_id?: string;
         };
@@ -442,33 +520,108 @@ export type Database = {
           },
         ];
       };
+      offer: {
+        Row: {
+          active: boolean;
+          addon_id: string | null;
+          amount: number;
+          capacity: number | null;
+          created_at: string;
+          currency: string;
+          ends_at: string | null;
+          id: string;
+          label: string;
+          org_id: string;
+          sort: number;
+          starts_at: string | null;
+          stripe_price_id: string | null;
+          tier_id: string | null;
+          offer_on_sale: boolean | null;
+        };
+        ComputedFields: "offer_on_sale";
+        Insert: {
+          active?: boolean;
+          addon_id?: string | null;
+          amount: number;
+          capacity?: number | null;
+          created_at?: string;
+          currency: string;
+          ends_at?: string | null;
+          id?: string;
+          label?: string;
+          org_id: string;
+          sort?: number;
+          starts_at?: string | null;
+          stripe_price_id?: string | null;
+          tier_id?: string | null;
+        };
+        Update: {
+          active?: boolean;
+          addon_id?: string | null;
+          amount?: number;
+          capacity?: number | null;
+          created_at?: string;
+          currency?: string;
+          ends_at?: string | null;
+          id?: string;
+          label?: string;
+          org_id?: string;
+          sort?: number;
+          starts_at?: string | null;
+          stripe_price_id?: string | null;
+          tier_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "offer_addon_id_fkey";
+            columns: ["addon_id"];
+            isOneToOne: false;
+            referencedRelation: "addon";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "offer_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "offer_tier_id_fkey";
+            columns: ["tier_id"];
+            isOneToOne: false;
+            referencedRelation: "registration_tier";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       org_invite: {
         Row: {
+          access: Database["public"]["Enums"]["member_access"];
           created_at: string;
           email: string;
           fname: string | null;
           invited_by: string | null;
           lname: string | null;
           org_id: string;
-          role: Database["public"]["Enums"]["user_role"];
         };
         Insert: {
+          access?: Database["public"]["Enums"]["member_access"];
           created_at?: string;
           email: string;
           fname?: string | null;
           invited_by?: string | null;
           lname?: string | null;
           org_id: string;
-          role?: Database["public"]["Enums"]["user_role"];
         };
         Update: {
+          access?: Database["public"]["Enums"]["member_access"];
           created_at?: string;
           email?: string;
           fname?: string | null;
           invited_by?: string | null;
           lname?: string | null;
           org_id?: string;
-          role?: Database["public"]["Enums"]["user_role"];
         };
         Relationships: [
           {
@@ -595,7 +748,6 @@ export type Database = {
           institution: string;
           lname: string;
           org_id: string;
-          role: Database["public"]["Enums"]["user_role"];
         };
         Insert: {
           created_at?: string;
@@ -604,7 +756,6 @@ export type Database = {
           institution?: string;
           lname: string;
           org_id?: string;
-          role: Database["public"]["Enums"]["user_role"];
         };
         Update: {
           created_at?: string;
@@ -613,9 +764,242 @@ export type Database = {
           institution?: string;
           lname?: string;
           org_id?: string;
-          role?: Database["public"]["Enums"]["user_role"];
         };
         Relationships: [];
+      };
+      registration: {
+        Row: {
+          amount_refunded: number;
+          amount_total: number;
+          checkout_session: string | null;
+          created_at: string;
+          currency: string | null;
+          cycle: string | null;
+          fee: number | null;
+          id: string;
+          net: number | null;
+          note: string;
+          org_id: string;
+          paid_at: string | null;
+          payment_intent: string | null;
+          payment_method: string | null;
+          source: string;
+          status: Database["public"]["Enums"]["registration_status"];
+          tier_id: string | null;
+          tier_name: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          amount_refunded?: number;
+          amount_total?: number;
+          checkout_session?: string | null;
+          created_at?: string;
+          currency?: string | null;
+          cycle?: string | null;
+          fee?: number | null;
+          id?: string;
+          net?: number | null;
+          note?: string;
+          org_id: string;
+          paid_at?: string | null;
+          payment_intent?: string | null;
+          payment_method?: string | null;
+          source?: string;
+          status?: Database["public"]["Enums"]["registration_status"];
+          tier_id?: string | null;
+          tier_name?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          amount_refunded?: number;
+          amount_total?: number;
+          checkout_session?: string | null;
+          created_at?: string;
+          currency?: string | null;
+          cycle?: string | null;
+          fee?: number | null;
+          id?: string;
+          net?: number | null;
+          note?: string;
+          org_id?: string;
+          paid_at?: string | null;
+          payment_intent?: string | null;
+          payment_method?: string | null;
+          source?: string;
+          status?: Database["public"]["Enums"]["registration_status"];
+          tier_id?: string | null;
+          tier_name?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "registration_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_tier_id_fkey";
+            columns: ["tier_id"];
+            isOneToOne: false;
+            referencedRelation: "registration_tier";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_user_id_org_id_fkey";
+            columns: ["user_id", "org_id"];
+            isOneToOne: false;
+            referencedRelation: "member";
+            referencedColumns: ["user_id", "org_id"];
+          },
+        ];
+      };
+      registration_item: {
+        Row: {
+          addon_id: string | null;
+          amount: number;
+          checkout_session: string | null;
+          created_at: string;
+          currency: string | null;
+          id: string;
+          kind: string;
+          name: string;
+          offer_id: string | null;
+          org_id: string;
+          quantity: number;
+          registration_id: string;
+          status: string;
+          tier_id: string | null;
+          unit_amount: number;
+        };
+        Insert: {
+          addon_id?: string | null;
+          amount?: number;
+          checkout_session?: string | null;
+          created_at?: string;
+          currency?: string | null;
+          id?: string;
+          kind: string;
+          name?: string;
+          offer_id?: string | null;
+          org_id: string;
+          quantity?: number;
+          registration_id: string;
+          status?: string;
+          tier_id?: string | null;
+          unit_amount?: number;
+        };
+        Update: {
+          addon_id?: string | null;
+          amount?: number;
+          checkout_session?: string | null;
+          created_at?: string;
+          currency?: string | null;
+          id?: string;
+          kind?: string;
+          name?: string;
+          offer_id?: string | null;
+          org_id?: string;
+          quantity?: number;
+          registration_id?: string;
+          status?: string;
+          tier_id?: string | null;
+          unit_amount?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "registration_item_addon_id_fkey";
+            columns: ["addon_id"];
+            isOneToOne: false;
+            referencedRelation: "addon";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_item_offer_id_fkey";
+            columns: ["offer_id"];
+            isOneToOne: false;
+            referencedRelation: "offer";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_item_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_item_registration_id_fkey";
+            columns: ["registration_id"];
+            isOneToOne: false;
+            referencedRelation: "registration";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_item_tier_id_fkey";
+            columns: ["tier_id"];
+            isOneToOne: false;
+            referencedRelation: "registration_tier";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      registration_tier: {
+        Row: {
+          access_code: string | null;
+          active: boolean;
+          capacity: number | null;
+          created_at: string;
+          description: string;
+          id: string;
+          name: string;
+          org_id: string;
+          sort: number;
+          stripe_product_id: string | null;
+          updated_at: string;
+          visibility: string;
+        };
+        Insert: {
+          access_code?: string | null;
+          active?: boolean;
+          capacity?: number | null;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          name: string;
+          org_id: string;
+          sort?: number;
+          stripe_product_id?: string | null;
+          updated_at?: string;
+          visibility?: string;
+        };
+        Update: {
+          access_code?: string | null;
+          active?: boolean;
+          capacity?: number | null;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          name?: string;
+          org_id?: string;
+          sort?: number;
+          stripe_product_id?: string | null;
+          updated_at?: string;
+          visibility?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "registration_tier_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       schedule_room: {
         Row: {
@@ -926,18 +1310,19 @@ export type Database = {
       };
     };
     Functions: {
+      account_exists: { Args: { p_email: string }; Returns: boolean };
+      addon_taken: { Args: { p_addon: string }; Returns: number };
       append_current_year_to_attended: {
         Args: { target_user: string };
         Returns: {
+          access: Database["public"]["Enums"]["member_access"];
           attended: number[];
           created_at: string | null;
           email: string | null;
-          fees_paid_at: string | null;
           fname: string;
           institution: string;
           lname: string;
           org_id: string;
-          role: Database["public"]["Enums"]["user_role"];
           updated_at: string | null;
           user_id: string;
         };
@@ -948,7 +1333,28 @@ export type Database = {
           isSetofReturn: false;
         };
       };
-      account_exists: { Args: { p_email: string }; Returns: boolean };
+      apply_checkout: {
+        Args: {
+          p_amount_total?: number;
+          p_currency?: string;
+          p_email: string;
+          p_fee?: number;
+          p_fname?: string;
+          p_institution?: string;
+          p_items: Json;
+          p_lname?: string;
+          p_method?: string;
+          p_net?: number;
+          p_notify?: boolean;
+          p_org: string;
+          p_paid_at?: string;
+          p_payment_intent?: string;
+          p_session: string;
+          p_status: string;
+          p_user?: string;
+        };
+        Returns: string;
+      };
       apply_org_invites: {
         Args: { p_email: string; p_user_id: string };
         Returns: undefined;
@@ -962,35 +1368,32 @@ export type Database = {
         };
         Returns: boolean;
       };
-      apply_registration_payment: {
-        Args: {
-          p_amount?: number;
-          p_currency?: string;
-          p_email: string;
-          p_fname?: string;
-          p_institution?: string;
-          p_lname?: string;
-          p_org_id: string;
-          p_paid_at: string;
-          p_role: Database["public"]["Enums"]["user_role"];
-          p_user_id?: string;
-        };
-        Returns: {
-          member_user_id: string;
-          was_applied: boolean;
-          was_created: boolean;
-        }[];
+      attach_checkout_hold: {
+        Args: { p_hold: string; p_session: string };
+        Returns: undefined;
       };
       branding_org: { Args: { p_name: string }; Returns: string };
-      cleanup_mail_queue_logs: { Args: never; Returns: number };
-      connect_catalog: { Args: { p_account: string }; Returns: Json };
-      connect_price_info: {
-        Args: { p_account: string; p_price: string };
-        Returns: {
-          role: string;
-          usable: boolean;
-        }[];
+      catalog: { Args: { p_code?: string; p_org: string }; Returns: Json };
+      catalog_code_valid: {
+        Args: { p_code: string; p_org: string };
+        Returns: boolean;
       };
+      checkout_guard: {
+        Args: {
+          p_addons: Json;
+          p_code?: string;
+          p_email: string;
+          p_org: string;
+          p_tier_offer: string;
+          p_user: string;
+        };
+        Returns: string;
+      };
+      cleanup_mail_queue_logs: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      connect_catalog: { Args: { p_account: string }; Returns: Json };
       contrast_ratio: { Args: { p_a: string; p_b: string }; Returns: number };
       create_organization: {
         Args: { p_base_url: string; p_name: string; p_short_name: string };
@@ -1000,6 +1403,38 @@ export type Database = {
           name: string;
           short_name: string;
         }[];
+      };
+      current_cycle: { Args: { p_org: string }; Returns: string };
+      current_registration: {
+        Args: { p_email?: string; p_org: string; p_user?: string };
+        Returns: {
+          amount_refunded: number;
+          amount_total: number;
+          checkout_session: string | null;
+          created_at: string;
+          currency: string | null;
+          cycle: string | null;
+          fee: number | null;
+          id: string;
+          net: number | null;
+          note: string;
+          org_id: string;
+          paid_at: string | null;
+          payment_intent: string | null;
+          payment_method: string | null;
+          source: string;
+          status: Database["public"]["Enums"]["registration_status"];
+          tier_id: string | null;
+          tier_name: string;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "registration";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
       decrement_jsonb_int_key: {
         Args: {
@@ -1013,25 +1448,28 @@ export type Database = {
         };
         Returns: undefined;
       };
-      dequeue_and_run_email_jobs: { Args: never; Returns: undefined };
-      enqueue_email: { Args: { p_job: Json }; Returns: undefined };
+      dequeue_and_run_email_jobs: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
       email_status: {
         Args: { p_email: string; p_org: string };
         Returns: string;
       };
+      enqueue_email: { Args: { p_job: Json }; Returns: undefined };
       fetch_member_by_email_org: {
         Args: { p_email: string; p_org_id: string };
         Returns: {
+          access: Database["public"]["Enums"]["member_access"];
           authed: boolean;
           email: string;
           org_id: string;
-          role: Database["public"]["Enums"]["user_role"];
         }[];
       };
-      file_cleanup: { Args: never; Returns: undefined };
+      file_cleanup: { Args: Record<PropertyKey, never>; Returns: undefined };
       form_plan_ok: { Args: { p_form: string }; Returns: boolean };
       founding_spots: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           capacity: number;
           taken: number;
@@ -1053,8 +1491,8 @@ export type Database = {
           submission: Json;
         }[];
       };
-      get_user_id: { Args: never; Returns: string };
-      get_user_org_id: { Args: never; Returns: string };
+      get_user_id: { Args: Record<PropertyKey, never>; Returns: string };
+      get_user_org_id: { Args: Record<PropertyKey, never>; Returns: string };
       hex_luminance: { Args: { p_hex: string }; Returns: number };
       increment_jsonb_int_key: {
         Args: {
@@ -1069,22 +1507,18 @@ export type Database = {
       };
       invite_member: {
         Args: {
+          p_access: Database["public"]["Enums"]["member_access"];
           p_email: string;
           p_fname: string;
           p_lname: string;
           p_org: string;
-          p_role: Database["public"]["Enums"]["user_role"];
         };
         Returns: string;
       };
-      is_admin: { Args: never; Returns: boolean };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_org_admin: { Args: { p_org: string }; Returns: boolean };
       is_org_member: { Args: { p_org: string }; Returns: boolean };
-      is_paid_this_cycle: {
-        Args: { p_fees_paid_at: string; p_org: string };
-        Returns: boolean;
-      };
-      is_trusted_writer: { Args: never; Returns: boolean };
+      is_trusted_writer: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_valid_timezone: { Args: { p_tz: string }; Returns: boolean };
       join_org: {
         Args: {
@@ -1095,7 +1529,7 @@ export type Database = {
           p_user_id: string;
         };
         Returns: {
-          role: Database["public"]["Enums"]["user_role"];
+          access: Database["public"]["Enums"]["member_access"];
           user_id: string;
         }[];
       };
@@ -1105,38 +1539,52 @@ export type Database = {
         Args: { p_email?: string; p_org: string; p_user_id?: string };
         Returns: boolean;
       };
+      members_registration: {
+        Args: { p_org: string };
+        Returns: {
+          addons: Json;
+          amount_refunded: number;
+          amount_total: number;
+          currency: string;
+          note: string;
+          paid_at: string;
+          registration_id: string;
+          source: string;
+          status: string;
+          tier_name: string;
+          user_id: string;
+        }[];
+      };
       my_membership: {
         Args: { p_org: string };
         Returns: {
-          fees_paid_at: string;
+          access: Database["public"]["Enums"]["member_access"];
+          addons: Json;
+          ever_registered: boolean;
           paid_this_cycle: boolean;
+          registration_id: string;
           registration_open: boolean;
-          role: Database["public"]["Enums"]["user_role"];
+          registration_status: Database["public"]["Enums"]["registration_status"];
+          tier_id: string;
+          tier_name: string;
         }[];
       };
-      org_admin_seats_full: { Args: { p_org: string }; Returns: boolean };
-      org_banner_bytes: { Args: { p_org: string }; Returns: number };
       notify_payment_failed: {
         Args: { p_email: string; p_org: string };
         Returns: undefined;
       };
-      pending_payment_exists: {
-        Args: { p_email: string; p_form: string; p_user?: string };
-        Returns: boolean;
-      };
-      refund_registration_payment: {
+      offer_on_sale: {
         Args: {
-          p_email: string;
-          p_org: string;
-          p_paid_at: string;
-          p_user?: string;
+          o: Omit<
+            Database["public"]["Tables"]["offer"]["Row"],
+            Database["public"]["Tables"]["offer"]["ComputedFields"]
+          >;
         };
         Returns: boolean;
       };
-      set_submission_payment: {
-        Args: { p_org: string; p_session: string; p_status: string };
-        Returns: number;
-      };
+      offer_taken: { Args: { p_offer: string }; Returns: number };
+      org_admin_seats_full: { Args: { p_org: string }; Returns: boolean };
+      org_banner_bytes: { Args: { p_org: string }; Returns: number };
       org_forms_full: { Args: { p_org: string }; Returns: boolean };
       org_members_full: { Args: { p_org: string }; Returns: boolean };
       org_plan_ok: { Args: { p_org: string }; Returns: boolean };
@@ -1163,6 +1611,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      pending_payment_exists: {
+        Args: { p_email: string; p_form: string; p_user?: string };
+        Returns: boolean;
+      };
       price_amount_guard: {
         Args: { p_amount: number; p_check_minimum?: boolean; p_org: string };
         Returns: string;
@@ -1172,14 +1624,63 @@ export type Database = {
         Args: { p_email: string; p_job: Json; p_org: string };
         Returns: undefined;
       };
-      refresh_platform_meta: { Args: never; Returns: undefined };
+      queue_registration_receipt: {
+        Args: { p_amount?: number; p_reg: string; p_session?: string };
+        Returns: undefined;
+      };
+      record_registration: {
+        Args: {
+          p_addons?: Json;
+          p_amount?: number;
+          p_note?: string;
+          p_org: string;
+          p_status: string;
+          p_tier: string;
+          p_user: string;
+        };
+        Returns: string;
+      };
+      refresh_platform_meta: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      refund_checkout: {
+        Args: {
+          p_amount_refunded: number;
+          p_full: boolean;
+          p_org: string;
+          p_session: string;
+        };
+        Returns: string;
+      };
       registration_guard: {
         Args: { p_email?: string; p_org: string; p_user_id?: string };
         Returns: string;
       };
+      registration_holds_place: {
+        Args: { p_status: Database["public"]["Enums"]["registration_status"] };
+        Returns: boolean;
+      };
       registration_open: {
         Args: { p_on?: string; p_org: string };
         Returns: boolean;
+      };
+      registration_overview: { Args: { p_org: string }; Returns: Json };
+      release_checkout_hold: {
+        Args: { p_hold?: string; p_session?: string };
+        Returns: undefined;
+      };
+      reserve_checkout: {
+        Args: {
+          p_addons: Json;
+          p_code?: string;
+          p_email: string;
+          p_minutes?: number;
+          p_org: string;
+          p_tier_offer: string;
+          p_user: string;
+        };
+        Returns: string;
       };
       reset_registrations: { Args: { p_org: string }; Returns: undefined };
       roll_registration_year: { Args: { p_org: string }; Returns: boolean };
@@ -1227,6 +1728,20 @@ export type Database = {
         }[];
       };
       send_email: { Args: { event: Json }; Returns: Json };
+      set_registration_money: {
+        Args: {
+          p_fee: number;
+          p_method?: string;
+          p_net: number;
+          p_org: string;
+          p_session: string;
+        };
+        Returns: boolean;
+      };
+      set_submission_payment: {
+        Args: { p_org: string; p_session: string; p_status: string };
+        Returns: number;
+      };
       set_upload_storage: {
         Args: { p_bytes: number; p_org: string };
         Returns: undefined;
@@ -1251,7 +1766,16 @@ export type Database = {
         Args: { p_account: string; p_prices: Json; p_products: Json };
         Returns: undefined;
       };
+      sync_member_from_registration: {
+        Args: { p_reg: string };
+        Returns: undefined;
+      };
       theme_valid: { Args: { p_theme: Json }; Returns: boolean };
+      tier_taken: { Args: { p_tier: string }; Returns: number };
+      transaction_summary: {
+        Args: { p_cycle_only?: boolean; p_org: string };
+        Returns: Json;
+      };
       update_fname: { Args: { new_fname: string }; Returns: undefined };
       update_lname: { Args: { new_lname: string }; Returns: undefined };
       upsert_submission: {
@@ -1301,8 +1825,24 @@ export type Database = {
       };
     };
     Enums: {
+      addon_category:
+        | "excursion"
+        | "food"
+        | "transport"
+        | "workshop"
+        | "merchandise"
+        | "other";
       email_status: "pending" | "processing" | "success" | "failed";
       form_type: "abstract" | "session" | "general" | "registration";
+      member_access: "admin" | "member";
+      registration_status:
+        | "pending"
+        | "paid"
+        | "failed"
+        | "refunded"
+        | "partially_refunded"
+        | "cancelled"
+        | "comp";
       subscription_type:
         | "professional_monthly"
         | "professional_annual"
@@ -1316,7 +1856,6 @@ export type Database = {
         | "essentials_pass"
         | "professional_pass"
         | "frontier_pass";
-      user_role: "professional" | "student" | "admin" | "postdoctorial";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -1444,8 +1983,26 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      addon_category: [
+        "excursion",
+        "food",
+        "transport",
+        "workshop",
+        "merchandise",
+        "other",
+      ],
       email_status: ["pending", "processing", "success", "failed"],
       form_type: ["abstract", "session", "general", "registration"],
+      member_access: ["admin", "member"],
+      registration_status: [
+        "pending",
+        "paid",
+        "failed",
+        "refunded",
+        "partially_refunded",
+        "cancelled",
+        "comp",
+      ],
       subscription_type: [
         "professional_monthly",
         "professional_annual",
@@ -1460,7 +2017,6 @@ export const Constants = {
         "professional_pass",
         "frontier_pass",
       ],
-      user_role: ["professional", "student", "admin", "postdoctorial"],
     },
   },
 } as const;

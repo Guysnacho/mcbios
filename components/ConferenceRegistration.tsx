@@ -2,26 +2,23 @@
 
 import { Field } from "@/components/ui/field";
 import { Events, useAnalytics } from "@/lib";
-import {
-  isRegistrationOpen,
-  registrationOptions,
-  useRegistrationProducts,
-} from "@/lib/registration";
+import { RegistrationPicker } from "@/components/RegistrationPicker";
+import { emptySelection, hasSelection, type Selection } from "@/lib/catalog";
+import { fetchCatalog, registrationPhase, useRegistrationCatalog } from "@/lib/registration";
 import {
   Box,
   Button,
   Flex,
   Heading,
   Input,
-  NativeSelect,
   Separator,
   Spinner,
   Stack,
   Steps,
   Text,
 } from "@chakra-ui/react";
-import { useMemo, useState } from "react";
-import { PaymentHandler, PaymentHandlerType } from "./dashboard/PaymentHandler";
+import { useState } from "react";
+import { PaymentHandler } from "./dashboard/PaymentHandler";
 
 const DATE_FORMAT: Intl.DateTimeFormatOptions = {
   year: "numeric",
@@ -34,12 +31,13 @@ const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", DATE_FORMAT);
 
 /**
- * Conference registration. Whether it is open, and which levels exist, comes from
- * the Conference Suite: the org's registration window (Settings), subscription
- * and Stripe products. Nothing here is hardcoded per year.
+ * Conference registration. Whether it is open, which tiers and add-ons are on sale, and what is
+ * left comes from the Conference Suite: the org's registration window (Settings), subscription and
+ * catalog. Nothing here is hardcoded per year or per kind of attendee.
  */
 export const ConferenceRegistration = () => {
-  const [tier, setTier] = useState<PaymentHandlerType>();
+  const [selection, setSelection] = useState<Selection>(emptySelection());
+  const [failure, setFailure] = useState<string>();
   const [email, setEmail] = useState("");
   const [fname, setFname] = useState("");
   const [lname, setLname] = useState("");
@@ -47,17 +45,13 @@ export const ConferenceRegistration = () => {
   const [activeStep, setActiveStep] = useState(0);
   const { trackEvent } = useAnalytics();
 
-  const { data, error, isLoading } = useRegistrationProducts();
-  const options = useMemo(
-    () => registrationOptions(data?.products ?? []),
-    [data],
-  );
-  const open = isRegistrationOpen(data, options);
-  const today = new Date().toISOString().slice(0, 10);
-  const startDate = data?.registration?.startDate ?? null;
-  const endDate = data?.registration?.endDate ?? null;
-  const notYetOpen = !!startDate && today < startDate;
-  const passed = !!endDate && today > endDate;
+  const { data, error, isLoading, mutate } = useRegistrationCatalog();
+  const phase = registrationPhase(data);
+  const open = phase.kind === "open";
+  const startDate = data?.registration.startDate ?? null;
+  const endDate = data?.registration.endDate ?? null;
+  const notYetOpen = phase.kind === "opens_soon";
+  const passed = phase.kind === "closed" && !!endDate && new Date().toISOString().slice(0, 10) > endDate;
 
   const goToNext = () => setActiveStep((prev) => prev + 1);
   const goToPrevious = () => setActiveStep((prev) => prev - 1);
@@ -220,35 +214,26 @@ export const ConferenceRegistration = () => {
           </Box>
         )}
 
-        {activeStep === 1 && (
+        {activeStep === 1 && data && (
           <>
-            <Flex mx="auto" w={[null, "sm", "lg"]}>
-              <NativeSelect.Root>
-                <NativeSelect.Field
-                  placeholder="Select a registration level"
-                  value={tier ?? ""}
-                  onChange={(e) => {
-                    const selected = (e.currentTarget.value ||
-                      undefined) as PaymentHandlerType;
-                    setTier(selected);
-                    if (selected) {
-                      trackEvent(Events.REGISTRATION.TIER_SELECTED, {
-                        tier: selected,
-                      });
-                    }
-                  }}
-                >
-                  {options.map((option) => (
-                    <option key={option.role} value={option.role}>
-                      {option.price
-                        ? `${option.label} | ${option.price}`
-                        : option.label}
-                    </option>
-                  ))}
-                </NativeSelect.Field>
-                <NativeSelect.Indicator />
-              </NativeSelect.Root>
-            </Flex>
+            <Box rounded="lg" bg={{ base: "white", _dark: "black" }} p={8}>
+              <RegistrationPicker
+                catalog={data}
+                selection={selection}
+                onChange={(next) => {
+                  if (next.tierOfferId && next.tierOfferId !== selection.tierOfferId) {
+                    trackEvent(Events.REGISTRATION.TIER_SELECTED, { tier: next.tierOfferId });
+                  }
+                  setSelection(next);
+                }}
+                onApplyCode={async (code) => {
+                  // Replace the catalog in place: what was typed is not lost
+                  const next = await fetchCatalog(code);
+                  await mutate(next, { revalidate: false });
+                  return next.codeValid === true;
+                }}
+              />
+            </Box>
             <Flex justify="center" gap={2} my={5}>
               <Button
                 onClick={() => {
@@ -262,12 +247,13 @@ export const ConferenceRegistration = () => {
                 type="submit"
                 onClick={() => {
                   trackEvent(Events.REGISTRATION.TIER_STEP_SUBMITTED, {
-                    tier: tier ?? "none",
+                    tier: selection.tierOfferId ?? "none",
                   });
+                  setFailure(undefined);
                   goToNext();
                 }}
                 colorPalette="green"
-                disabled={tier === undefined}
+                disabled={!selection.tierOfferId}
               >
                 Next
               </Button>
@@ -275,23 +261,29 @@ export const ConferenceRegistration = () => {
           </>
         )}
 
-        {tier && activeStep === 2 && (
+        {data && hasSelection(selection) && activeStep === 2 && (
           <>
+            {failure && (
+              <Text role="alert" color={{ base: "red.700", _dark: "red.300" }} textAlign="center">
+                {failure}
+              </Text>
+            )}
             <PaymentHandler
-              tier={tier}
+              catalog={data}
+              selection={selection}
               email={email}
               fname={fname}
               lname={lname}
               institution={institution}
+              onError={setFailure}
             />
             <Flex justify="space-around" my={5}>
               <Button
                 onClick={() => {
                   trackEvent(Events.REGISTRATION.BACK_FROM_PAYMENT, {
-                    tier: tier ?? "none",
+                    tier: selection.tierOfferId ?? "none",
                   });
                   goToPrevious();
-                  setTier(undefined);
                 }}
                 className="mx-auto"
                 w="50%"
