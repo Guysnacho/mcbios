@@ -63,6 +63,26 @@ export function Footer() {
           Bylaws
         </a>
       </nav>
+
+      <nav>
+        <h6 className="footer-title">Built with</h6>
+        <a
+          href="https://www.conferencesuite.net"
+          target="_blank"
+          rel="noopener"
+          className="link link-hover inline-flex items-center gap-1"
+        >
+          Conference Suite <ExternalLink className="size-3.5" />
+        </a>
+        <a
+          href="https://tunjiproductions.com"
+          target="_blank"
+          rel="noopener"
+          className="link link-hover inline-flex items-center gap-1"
+        >
+          Tunji Productions <ExternalLink className="size-3.5" />
+        </a>
+      </nav>
     </footer>
   );
 }
