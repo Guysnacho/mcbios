@@ -5,7 +5,12 @@
       "Bash(yarn lint)",
       "Bash(supabase migration list)",
       "Bash(supabase status)",
-      "Bash(podman ps)"
+      "Bash(podman ps)",
+      "Bash(yarn typecheck)",
+      "Bash(yarn licenses)",
+      "Bash(yarn treeshake)",
+      "Bash(gh project item-list *)",
+      "Bash(gh project list *)"
     ]
   }
 }
