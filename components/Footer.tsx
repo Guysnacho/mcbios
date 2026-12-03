@@ -243,6 +243,33 @@ export const Footer = () => {
             &copy; {currentYear} MidSouth Computational Biology and
             Bioinformatics Society. All rights reserved.
           </Text>
+          <Text
+            fontSize="sm"
+            color="gray.500"
+            textAlign={{ base: "center", md: "right" }}
+          >
+            Registration and member tools by{" "}
+            <Link
+              href="https://www.conferencesuite.net"
+              target="_blank"
+              rel="noopener"
+              textDecoration="underline"
+              _hover={{ color: "red.700", _dark: { color: "red.400" } }}
+            >
+              Conference Suite
+            </Link>
+            , built by{" "}
+            <Link
+              href="https://tunjiproductions.com"
+              target="_blank"
+              rel="noopener"
+              textDecoration="underline"
+              _hover={{ color: "red.700", _dark: { color: "red.400" } }}
+            >
+              Tunji Productions
+            </Link>
+            .
+          </Text>
         </Flex>
       </Container>
     </Box>
