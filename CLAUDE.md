@@ -23,6 +23,10 @@ MCBIOS main conference site: Next.js (App Router, `--webpack`), Chakra UI v3 + T
 - `NEXT_PUBLIC_ORG_ID` is the org in the suite (new MCBIOS org `522ab88a-5093-43ae-bea9-313d630233d5`); `NEXT_PUBLIC_APP_URL` must match that org's `base_url` or CORS fails.
 - Server components can't import `lib/common.ts` (it pulls a client hook); inline the suite URL as `app/payment/[id]/page.tsx` does.
 
+## SDK adoption (in progress)
+
+`@conferencesuite/*` ^0.2.0 is installed; `suite.config.ts` holds the config (`NEXT_PUBLIC_ORG` = the org's short name, `MCBIOS-2027`) and `SuiteAuth` is mounted in `app/layout.tsx` next to the Chakra provider. Nothing renders from it yet. `app/suite.css` is the SDK's stylesheet only: no Tailwind preflight, utilities generated only for the SDK's own classes (`source(none)` + `@source` on `node_modules/@conferencesuite/ui/dist`), daisyUI's global base excluded; the rest of the site stays Chakra. `lib/supabase/client.ts` uses `isSingleton: false`: `@supabase/ssr` otherwise shares one browser client per page, and the SDK needs its own. Tests: `yarn test:e2e` (Playwright, suite mocked in `e2e/support/mock.ts`). Installing the SDK needs `YARN_NPM_MINIMAL_AGE_GATE=0` until the packages are older than the age gate.
+
 ## Conventions
 
 Chakra dark mode via `_dark` props, e.g. `color={{ base: "gray.800", _dark: "gray.100" }}`; brand red `#800000`/`red.700`. Page-view analytics via `PageViewTracker` + `Events` in `lib/constants.ts`. Videos/content upload still writes directly via the anon client under RLS.
