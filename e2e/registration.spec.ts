@@ -117,3 +117,35 @@ test("/payment with an unpaid session", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Back to registration" })).toHaveAttribute("href", "/events");
   await expectNoViolations(page, "main");
 });
+
+test("/forms/<id> renders a public form natively and submits it", async ({ page }) => {
+  const submits: Record<string, unknown>[] = [];
+  await mockSuite(page);
+  const FID = "99999999-2222-3333-4444-555555555555";
+  await page.route("**/api/form**", async (r) => {
+    const req = r.request();
+    if (req.method() === "OPTIONS") return r.fulfill({ status: 204, headers: CORS });
+    if (req.method() === "PATCH") {
+      submits.push(req.postDataJSON());
+      return json(r, 201, { id: "sub-1" });
+    }
+    return json(r, 200, {
+      id: FID,
+      org_id: "o",
+      type: "proposal",
+      meta: { title: "Proposal", public: true },
+      schema: [{ id: "q-title", type: "text", title: "Title", description: "", required: true }],
+    });
+  });
+  await page.goto(`/forms/${FID}`);
+  await expect(page.getByLabel("Title")).toBeVisible();
+  await expectNoViolations(page, "main");
+  await page.getByLabel("First name").fill("Ada");
+  await page.getByLabel("Last name").fill("Lovelace");
+  await page.getByLabel("Email").fill("ada@example.com");
+  await page.getByLabel("Institution").fill("Analytical Engines");
+  await page.getByLabel("Title").fill("Notes on the engine");
+  await page.getByLabel("Title").press("Enter");
+  await expect.poll(() => submits.length).toBe(1);
+  expect(submits[0]).toMatchObject({ id: FID });
+});
