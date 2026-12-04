@@ -170,12 +170,14 @@ test.describe("sign up", () => {
     await expect(dialog.locator('input[autocomplete="new-password"]')).toHaveCount(1);
     await expectNoViolations(page);
 
-    await dialog.getByLabel("Given name").fill("A");
+    // A given name is required; a one-character family name is a name (any script, any length)
+    await dialog.getByLabel("Given name").fill("");
     await dialog.getByLabel("Family name").fill("L");
     await dialog.getByLabel("Institution").fill("MIT");
     await dialog.getByLabel("Choose a password").fill("12345");
     await page.keyboard.press("Enter");
     await expect(dialog.getByLabel("Given name")).toHaveAttribute("aria-invalid", "true");
+    await expect(dialog.getByLabel("Family name")).toHaveAttribute("aria-invalid", "false");
     await expect(dialog.getByText("Password must be at least 6 characters")).toBeVisible();
     await expectNoViolations(page);
 
