@@ -14,7 +14,7 @@ const SESSION = { access_token: "tok", token_type: "bearer", expires_in: 3600, r
 
 async function mock(page: Page) {
   const json = (status: number, body: unknown) => ({ status, contentType: "application/json", headers: CORS, body: JSON.stringify(body) });
-  await page.route("**/api/org/**", (r) => r.fulfill(json(200, { id: "o", url: "https://mcbios.test", name: "MCBIOS", shortName: null })));
+  await page.route("**/api/org/**", (r) => r.fulfill(json(200, { id: "o", url: "https://mcbios.test", name: "MCBIOS", shortName: "MCBIOS", shortNameLabel: "MCBIOS", alias: false, timezone: "America/Chicago", theme: {}, currency: "usd", supabase: { url: "https://supabase.test", publishableKey: "test-publishable-key" } })));
   await page.route("**/api/auth/**", (r) => r.fulfill(json(200, { authed: true })));
   await page.route(/\/auth\/v1\/token/, (r) => r.fulfill(json(200, SESSION)));
   await page.route(/\/auth\/v1\/user/, (r) => r.fulfill(json(200, USER)));

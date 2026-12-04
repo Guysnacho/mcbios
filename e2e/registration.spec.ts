@@ -40,7 +40,7 @@ type Mock = {
 
 async function mockSuite(page: Page, m: Mock = {}) {
   const calls = { checkout: [] as { headers: Record<string, string>; body: Record<string, unknown> }[], submit: [] as { headers: Record<string, string>; body: Record<string, unknown> }[] };
-  await page.route("**/api/org/**", (r) => json(r, 200, { id: "o", url: "https://mcbios.com", name: "MCBIOS", shortName: "MCBIOS" }));
+  await page.route("**/api/org/**", (r) => json(r, 200, { id: "o", url: "https://mcbios.com", name: "MCBIOS", shortName: "MCBIOS", shortNameLabel: "MCBIOS", alias: false, timezone: "America/Chicago", theme: {}, currency: "usd", supabase: { url: "https://supabase.test", publishableKey: "test-publishable-key" } }));
   await page.route("**/api/registration/catalog**", (r) => {
     const code = new URL(r.request().url()).searchParams.get("code");
     const ok = !!code && (m.codes ?? ["SPEAK"]).some((c) => c.toLowerCase() === code.toLowerCase());
