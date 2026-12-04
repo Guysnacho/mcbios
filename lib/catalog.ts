@@ -1,8 +1,7 @@
 /**
  * Organization-defined registration tiers and add-ons, as the suite's `GET /api/registration/catalog` returns
  * them. The rules (windows, caps, codes, eligibility) are the suite's database's: nothing here decides who may
- * buy what; it shapes the answer and prices a selection for display (Stripe charges the price). Same shapes as
- * the SDK will ship.
+ * buy what; it only shapes the answer. Checkout and the picker are the SDK's `RegistrationForm`.
  */
 export type AddonCategory = "excursion" | "food" | "transport" | "workshop" | "merchandise" | "other";
 
@@ -62,53 +61,3 @@ export type Catalog = {
   tiers: CatalogTier[];
   addons: CatalogAddon[];
 };
-
-/** What someone picked: one tier offer, add-on offers with quantities, and the access code they used. */
-export type Selection = {
-  tierOfferId: string | null;
-  addons: Record<string, number>;
-  code: string;
-};
-
-export const emptySelection = (): Selection => ({ tierOfferId: null, addons: {}, code: "" });
-
-/** The lines and total of a selection, priced from the catalog. */
-export function selectionLines(catalog: Catalog | null | undefined, sel: Selection) {
-  const lines: { key: string; name: string; quantity: number; amount: number; currency: string }[] = [];
-  if (!catalog) return { lines, total: 0, currency: "" };
-  for (const tier of catalog.tiers) {
-    const offer = tier.offers.find((o) => o.id === sel.tierOfferId);
-    if (offer) {
-      lines.push({ key: offer.id, name: offer.label ? `${tier.name} · ${offer.label}` : tier.name, quantity: 1, amount: offer.amount, currency: offer.currency });
-    }
-  }
-  for (const addon of catalog.addons) {
-    for (const offer of addon.offers) {
-      const qty = sel.addons[offer.id] ?? 0;
-      if (qty > 0) {
-        lines.push({ key: offer.id, name: offer.label ? `${addon.name} · ${offer.label}` : addon.name, quantity: qty, amount: offer.amount * qty, currency: offer.currency });
-      }
-    }
-  }
-  return { lines, total: lines.reduce((s, l) => s + l.amount, 0), currency: lines[0]?.currency ?? catalog.currency };
-}
-
-/** The tier a selection is for (add-on eligibility depends on it). */
-export const selectedTierId = (catalog: Catalog | null | undefined, sel: Selection): string | null =>
-  catalog?.tiers.find((t) => t.offers.some((o) => o.id === sel.tierOfferId))?.id ?? null;
-
-/** May this tier take the add-on? (null eligibility: every tier). */
-export const addonEligible = (addon: CatalogAddon, tierId: string | null) =>
-  !addon.eligibleTierIds || (tierId !== null && addon.eligibleTierIds.includes(tierId));
-
-/** The selection as `form-checkout`'s body fields. */
-export const selectionBody = (sel: Selection) => ({
-  ...(sel.tierOfferId ? { tier_offer_id: sel.tierOfferId } : {}),
-  addons: Object.entries(sel.addons)
-    .filter(([, q]) => q > 0)
-    .map(([offer_id, quantity]) => ({ offer_id, quantity })),
-  ...(sel.code.trim() ? { code: sel.code.trim() } : {}),
-});
-
-/** The tier of a selection, or "nothing" so a caller can tell an empty cart from a chosen one. */
-export const hasSelection = (sel: Selection) => !!sel.tierOfferId || Object.values(sel.addons).some((q) => q > 0);

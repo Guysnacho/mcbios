@@ -4,16 +4,8 @@ import { AdminPanel } from "@/components/dashboard/admin/AdminPanel";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { MemberContent } from "@/components/dashboard/admin/MemberContent";
-import { PaymentHandler } from "@/components/dashboard/PaymentHandler";
-import { RegistrationPicker } from "@/components/RegistrationPicker";
-import { emptySelection, hasSelection, type Selection } from "@/lib/catalog";
-import {
-  fetchCatalog,
-  registrationPhase,
-  useRegistrationCatalog,
-  useRegistrationStatus,
-} from "@/lib/registration";
-import { toaster } from "@/components/ui/toaster";
+import { suiteConfig } from "@/suite.config";
+import { RegistrationForm } from "@conferencesuite/ui";
 import { Avatar } from "@/components/ui/avatar";
 import {
   DrawerRoot,
@@ -336,17 +328,6 @@ function DashboardContent({
   data: Awaited<ReturnType<typeof authFetcher>> | undefined;
   store: UserStore | undefined;
 }) {
-  // What is on sale, and whether registration is open, come from the suite
-  const {
-    data: catalog,
-    isLoading: catalogLoading,
-    mutate: mutateCatalog,
-  } = useRegistrationCatalog();
-  const registration = useRegistrationStatus();
-  const phase = registrationPhase(catalog);
-  const [selection, setSelection] = useState<Selection>(emptySelection());
-  const [paying, setPaying] = useState(false);
-
   return (
     <>
       {section === "admin" && data?.user?.access === "admin" && (
@@ -450,55 +431,7 @@ function DashboardContent({
                 </Card.Header>
                 <Card.Body>
                   <Flex direction="column" gap="4">
-                    {catalogLoading && <Text role="status">Loading registration options...</Text>}
-                    {catalog && phase.kind === "open" && !paying && (
-                      <>
-                        <RegistrationPicker
-                          catalog={catalog}
-                          selection={selection}
-                          onChange={setSelection}
-                          onApplyCode={async (code) => {
-                            const next = await fetchCatalog(code);
-                            await mutateCatalog(next, { revalidate: false });
-                            return next.codeValid === true;
-                          }}
-                        />
-                        <Button
-                          colorPalette="green"
-                          alignSelf="flex-start"
-                          disabled={!selection.tierOfferId}
-                          onClick={() => setPaying(true)}
-                        >
-                          Continue to payment
-                        </Button>
-                      </>
-                    )}
-                    {registration.open === false && (
-                      <Text fontSize="sm" color={{ base: "gray.700", _dark: "gray.300" }} role="status">
-                        {registration.label}. You will be able to pay here once
-                        registration opens.
-                      </Text>
-                    )}
-                    {paying && catalog && hasSelection(selection) && data?.user ? (
-                      <>
-                        <Button
-                          variant="outline"
-                          onClick={() => setPaying(false)}
-                          alignSelf="flex-start"
-                        >
-                          <ChevronLeft />
-                          Change my choice
-                        </Button>
-                        <PaymentHandler
-                          catalog={catalog}
-                          selection={selection}
-                          email={data.user.email!}
-                          fname={data.user.fname}
-                          lname={data.user.lname}
-                          institution={data.user.institution ?? undefined}
-                        />
-                      </>
-                    ) : undefined}
+                    <RegistrationForm config={suiteConfig} returnPath="/payment" />
                   </Flex>
                 </Card.Body>
               </Card.Root>

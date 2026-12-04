@@ -26,6 +26,7 @@ export default defineConfig({
     // Placeholders so the pages render without a .env.local (CI); the real values win when set.
     env: {
       NEXT_PUBLIC_ORG: "example",
+      NEXT_PUBLIC_REGISTRATION_FORM_ID: "11111111-2222-3333-4444-555555555555",
       NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://supabase.test",
       NEXT_PUBLIC_SUPABASE_PUB_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUB_KEY ?? "test-publishable-key",
       NEXT_PUBLIC_ORG_ID: process.env.NEXT_PUBLIC_ORG_ID ?? "00000000-0000-4000-8000-0000000000aa",
