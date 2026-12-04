@@ -1,8 +1,7 @@
 import { Countdown } from "@/components/Countdown";
 import { KEY_DATES } from "@/lib/site";
-import { suiteConfig } from "@/suite/config";
-import { ScheduleBadge } from "@/suite/ui/ScheduleBadge";
-import { RegistrationBadge, RegistrationCta, RegistrationDate } from "@/suite/ui/RegistrationCta";
+import { suiteConfig } from "@/suite.config";
+import { RegistrationBadge, RegistrationCta, RegistrationDate, ScheduleBadge } from "@conferencesuite/ui";
 import {
   ArrowRight,
   Award,

@@ -1,8 +1,8 @@
 import { Footer } from "@/components/Footer";
 import { HelixBackground } from "@/components/HelixBackground";
 import { Navbar } from "@/components/Navbar";
-import { suiteConfig } from "@/suite/config";
-import { SuiteAuth } from "@/suite/ui/SuiteAuth";
+import { suiteConfig } from "@/suite.config";
+import { SuiteAuth } from "@conferencesuite/ui";
 import type { Metadata } from "next";
 import { Amiko, Bacasime_Antique } from "next/font/google";
 import "./globals.css";

@@ -1,5 +1,5 @@
-import { suiteConfig } from "@/suite/config";
-import { RegistrationForm } from "@/suite/ui/RegistrationForm";
+import { suiteConfig } from "@/suite.config";
+import { RegistrationForm } from "@conferencesuite/ui";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Registration" };

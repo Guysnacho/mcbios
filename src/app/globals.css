@@ -114,3 +114,6 @@
 @media print {
   body { background: #fff !important; }
 }
+
+/* The SDK's components carry Tailwind and daisyUI class names: scan them */
+@source "../../node_modules/@conferencesuite/ui/dist";

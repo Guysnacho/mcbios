@@ -6,8 +6,8 @@ import {
   suiteFormUrl,
   SUGGESTED_TOPICS,
 } from "@/lib/site";
-import { suiteConfig } from "@/suite/config";
-import { ProposalForm } from "@/suite/ui/ProposalForm";
+import { suiteConfig } from "@/suite.config";
+import { ProposalForm } from "@conferencesuite/ui";
 import {
   AlertCircle,
   Clock,
