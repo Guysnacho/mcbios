@@ -104,11 +104,11 @@ test.describe("the proposal form", () => {
     await expect(page.getByLabel(/Session title/)).toHaveValue("");
   });
 
-  test("a form with a file field opens on the suite instead of failing", async ({ page }) => {
+  test("a form with a file field renders a native file input on a public form", async ({ page }) => {
     await mockSuite(page, { schema: [...FIELDS, { id: "q-file", type: "dropzone", title: "Slides", description: "", required: false }] });
     await page.goto("/sessions");
-    await expect(page.getByText("takes file uploads")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Open the form" })).toHaveAttribute("href", /\/form\/22222222/);
+    await expect(page.getByLabel("Slides")).toBeVisible();
+    await expect(page.getByText("takes file uploads")).toHaveCount(0);
   });
 });
 

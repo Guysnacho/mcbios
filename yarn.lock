@@ -278,42 +278,43 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@conferencesuite/core@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@conferencesuite/core@npm:0.2.0"
+"@conferencesuite/core@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@conferencesuite/core@npm:0.4.0"
   dependencies:
     "@supabase/ssr": "npm:0.12.7"
     "@supabase/supabase-js": "npm:2.119.2"
     zod: "npm:^4.6.7"
-  checksum: 10c0/df3e08c120fa5c86c3fb65c2894a3cd3094bcff1bf3e48bf6dd536412b9a702816477996e1f330e208276349e2c3b947fd659c1471056e852fc5a48e1ed257de
+  checksum: 10c0/cad9a00974d2240be490edad015a7cc3ebf28b4cd71f138ff950d4b0870e0df54cb15badb14922526834f40f9b74036cd21087edc286cdd81dc3965d550914dd
   languageName: node
   linkType: hard
 
-"@conferencesuite/react@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@conferencesuite/react@npm:0.2.0"
+"@conferencesuite/react@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@conferencesuite/react@npm:0.4.0"
   dependencies:
-    "@conferencesuite/core": "npm:^0.2.0"
+    "@conferencesuite/core": "npm:^0.4.0"
   peerDependencies:
     "@supabase/supabase-js": ^2.119.2
     react: ^19
-  checksum: 10c0/2a25785bb21a302786cee691a99c773f863cd579bc45aa90d5d3eccb5b4a6cc022ebd861177e58a0cb61236348d116a23c701f86cae508213e8ede6f38a3cc61
+  checksum: 10c0/eaaca9cc9f59e5083b3c6e7a7db6d0bfb32277011338eeeb50428617ea9e6dacf9a12c7d3a679858bb0231fe7746f1fee69c04738f964e1cc89c19a95a6be142
   languageName: node
   linkType: hard
 
-"@conferencesuite/ui@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@conferencesuite/ui@npm:0.2.0"
+"@conferencesuite/ui@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@conferencesuite/ui@npm:0.4.0"
   dependencies:
-    "@conferencesuite/core": "npm:^0.2.0"
-    "@conferencesuite/react": "npm:^0.2.0"
+    "@conferencesuite/core": "npm:^0.4.0"
+    "@conferencesuite/react": "npm:^0.4.0"
   peerDependencies:
     "@ark-ui/react": ^5
     "@stripe/stripe-js": ^5
+    "@supabase/supabase-js": ^2.119.2
     lucide-react: ">=0.400"
     react: ^19
     react-dom: ^19
-  checksum: 10c0/449e137612b1304bc73a89287dadb27651469429fe84e5eeb9ed77d0c3a9cc5153c859668cd4166b93fbca5867d5ac24014a97b1f3a1c2672c99578b602339be
+  checksum: 10c0/3a5a3e06173514b9e3edb370a7cbca7637947436d4487337d217bd6cca912441a00d0eea8320dd557dbda9045f7c60d9552fee12ecede03a1cdce94ec8915b3c
   languageName: node
   linkType: hard
 
@@ -4851,9 +4852,9 @@ __metadata:
   dependencies:
     "@ark-ui/react": "npm:^5.40.0"
     "@axe-core/playwright": "npm:^4.14.0"
-    "@conferencesuite/core": "npm:^0.2.0"
-    "@conferencesuite/react": "npm:^0.2.0"
-    "@conferencesuite/ui": "npm:^0.2.0"
+    "@conferencesuite/core": "npm:^0.4.0"
+    "@conferencesuite/react": "npm:^0.4.0"
+    "@conferencesuite/ui": "npm:^0.4.0"
     "@playwright/test": "npm:^1.65.1"
     "@stripe/stripe-js": "npm:5.2.0"
     "@supabase/supabase-js": "npm:2.119.2"
