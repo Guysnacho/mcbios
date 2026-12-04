@@ -1,6 +1,6 @@
 import { getBaseServiceURL } from "@/lib";
 import { Database } from "@/lib/supabase/types";
-import { useOrgId } from "@/lib/useOrgId";
+import { suiteConfig } from "@/suite.config";
 import {
   Box,
   Button,
@@ -60,7 +60,6 @@ const adminCards = [
 ];
 
 export function AdminPanel({ client }: AdminPanelProps) {
-  const orgId = useOrgId();
   const [activeSection, setActiveSection] = useState<AdminSection>("overview");
 
   if (activeSection !== "overview") {
@@ -139,7 +138,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 </Text>
                 <Button asChild colorPalette="blue">
                   <a
-                    href={`${getBaseServiceURL()}/dashboard/${orgId}/members`}
+                    href={`${getBaseServiceURL()}/dashboard/${suiteConfig.org}/members`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -176,7 +175,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 </Text>
                 <Button asChild colorPalette="blue">
                   <a
-                    href={`${getBaseServiceURL()}/dashboard/${orgId}/videos`}
+                    href={`${getBaseServiceURL()}/dashboard/${suiteConfig.org}/videos`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -212,7 +211,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 </Text>
                 <Button asChild colorPalette="blue">
                   <a
-                    href={`${getBaseServiceURL()}/dashboard/${orgId}/promotions`}
+                    href={`${getBaseServiceURL()}/dashboard/${suiteConfig.org}/promotions`}
                     target="_blank"
                     rel="noreferrer"
                   >
