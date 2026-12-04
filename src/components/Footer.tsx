@@ -30,7 +30,7 @@ export function Footer() {
       </aside>
 
       <nav>
-        <h6 className="footer-title">Conference</h6>
+        <h2 className="footer-title">Conference</h2>
         <Link href="/" className="link link-hover">
           Home
         </Link>
@@ -45,7 +45,7 @@ export function Footer() {
       </nav>
 
       <nav>
-        <h6 className="footer-title">Society</h6>
+        <h2 className="footer-title">Society</h2>
         <a
           href={MAIN_SITE_URL}
           target="_blank"
@@ -65,7 +65,7 @@ export function Footer() {
       </nav>
 
       <nav>
-        <h6 className="footer-title">Built with</h6>
+        <h2 className="footer-title">Built with</h2>
         <a
           href="https://www.conferencesuite.net"
           target="_blank"
