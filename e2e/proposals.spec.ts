@@ -15,7 +15,7 @@ type Mock = { schema?: unknown[]; allowMultiple?: boolean; emailStatus?: number;
 
 async function mockSuite(page: Page, m: Mock = {}) {
   const submits: { headers: Record<string, string>; body: Record<string, unknown> }[] = [];
-  await page.route("**/api/org/**", (r) => json(r, 200, { id: "o", url: "https://mcbios.com", name: "MCBIOS", shortName: "MCBIOS" }));
+  await page.route("**/api/org/**", (r) => json(r, 200, { id: "o", url: "https://mcbios.com", name: "MCBIOS", shortName: "MCBIOS", shortNameLabel: "MCBIOS", alias: false, timezone: "America/Chicago", theme: {}, currency: "usd", supabase: { url: "https://supabase.test", publishableKey: "test-publishable-key" } }));
   await page.route("**/api/form**", async (r) => {
     const req = r.request();
     if (req.method() === "OPTIONS") return r.fulfill({ status: 204, headers: CORS });

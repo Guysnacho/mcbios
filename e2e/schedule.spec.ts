@@ -5,7 +5,7 @@ const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers
 const json = (route: Route, status: number, body: unknown = {}, headers: Record<string, string> = {}) =>
   route.fulfill({ status, contentType: "application/json", headers: { ...CORS, ...headers }, body: JSON.stringify(body) });
 
-const TEST_ORG = process.env.NEXT_PUBLIC_ORG_ID ?? ""; // set by playwright.config.ts (from .env.local, or a fixed id)
+const TEST_ORG = (process.env.NEXT_PUBLIC_ORG ?? "").toLowerCase(); // set by playwright.config.ts (from .env.local, or a fixed id)
 const R1 = "aaaaaaaa-0000-4000-8000-000000000001";
 const R2 = "aaaaaaaa-0000-4000-8000-000000000002";
 const T1 = "bbbbbbbb-0000-4000-8000-000000000001";
@@ -36,7 +36,7 @@ type Mock = { schedule?: unknown; status?: number; me?: { ids: string[] } };
 
 async function mockSuite(page: Page, m: Mock = {}) {
   const calls = { put: [] as { headers: Record<string, string>; body: { session_ids: string[] } }[], get: [] as string[] };
-  await page.route(/\/api\/org\//, (r) => json(r, 200, { id: "o", url: "https://mcbios.com", name: "MCBIOS", shortName: "MCBIOS" }));
+  await page.route(/\/api\/org\//, (r) => json(r, 200, { id: "o", url: "https://mcbios.com", name: "MCBIOS", shortName: "MCBIOS", shortNameLabel: "MCBIOS", alias: false, timezone: "America/Chicago", theme: {}, currency: "usd", supabase: { url: "https://supabase.test", publishableKey: "test-publishable-key" } }));
   await page.route(/\/api\/schedule(\?|$)/, (r) => {
     if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: CORS });
     if (m.status && m.status !== 200) return json(r, m.status, { message: "This schedule isn't available", code: "plan_inactive" });
@@ -238,8 +238,8 @@ test.describe("states, theme, time zones, print", () => {
   test("calendar links use the suite's feeds", async ({ page }) => {
     await mockSuite(page);
     await page.goto("/schedule");
-    await expect(page.getByRole("link", { name: "Subscribe to the full schedule in your calendar" })).toHaveAttribute("href", /^webcal:\/\/.*\/api\/schedule\/ical\?org_id=/);
-    await expect(page.getByRole("link", { name: "Download the full schedule (.ics)" })).toHaveAttribute("href", /^https?:\/\/.*\/api\/schedule\/ical\?org_id=/);
+    await expect(page.getByRole("link", { name: "Subscribe to the full schedule in your calendar" })).toHaveAttribute("href", /^webcal:\/\/.*\/api\/schedule\/ical\?org=MCBIOS$/);
+    await expect(page.getByRole("link", { name: "Download the full schedule (.ics)" })).toHaveAttribute("href", /^https?:\/\/.*\/api\/schedule\/ical\?org=MCBIOS$/);
     await expect(page.getByRole("link", { name: "Subscribe to my schedule in your calendar" })).toHaveCount(0); // signed out
   });
 
