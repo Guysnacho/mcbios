@@ -3,6 +3,7 @@
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { DnaHelix } from "@/components/svg/DnaHelix";
 import { Events, useAnalytics } from "@/lib";
+import { useOrgId } from "@/lib/useOrgId";
 import {
   Box,
   Button,
@@ -41,7 +42,8 @@ export default function Page({
   const orgId = params.org_id as string | undefined;
   // The MCBIOS org_id. When a confirmed user's org matches this we route them
   // to the MCBIOS membership dashboard; otherwise we fall back to the home page.
-  const isMcbiosOrg = orgId === process.env.NEXT_PUBLIC_ORG_ID!;
+  const suiteOrgId = useOrgId();
+  const isMcbiosOrg = !!orgId && orgId === suiteOrgId;
   const { trackEvent } = useAnalytics();
 
   useEffect(() => {

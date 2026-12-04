@@ -17,7 +17,7 @@ yarn build                    # production build (webpack)
 | Variable | Purpose |
 |----------|---------|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUB_KEY` | Supabase project (anon key) |
-| `NEXT_PUBLIC_ORG_ID` | This conference's org id in the suite |
+| `NEXT_PUBLIC_ORG` | This conference's short name in the suite (Settings > Short name); the SDK looks up the org id from it |
 | `NEXT_PUBLIC_REGISTRATION_FORM_ID` | The suite's registration form (its payment field starts checkout); the same form the `2027` site uses |
 | `NEXT_PUBLIC_APP_URL` | This site's origin (must match the org's `base_url` in the suite) |
 | `NEXT_PUBLIC_SUITE_URL` | Optional suite override (default `https://www.conferencesuite.net`, `http://localhost:3001` in dev) |

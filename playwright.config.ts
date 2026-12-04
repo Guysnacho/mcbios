@@ -29,7 +29,6 @@ export default defineConfig({
       NEXT_PUBLIC_REGISTRATION_FORM_ID: "11111111-2222-3333-4444-555555555555",
       NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://supabase.test",
       NEXT_PUBLIC_SUPABASE_PUB_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUB_KEY ?? "test-publishable-key",
-      NEXT_PUBLIC_ORG_ID: process.env.NEXT_PUBLIC_ORG_ID ?? "00000000-0000-4000-8000-0000000000aa",
       NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3150",
     },
     timeout: 180_000,

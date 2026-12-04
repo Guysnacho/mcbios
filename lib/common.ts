@@ -1,3 +1,4 @@
+import { suiteConfig } from "@/suite.config";
 import { useAptabase } from "@aptabase/react";
 
 export const useAnalytics = () => {
@@ -9,7 +10,7 @@ export const useAnalytics = () => {
   ) {
     aptabaseTrackEvent(eventName, {
       ...eventBody,
-      org: process.env.NEXT_PUBLIC_ORG_ID ?? "",
+      org: suiteConfig.org,
       url: process.env.NEXT_PUBLIC_APP_URL ?? "",
     });
   }

@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookieDomainFor } from "./cookie-domain";
+import { orgFetch } from "./org-fetch";
 import { Database } from "./types";
 
 export async function updateSession(request: NextRequest) {
@@ -31,11 +32,7 @@ export async function updateSession(request: NextRequest) {
           );
         },
       },
-      global: {
-        headers: {
-          org_id: process.env.NEXT_PUBLIC_ORG_ID,
-        },
-      },
+      global: { fetch: orgFetch },
     },
   );
 

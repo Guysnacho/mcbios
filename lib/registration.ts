@@ -1,6 +1,7 @@
 import useSWR from "swr";
 import type { Catalog } from "./catalog";
 import { getBaseServiceURL } from "./common";
+import { getOrgId } from "./org";
 
 /** The suite's registration window (Settings > dates), YYYY-MM-DD or null, and whether it is open now. */
 export type RegistrationPhase =
@@ -11,7 +12,7 @@ export type RegistrationPhase =
   | { kind: "unavailable" };
 
 export async function fetchCatalog(code?: string): Promise<Catalog> {
-  const qs = new URLSearchParams({ org_id: process.env.NEXT_PUBLIC_ORG_ID ?? "" });
+  const qs = new URLSearchParams({ org_id: await getOrgId() });
   if (code?.trim()) qs.set("code", code.trim());
   const res = await fetch(`${getBaseServiceURL()}/api/registration/catalog?${qs}`);
   if (!res.ok) throw new Error("Unable to load registration options");

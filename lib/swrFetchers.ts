@@ -1,5 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import { getBaseServiceURL } from "./common";
+import { getOrgId } from "./org";
 import { Database } from "./supabase/types";
 
 /**
@@ -24,7 +25,7 @@ async function fetchRecordings(client: SupabaseClient<Database>): Promise<Record
     const token = data.session?.access_token;
     if (!token) return [];
     const res = await fetch(
-      `${getBaseServiceURL()}/api/videos?org_id=${process.env.NEXT_PUBLIC_ORG_ID}`,
+      `${getBaseServiceURL()}/api/videos?org_id=${await getOrgId()}`,
       { headers: { Authorization: `Bearer ${token}` } },
     );
     if (!res.ok) return [];
@@ -36,18 +37,19 @@ async function fetchRecordings(client: SupabaseClient<Database>): Promise<Record
 }
 
 export const authFetcher = async (client: SupabaseClient<Database>) => {
+  const orgId = await getOrgId();
   const { data: token } = await client.auth.getClaims();
   const { data } = await client
     .from("member")
     .select("*")
     .eq("user_id", token!.claims.sub)
-    .eq("org_id", process.env.NEXT_PUBLIC_ORG_ID)
+    .eq("org_id", orgId)
     .single();
   const videos = await fetchRecordings(client);
   // What the suite says this person's registration is: the database decides "registered this
   // conference" and "ever registered"; nothing here works it out from dates.
   const { data: membership } = await client.rpc("my_membership", {
-    p_org: process.env.NEXT_PUBLIC_ORG_ID!,
+    p_org: orgId,
   });
   const m = membership?.[0];
   const user = await client.auth.getUser();
@@ -94,7 +96,7 @@ export type Registration = {
 export const memberRegistrationFetcher = async (
   client: SupabaseClient<Database>,
 ): Promise<Registration[]> => {
-  const org = process.env.NEXT_PUBLIC_ORG_ID!;
+  const org = await getOrgId();
   const [{ data: regs }, { data: members }] = await Promise.all([
     client.rpc("members_registration", { p_org: org }).throwOnError(),
     client.from("member").select("user_id, fname, lname, email, institution").eq("org_id", org).throwOnError(),

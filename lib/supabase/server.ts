@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
 import { cookieDomainFor } from "./cookie-domain";
+import { orgFetch } from "./org-fetch";
 import { Database } from "./types";
 
 export async function createClient() {
@@ -29,11 +30,7 @@ export async function createClient() {
           }
         },
       },
-      global: {
-        headers: {
-          org_id: process.env.NEXT_PUBLIC_ORG_ID,
-        },
-      },
+      global: { fetch: orgFetch },
     },
   );
 }

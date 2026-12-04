@@ -1,5 +1,6 @@
 import { getBaseServiceURL } from "@/lib";
 import { Database } from "@/lib/supabase/types";
+import { useOrgId } from "@/lib/useOrgId";
 import {
   Box,
   Button,
@@ -59,6 +60,7 @@ const adminCards = [
 ];
 
 export function AdminPanel({ client }: AdminPanelProps) {
+  const orgId = useOrgId();
   const [activeSection, setActiveSection] = useState<AdminSection>("overview");
 
   if (activeSection !== "overview") {
@@ -137,7 +139,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 </Text>
                 <Button asChild colorPalette="blue">
                   <a
-                    href={`${getBaseServiceURL()}/dashboard/${process.env.NEXT_PUBLIC_ORG_ID}/members`}
+                    href={`${getBaseServiceURL()}/dashboard/${orgId}/members`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -174,7 +176,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 </Text>
                 <Button asChild colorPalette="blue">
                   <a
-                    href={`${getBaseServiceURL()}/dashboard/${process.env.NEXT_PUBLIC_ORG_ID}/videos`}
+                    href={`${getBaseServiceURL()}/dashboard/${orgId}/videos`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -210,7 +212,7 @@ export function AdminPanel({ client }: AdminPanelProps) {
                 </Text>
                 <Button asChild colorPalette="blue">
                   <a
-                    href={`${getBaseServiceURL()}/dashboard/${process.env.NEXT_PUBLIC_ORG_ID}/promotions`}
+                    href={`${getBaseServiceURL()}/dashboard/${orgId}/promotions`}
                     target="_blank"
                     rel="noreferrer"
                   >

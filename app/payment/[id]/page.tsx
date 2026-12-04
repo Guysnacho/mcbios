@@ -1,6 +1,7 @@
 import { PaymentAnalyticsTrigger } from "@/components/payment/PaymentAnalyticsTrigger";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
+import { getOrgId } from "@/lib/org";
 import {
   Alert,
   Box,
@@ -37,7 +38,7 @@ export default async function Page({
       ? "http://localhost:3001"
       : "https://www.conferencesuite.net");
   const { customer_email, status } = await fetch(
-    `${suiteUrl}/api/stripe/registration-checkout?org_id=${process.env.NEXT_PUBLIC_ORG_ID}&session_id=${encodeURIComponent(id)}`,
+    `${suiteUrl}/api/stripe/registration-checkout?org_id=${await getOrgId().catch(() => "")}&session_id=${encodeURIComponent(id)}`,
     { cache: "no-store" },
   )
     .then(async (res) =>

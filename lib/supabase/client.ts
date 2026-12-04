@@ -1,5 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
 import { clearHostOnlyAuthCookies, cookieDomainFor } from "./cookie-domain";
+import { orgFetch } from "./org-fetch";
 import { Database } from "./types";
 
 // @supabase/ssr hands out ONE shared browser client per page unless told otherwise, whoever asks first. The
@@ -25,11 +26,7 @@ function build() {
     {
       isSingleton: false,
       ...(domain ? { cookieOptions: { domain } } : {}),
-      global: {
-        headers: {
-          org_id: process.env.NEXT_PUBLIC_ORG_ID,
-        },
-      },
+      global: { fetch: orgFetch },
     },
   );
 }
