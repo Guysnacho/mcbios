@@ -6,7 +6,12 @@
  *  - daisyUI's global base (reset, root colour, scrollbar, scroll lock) is excluded; only its variables and the
  *    component classes the SDK uses are emitted.
  */
-@layer theme, base, components, utilities;
+/*
+ * Layer order is decided by the first declaration. Chakra v3 puts its reset (`* { margin: 0; padding: 0; ... }`)
+ * in `@layer reset`; declared after ours it would beat the SDK's utilities (p-6, gap, btn...), so Chakra's
+ * layers are listed first and the SDK's come after them.
+ */
+@layer reset, base, tokens, recipes, compositions, theme, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 
