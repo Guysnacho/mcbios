@@ -1,7 +1,7 @@
 "use client";
 
 import { NAV_ITEMS, SUITE_URL } from "@/lib/site";
-import { AuthButton } from "@/suite/ui/AuthButton";
+import { AuthButton } from "@conferencesuite/ui";
 import { Dna, Menu, Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

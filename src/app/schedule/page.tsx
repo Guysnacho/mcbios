@@ -1,5 +1,5 @@
-import { suiteConfig } from "@/suite/config";
-import { SchedulePage } from "@/suite/ui/SchedulePage";
+import { suiteConfig } from "@/suite.config";
+import { SchedulePage } from "@conferencesuite/ui";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Schedule" };

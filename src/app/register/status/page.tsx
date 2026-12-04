@@ -1,5 +1,5 @@
-import { suiteConfig } from "@/suite/config";
-import { PaymentStatus } from "@/suite/ui/PaymentStatus";
+import { suiteConfig } from "@/suite.config";
+import { PaymentStatus } from "@conferencesuite/ui";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Registration status" };
