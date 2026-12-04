@@ -119,4 +119,5 @@ sensa_*.csv
 .claude/skills/daisyui/config/SKILL.md
 .claude/skills/daisyui/install/SKILL.md
 .claude/skills/daisyui/usage/SKILL.md
-supabase/.temp
+supabase/.temptest-results/
+playwright-report/

@@ -1,0 +1,80 @@
+/*
+ * Styles for the Conference Suite SDK (@conferencesuite/ui) only. Deliberately NOT `@import "tailwindcss"`:
+ *  - no preflight (Chakra owns the reset on this site),
+ *  - `source(none)`: utilities are generated only for the SDK's own class names (@source below), so the
+ *    `className` strings already on Chakra pages stay inert exactly as they are today,
+ *  - daisyUI's global base (reset, root colour, scrollbar, scroll lock) is excluded; only its variables and the
+ *    component classes the SDK uses are emitted.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../node_modules/@conferencesuite/ui/dist";
+
+@plugin "daisyui" {
+  themes: false;
+  exclude: reset, rootcolor, scrollbar, rootscrolllock, rootscrollgutter;
+}
+
+/* Brand maroon on white; the dark palette follows Chakra's `.dark` class on <html> (next-themes). */
+@plugin "daisyui/theme" {
+  name: "mcbios";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f5f5;
+  --color-base-300: #e5e5e5;
+  --color-base-content: #1a202c;
+  --color-primary: #800000;
+  --color-primary-content: #ffffff;
+  --color-secondary: #4a5568;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b91c1c;
+  --color-accent-content: #ffffff;
+  --color-neutral: #2d3748;
+  --color-neutral-content: #f7fafc;
+  --color-info: #1d4ed8;
+  --color-info-content: #ffffff;
+  --color-success: #166534;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5d00;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-base-100: #1a202c;
+  --color-base-200: #171923;
+  --color-base-300: #2d3748;
+  --color-base-content: #f7fafc;
+  --color-primary: #f87171;
+  --color-primary-content: #1a0000;
+  --color-secondary: #a0aec0;
+  --color-secondary-content: #1a202c;
+  --color-accent: #fca5a5;
+  --color-accent-content: #1a0000;
+  --color-neutral: #e2e8f0;
+  --color-neutral-content: #1a202c;
+  --color-info: #93c5fd;
+  --color-info-content: #0a1420;
+  --color-success: #86efac;
+  --color-success-content: #052e16;
+  --color-warning: #fcd34d;
+  --color-warning-content: #1f1600;
+  --color-error: #fca5a5;
+  --color-error-content: #1a0000;
+}

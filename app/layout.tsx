@@ -2,7 +2,10 @@ import { Footer } from "@/components/Footer";
 import Nav from "@/components/Nav";
 import { Provider } from "@/components/ui/provider";
 import { Toaster } from "@/components/ui/toaster";
+import { suiteConfig } from "@/suite.config";
+import { SuiteAuth } from "@conferencesuite/ui";
 import { Metadata } from "next";
+import "./suite.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://mcbios.org"),
@@ -40,10 +43,12 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html suppressHydrationWarning>
       <body>
         <Provider>
-          <Nav />
-          {children}
-          <Footer />
-          <Toaster />
+          <SuiteAuth config={suiteConfig}>
+            <Nav />
+            {children}
+            <Footer />
+            <Toaster />
+          </SuiteAuth>
         </Provider>
       </body>
     </html>
