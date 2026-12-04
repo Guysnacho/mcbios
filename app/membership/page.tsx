@@ -1,6 +1,5 @@
 "use client";
 
-import { AuthModal } from "@/components/AuthModal";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { useRegistrationStatus } from "@/lib/registration";
@@ -21,8 +20,9 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import { useAuth } from "@conferencesuite/react";
 import { useRouter } from "next/navigation";
-import { use, useEffect, useState } from "react";
+import { use, useEffect } from "react";
 import { LuCircleCheck, LuShieldCheck } from "react-icons/lu";
 
 export default function Page({
@@ -34,46 +34,28 @@ export default function Page({
   const router = useRouter();
   const registration = useRegistrationStatus();
   const params = use(searchParams);
-  const [isAuthOpen, setAuthOpen] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(true);
+  const auth = useAuth();
 
-  useEffect(() => {
-    if (isAuthOpen) {
-      if (store?.id) {
-        router.push("/dashboard");
-      }
-    }
-  }, [isAuthOpen, router, store?.id]);
-
-  useEffect(() => {
-    if (params.registration) {
-      setAuthOpen(true);
-    } else if (params.reset) {
-      setIsSignUp(false);
-      setAuthOpen(true);
-    }
-  }, [params]);
-
-  const handlePlanSelect = (_plan: MembershipPlan) => {
-    setIsSignUp(true);
-    setAuthOpen(true);
+  // Joining needs an account: signed-in members go to their dashboard instead of the dialog
+  const openAuth = (mode: "signin" | "signup") => {
+    if (auth.user || store?.id) router.push("/dashboard");
+    else auth.open(mode);
   };
 
-  const handleJoinClick = () => {
-    setIsSignUp(true);
-    setAuthOpen(true);
-  };
+  useEffect(() => {
+    if (!auth.ready) return;
+    if (params.registration) openAuth("signup");
+    else if (params.reset) openAuth("signin");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params, auth.ready]);
+
+  const handlePlanSelect = (_plan: MembershipPlan) => openAuth("signup");
+
+  const handleJoinClick = () => openAuth("signup");
 
   return (
     <>
       <PageViewTracker event={Events.NAV.MEMBERSHIP} />
-      <AuthModal
-        isOpen={isAuthOpen}
-        setIsOpen={setAuthOpen}
-        isSignUp={isSignUp}
-        setIsSignUp={setIsSignUp}
-      />
-
       {/* Hero Section */}
       <Box
         as="section"

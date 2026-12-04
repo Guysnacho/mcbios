@@ -10,7 +10,6 @@ import {
 import { ConfYears, Events, useAnalytics } from "@/lib";
 import useStore from "@/lib/store/useStore";
 import { useUserStore } from "@/lib/store/userStore";
-import { createClient } from "@/lib/supabase/client";
 import {
   Avatar,
   Box,
@@ -26,12 +25,12 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import { useAuth } from "@conferencesuite/react";
 import { ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthListener from "./AuthListener";
-import { AuthModal } from "./AuthModal";
 
 const NAV_ITEMS: Array<NavItem> = [
   {
@@ -72,28 +71,24 @@ interface NavItem {
 
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false);
-  const client = createClient();
+  const auth = useAuth();
   const router = useRouter();
   const path = usePathname();
   const store = useStore(useUserStore, (store) => store);
   const { trackEvent } = useAnalytics();
 
-  const [isAuthOpen, setAuthOpen] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(false);
-
   const handleLogout = () => {
-    client.auth.signOut({ scope: "global" }).finally(() => {
+    auth.signOut().finally(() => {
       store?.setId();
       router.push("/");
     });
   };
 
   const handleOpen = (isSignUp: boolean) => {
-    setIsSignUp(isSignUp);
     if (store?.id) {
       router.push("/dashboard");
     } else {
-      setAuthOpen(true);
+      auth.open(isSignUp ? "signup" : "signin");
     }
   };
 
@@ -113,12 +108,6 @@ export default function Nav() {
       _dark={{ bg: "gray.900" }}
     >
       <AuthListener />
-      <AuthModal
-        isSignUp={isSignUp}
-        isOpen={isAuthOpen}
-        setIsOpen={setAuthOpen}
-        setIsSignUp={setIsSignUp}
-      />
 
       {/* Main Nav Bar */}
       <Container maxW="7xl">
@@ -250,6 +239,7 @@ export default function Nav() {
               <MenuRoot>
                 <MenuTrigger asChild>
                   <Button
+                    aria-label="Account menu"
                     ml={2}
                     rounded="full"
                     variant="ghost"

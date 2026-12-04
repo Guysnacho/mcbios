@@ -1,9 +1,8 @@
 import { Footer } from "@/components/Footer";
 import Nav from "@/components/Nav";
+import { SuiteProviders } from "@/components/SuiteProviders";
 import { Provider } from "@/components/ui/provider";
 import { Toaster } from "@/components/ui/toaster";
-import { suiteConfig } from "@/suite.config";
-import { SuiteAuth } from "@conferencesuite/ui";
 import { Metadata } from "next";
 import "./suite.css";
 
@@ -43,12 +42,12 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html suppressHydrationWarning>
       <body>
         <Provider>
-          <SuiteAuth config={suiteConfig}>
+          <SuiteProviders>
             <Nav />
             {children}
             <Footer />
             <Toaster />
-          </SuiteAuth>
+          </SuiteProviders>
         </Provider>
       </body>
     </html>
