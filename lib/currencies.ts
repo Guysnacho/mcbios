@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Tunji Productions LLC. Same licence as the Conference Suite SDK (github.com/conferencesuite/sdk).
 // Copied from the suite (src/lib/currencies.ts); the SDK will ship the one copy.
 /**
  * Display copy of `public.currency` (supabase/migrations/20261129032426_currencies.sql):

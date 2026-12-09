@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Tunji Productions LLC. Same licence as the Conference Suite SDK (github.com/conferencesuite/sdk).
 // Copied from the suite (src/lib/money.ts); the SDK will ship the one copy.
 import { MIN_AMOUNT, THREE_DECIMAL, WHOLE_TWO_DECIMAL, ZERO_DECIMAL } from "./currencies";
 
