@@ -31,6 +31,7 @@ export type Database = {
           stripe_product_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           capacity?: number | null;
@@ -78,6 +79,7 @@ export type Database = {
           created_at: string;
           id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id: string;
@@ -90,7 +92,7 @@ export type Database = {
       };
       checkout_hold: {
         Row: {
-          addons: Json;
+          addons: NonNullable<Json>;
           created_at: string;
           email: string | null;
           expires_at: string;
@@ -100,8 +102,9 @@ export type Database = {
           tier_offer_id: string | null;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
-          addons?: Json;
+          addons?: NonNullable<Json>;
           created_at?: string;
           email?: string | null;
           expires_at: string;
@@ -112,7 +115,7 @@ export type Database = {
           user_id?: string | null;
         };
         Update: {
-          addons?: Json;
+          addons?: NonNullable<Json>;
           created_at?: string;
           email?: string | null;
           expires_at?: string;
@@ -154,10 +157,12 @@ export type Database = {
           subscription_id: string | null;
           subscription_status: string | null;
           subscription_type:
-            Database["public"]["Enums"]["subscription_type"] | null;
+            | Database["public"]["Enums"]["subscription_type"]
+            | null;
           updated_at: string;
-          usage: Json;
+          usage: NonNullable<Json>;
         };
+        ComputedFields: never;
         Insert: {
           access_until?: string | null;
           account_link?: string | null;
@@ -172,9 +177,10 @@ export type Database = {
           subscription_id?: string | null;
           subscription_status?: string | null;
           subscription_type?:
-            Database["public"]["Enums"]["subscription_type"] | null;
+            | Database["public"]["Enums"]["subscription_type"]
+            | null;
           updated_at?: string;
-          usage?: Json;
+          usage?: NonNullable<Json>;
         };
         Update: {
           access_until?: string | null;
@@ -190,9 +196,10 @@ export type Database = {
           subscription_id?: string | null;
           subscription_status?: string | null;
           subscription_type?:
-            Database["public"]["Enums"]["subscription_type"] | null;
+            | Database["public"]["Enums"]["subscription_type"]
+            | null;
           updated_at?: string;
-          usage?: Json;
+          usage?: NonNullable<Json>;
         };
         Relationships: [
           {
@@ -213,6 +220,7 @@ export type Database = {
           product_id: string;
           unit_amount: number | null;
         };
+        ComputedFields: never;
         Insert: {
           account_id: string;
           active: boolean;
@@ -245,16 +253,17 @@ export type Database = {
           active: boolean;
           created: number | null;
           default_price_id: string | null;
-          metadata: Json;
+          metadata: NonNullable<Json>;
           name: string;
           product_id: string;
         };
+        ComputedFields: never;
         Insert: {
           account_id: string;
           active: boolean;
           created?: number | null;
           default_price_id?: string | null;
-          metadata?: Json;
+          metadata?: NonNullable<Json>;
           name?: string;
           product_id: string;
         };
@@ -263,7 +272,7 @@ export type Database = {
           active?: boolean;
           created?: number | null;
           default_price_id?: string | null;
-          metadata?: Json;
+          metadata?: NonNullable<Json>;
           name?: string;
           product_id?: string;
         };
@@ -284,6 +293,7 @@ export type Database = {
           min_amount: number | null;
           step: number;
         };
+        ComputedFields: never;
         Insert: {
           code: string;
           exponent?: number;
@@ -298,6 +308,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      demo_org: {
+        Row: {
+          created_at: string;
+          keep_members: string[];
+          label: string;
+          last_reset_at: string | null;
+          org_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          keep_members?: string[];
+          label?: string;
+          last_reset_at?: string | null;
+          org_id: string;
+        };
+        Update: {
+          created_at?: string;
+          keep_members?: string[];
+          label?: string;
+          last_reset_at?: string | null;
+          org_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "demo_org_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: true;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       form: {
         Row: {
           allow_multiple: boolean;
@@ -309,9 +352,11 @@ export type Database = {
           meta: Json | null;
           org_id: string;
           schema: string | null;
+          short_name: string;
           type: Database["public"]["Enums"]["form_type"];
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           allow_multiple?: boolean;
           banner_alt?: string | null;
@@ -322,6 +367,7 @@ export type Database = {
           meta?: Json | null;
           org_id: string;
           schema?: string | null;
+          short_name: string;
           type: Database["public"]["Enums"]["form_type"];
           updated_at?: string;
         };
@@ -335,6 +381,7 @@ export type Database = {
           meta?: Json | null;
           org_id?: string;
           schema?: string | null;
+          short_name?: string;
           type?: Database["public"]["Enums"]["form_type"];
           updated_at?: string;
         };
@@ -348,10 +395,80 @@ export type Database = {
           },
         ];
       };
+      form_alias: {
+        Row: {
+          created_at: string;
+          form_id: string;
+          org_id: string;
+          short_name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          form_id: string;
+          org_id: string;
+          short_name: string;
+        };
+        Update: {
+          created_at?: string;
+          form_id?: string;
+          org_id?: string;
+          short_name?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "form_alias_form_id_fkey";
+            columns: ["form_id"];
+            isOneToOne: false;
+            referencedRelation: "form";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "form_alias_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      invite_resend_log: {
+        Row: {
+          id: number;
+          org_id: string;
+          sent_at: string;
+          sent_by: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: number;
+          org_id: string;
+          sent_at?: string;
+          sent_by?: string | null;
+          user_id: string;
+        };
+        Update: {
+          id?: number;
+          org_id?: string;
+          sent_at?: string;
+          sent_by?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "invite_resend_log_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       mail_queue: {
         Row: {
           created_at: string | null;
-          job_data: Json;
+          job_data: NonNullable<Json>;
           job_id: string;
           max_retries: number | null;
           priority: number | null;
@@ -359,9 +476,10 @@ export type Database = {
           scheduled_at: string | null;
           status: Database["public"]["Enums"]["email_status"];
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string | null;
-          job_data: Json;
+          job_data: NonNullable<Json>;
           job_id?: string;
           max_retries?: number | null;
           priority?: number | null;
@@ -371,7 +489,7 @@ export type Database = {
         };
         Update: {
           created_at?: string | null;
-          job_data?: Json;
+          job_data?: NonNullable<Json>;
           job_id?: string;
           max_retries?: number | null;
           priority?: number | null;
@@ -390,6 +508,7 @@ export type Database = {
           message: string;
           meta: Json | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           job_id?: string | null;
@@ -421,6 +540,7 @@ export type Database = {
           updated_at: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           access?: Database["public"]["Enums"]["member_access"];
           attended?: number[];
@@ -462,6 +582,7 @@ export type Database = {
           session_id: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           org_id: string;
@@ -498,6 +619,7 @@ export type Database = {
           token: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           org_id: string;
@@ -605,6 +727,7 @@ export type Database = {
           lname: string | null;
           org_id: string;
         };
+        ComputedFields: never;
         Insert: {
           access?: Database["public"]["Enums"]["member_access"];
           created_at?: string;
@@ -645,10 +768,12 @@ export type Database = {
           is_platform: boolean;
           name: string;
           registration_start_date: string | null;
-          short_name: string | null;
-          theme: Json;
+          short_name: string;
+          short_name_label: string;
+          theme: NonNullable<Json>;
           timezone: string;
         };
+        ComputedFields: never;
         Insert: {
           banner_alt?: string | null;
           banner_path?: string | null;
@@ -660,8 +785,9 @@ export type Database = {
           is_platform?: boolean;
           name: string;
           registration_start_date?: string | null;
-          short_name?: string | null;
-          theme?: Json;
+          short_name: string;
+          short_name_label: string;
+          theme?: NonNullable<Json>;
           timezone?: string;
         };
         Update: {
@@ -675,8 +801,9 @@ export type Database = {
           is_platform?: boolean;
           name?: string;
           registration_start_date?: string | null;
-          short_name?: string | null;
-          theme?: Json;
+          short_name?: string;
+          short_name_label?: string;
+          theme?: NonNullable<Json>;
           timezone?: string;
         };
         Relationships: [
@@ -686,6 +813,33 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "currency";
             referencedColumns: ["code"];
+          },
+        ];
+      };
+      organization_alias: {
+        Row: {
+          created_at: string;
+          org_id: string;
+          short_name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          org_id: string;
+          short_name: string;
+        };
+        Update: {
+          created_at?: string;
+          org_id?: string;
+          short_name?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "organization_alias_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -701,6 +855,7 @@ export type Database = {
           upload_storage: number | null;
           video_storage: number | null;
         };
+        ComputedFields: never;
         Insert: {
           admin_seats?: number | null;
           forms?: number | null;
@@ -730,6 +885,7 @@ export type Database = {
           key: string;
           value: number;
         };
+        ComputedFields: never;
         Insert: {
           key: string;
           value: number;
@@ -737,6 +893,19 @@ export type Database = {
         Update: {
           key?: string;
           value?: number;
+        };
+        Relationships: [];
+      };
+      protected_email: {
+        Row: {
+          email: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          email: string;
+        };
+        Update: {
+          email?: string;
         };
         Relationships: [];
       };
@@ -749,6 +918,7 @@ export type Database = {
           lname: string;
           org_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           email: string;
@@ -790,6 +960,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           amount_refunded?: number;
           amount_total?: number;
@@ -876,6 +1047,7 @@ export type Database = {
           tier_id: string | null;
           unit_amount: number;
         };
+        ComputedFields: never;
         Insert: {
           addon_id?: string | null;
           amount?: number;
@@ -963,6 +1135,7 @@ export type Database = {
           updated_at: string;
           visibility: string;
         };
+        ComputedFields: never;
         Insert: {
           access_code?: string | null;
           active?: boolean;
@@ -1009,6 +1182,7 @@ export type Database = {
           org_id: string;
           sort: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -1050,6 +1224,7 @@ export type Database = {
           track_id: string | null;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           description?: string;
@@ -1119,15 +1294,16 @@ export type Database = {
           member_user_id: string | null;
           org_id: string;
           session_id: string;
-          snapshot: Json;
+          snapshot: NonNullable<Json>;
           sort: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           member_user_id?: string | null;
           org_id: string;
           session_id: string;
-          snapshot?: Json;
+          snapshot?: NonNullable<Json>;
           sort?: number;
         };
         Update: {
@@ -1135,7 +1311,7 @@ export type Database = {
           member_user_id?: string | null;
           org_id?: string;
           session_id?: string;
-          snapshot?: Json;
+          snapshot?: NonNullable<Json>;
           sort?: number;
         };
         Relationships: [
@@ -1171,6 +1347,7 @@ export type Database = {
           org_id: string;
           sort: number;
         };
+        ComputedFields: never;
         Insert: {
           color?: string;
           created_at?: string;
@@ -1197,10 +1374,68 @@ export type Database = {
           },
         ];
       };
+      stored_file: {
+        Row: {
+          content_type: string | null;
+          created_at: string;
+          id: string;
+          key: string;
+          kind: string;
+          org_id: string;
+          size_bytes: number;
+          slot: number | null;
+          status: string;
+          stored_at: string | null;
+          submission_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          content_type?: string | null;
+          created_at?: string;
+          id?: string;
+          key: string;
+          kind: string;
+          org_id: string;
+          size_bytes: number;
+          slot?: number | null;
+          status?: string;
+          stored_at?: string | null;
+          submission_id?: string | null;
+        };
+        Update: {
+          content_type?: string | null;
+          created_at?: string;
+          id?: string;
+          key?: string;
+          kind?: string;
+          org_id?: string;
+          size_bytes?: number;
+          slot?: number | null;
+          status?: string;
+          stored_at?: string | null;
+          submission_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stored_file_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organization";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "stored_file_submission_id_fkey";
+            columns: ["submission_id"];
+            isOneToOne: false;
+            referencedRelation: "submission";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       submission: {
         Row: {
           created_at: string;
-          data: Json;
+          data: NonNullable<Json>;
           form_id: string;
           id: string;
           is_repeat: boolean;
@@ -1209,10 +1444,12 @@ export type Database = {
           updated_at: string;
           uploads: string[] | null;
           user_id: string | null;
+          version: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
-          data: Json;
+          data: NonNullable<Json>;
           form_id: string;
           id?: string;
           is_repeat?: boolean;
@@ -1221,10 +1458,11 @@ export type Database = {
           updated_at?: string;
           uploads?: string[] | null;
           user_id?: string | null;
+          version?: number;
         };
         Update: {
           created_at?: string;
-          data?: Json;
+          data?: NonNullable<Json>;
           form_id?: string;
           id?: string;
           is_repeat?: boolean;
@@ -1233,6 +1471,7 @@ export type Database = {
           updated_at?: string;
           uploads?: string[] | null;
           user_id?: string | null;
+          version?: number;
         };
         Relationships: [
           {
@@ -1243,6 +1482,67 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      submission_version: {
+        Row: {
+          data: NonNullable<Json>;
+          saved_at: string;
+          submission_id: string;
+          superseded_at: string;
+          uploads: string[] | null;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          data: NonNullable<Json>;
+          saved_at: string;
+          submission_id: string;
+          superseded_at?: string;
+          uploads?: string[] | null;
+          version: number;
+        };
+        Update: {
+          data?: NonNullable<Json>;
+          saved_at?: string;
+          submission_id?: string;
+          superseded_at?: string;
+          uploads?: string[] | null;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "submission_version_submission_id_fkey";
+            columns: ["submission_id"];
+            isOneToOne: false;
+            referencedRelation: "submission";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      test_org_limits: {
+        Row: {
+          max_file_size: number;
+          max_video_size: number;
+          only_row: boolean;
+          upload_storage: number;
+          video_storage: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          max_file_size: number;
+          max_video_size: number;
+          only_row?: boolean;
+          upload_storage: number;
+          video_storage: number;
+        };
+        Update: {
+          max_file_size?: number;
+          max_video_size?: number;
+          only_row?: boolean;
+          upload_storage?: number;
+          video_storage?: number;
+        };
+        Relationships: [];
       };
       videos: {
         Row: {
@@ -1260,6 +1560,7 @@ export type Database = {
           title: string;
           upload_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           content_type?: string | null;
           created_at?: string;
@@ -1306,6 +1607,7 @@ export type Database = {
         Row: {
           organization: Json | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
     };
@@ -1373,10 +1675,18 @@ export type Database = {
         Returns: undefined;
       };
       branding_org: { Args: { p_name: string }; Returns: string };
+      can_read_submission_history: {
+        Args: { p_submission: string };
+        Returns: boolean;
+      };
       catalog: { Args: { p_code?: string; p_org: string }; Returns: Json };
       catalog_code_valid: {
         Args: { p_code: string; p_org: string };
         Returns: boolean;
+      };
+      check_form_uploads: {
+        Args: { p_form: string; p_sizes: number[] };
+        Returns: string[];
       };
       checkout_guard: {
         Args: {
@@ -1392,6 +1702,10 @@ export type Database = {
       cleanup_mail_queue_logs: {
         Args: Record<PropertyKey, never>;
         Returns: number;
+      };
+      confirm_submission_upload: {
+        Args: { p_size: number; p_slot: number; p_submission: string };
+        Returns: string;
       };
       connect_catalog: { Args: { p_account: string }; Returns: Json };
       contrast_ratio: { Args: { p_a: string; p_b: string }; Returns: number };
@@ -1457,17 +1771,23 @@ export type Database = {
         Returns: string;
       };
       enqueue_email: { Args: { p_job: Json }; Returns: undefined };
-      fetch_member_by_email_org: {
-        Args: { p_email: string; p_org_id: string };
+      file_cleanup: { Args: Record<PropertyKey, never>; Returns: undefined };
+      file_cleanup_scan: {
+        Args: { p_after?: string; p_limit?: number };
         Returns: {
-          access: Database["public"]["Enums"]["member_access"];
-          authed: boolean;
-          email: string;
+          created_at: string;
+          id: string;
+          key: string;
+          kind: string;
           org_id: string;
+          referenced: boolean;
+          size_bytes: number;
+          status: string;
         }[];
       };
-      file_cleanup: { Args: Record<PropertyKey, never>; Returns: undefined };
+      form_dropzone_count: { Args: { p_schema: string }; Returns: number };
       form_plan_ok: { Args: { p_form: string }; Returns: boolean };
+      form_upload_org: { Args: { p_form: string }; Returns: string };
       founding_spots: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -1518,6 +1838,7 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_org_admin: { Args: { p_org: string }; Returns: boolean };
       is_org_member: { Args: { p_org: string }; Returns: boolean };
+      is_suite_owner: { Args: { p_user: string }; Returns: boolean };
       is_trusted_writer: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_valid_timezone: { Args: { p_tz: string }; Returns: boolean };
       join_org: {
@@ -1534,7 +1855,6 @@ export type Database = {
         }[];
       };
       mark_founder: { Args: { p_org: string }; Returns: undefined };
-      member_email_exists: { Args: { p_email: string }; Returns: boolean };
       member_paid_this_cycle: {
         Args: { p_email?: string; p_org: string; p_user_id?: string };
         Returns: boolean;
@@ -1586,12 +1906,36 @@ export type Database = {
       org_admin_seats_full: { Args: { p_org: string }; Returns: boolean };
       org_banner_bytes: { Args: { p_org: string }; Returns: number };
       org_forms_full: { Args: { p_org: string }; Returns: boolean };
+      org_is_test: { Args: { p_org: string }; Returns: boolean };
       org_members_full: { Args: { p_org: string }; Returns: boolean };
+      org_plan_limits: {
+        Args: { p_org: string };
+        Returns: {
+          admin_seats: number | null;
+          forms: number | null;
+          max_file_size: number | null;
+          max_video_size: number | null;
+          members: number | null;
+          registrations: number | null;
+          tier: string;
+          upload_storage: number | null;
+          video_storage: number | null;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "plan_limits";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       org_plan_ok: { Args: { p_org: string }; Returns: boolean };
       org_registrations_full: { Args: { p_org: string }; Returns: boolean };
       org_subscription_active: { Args: { p_org: string }; Returns: boolean };
       org_tier: { Args: { p_org: string }; Returns: string };
-      org_upload_bytes: { Args: { p_org: string }; Returns: number };
+      org_upload_bytes: {
+        Args: { p_exclude?: string; p_org: string };
+        Returns: number;
+      };
       org_usage_value: {
         Args: { p_key: string; p_org: string };
         Returns: number;
@@ -1611,6 +1955,14 @@ export type Database = {
         };
         Returns: undefined;
       };
+      pending_invites: {
+        Args: { p_org: string };
+        Returns: {
+          invited_at: string;
+          last_resent_at: string;
+          user_id: string;
+        }[];
+      };
       pending_payment_exists: {
         Args: { p_email: string; p_form: string; p_user?: string };
         Returns: boolean;
@@ -1627,6 +1979,10 @@ export type Database = {
       queue_registration_receipt: {
         Args: { p_amount?: number; p_reg: string; p_session?: string };
         Returns: undefined;
+      };
+      reconcile_upload_storage: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
       };
       record_registration: {
         Args: {
@@ -1670,6 +2026,26 @@ export type Database = {
         Args: { p_hold?: string; p_session?: string };
         Returns: undefined;
       };
+      request_form_upload: {
+        Args: {
+          p_content_type?: string;
+          p_form: string;
+          p_size: number;
+          p_slot: number;
+          p_submission: string;
+        };
+        Returns: Json;
+      };
+      resend_invite: { Args: { p_org: string; p_user: string }; Returns: Json };
+      reserve_banner: {
+        Args: {
+          p_content_type?: string;
+          p_key: string;
+          p_org: string;
+          p_size: number;
+        };
+        Returns: undefined;
+      };
       reserve_checkout: {
         Args: {
           p_addons: Json;
@@ -1682,7 +2058,41 @@ export type Database = {
         };
         Returns: string;
       };
+      reserved_form_short_names: {
+        Args: Record<PropertyKey, never>;
+        Returns: string[];
+      };
+      reserved_short_names: {
+        Args: Record<PropertyKey, never>;
+        Returns: string[];
+      };
+      reset_demo_org: { Args: { p_org: string }; Returns: Json };
+      reset_demo_orgs: { Args: Record<PropertyKey, never>; Returns: Json };
       reset_registrations: { Args: { p_org: string }; Returns: undefined };
+      resolve_dashboard_org: {
+        Args: { p_ref: string };
+        Returns: {
+          is_alias: boolean;
+          org_id: string;
+          short_name: string;
+        }[];
+      };
+      resolve_form: {
+        Args: { p_name: string; p_org: string };
+        Returns: {
+          form_id: string;
+          is_alias: boolean;
+          short_name: string;
+        }[];
+      };
+      resolve_org: {
+        Args: { p_name: string };
+        Returns: {
+          is_alias: boolean;
+          org_id: string;
+          short_name: string;
+        }[];
+      };
       roll_registration_year: { Args: { p_org: string }; Returns: boolean };
       schedule_conflicts: {
         Args: { p_org: string };
@@ -1753,14 +2163,23 @@ export type Database = {
           name: string;
         }[];
       };
-      submission_object_readable: {
-        Args: { p_name: string };
-        Returns: boolean;
+      submission_history: {
+        Args: { p_submission: string };
+        Returns: {
+          data: Json;
+          is_current: boolean;
+          saved_at: string;
+          uploads: string[];
+          version: number;
+        }[];
       };
-      submission_path_ok: { Args: { p_name: string }; Returns: boolean };
-      submission_path_parts: {
-        Args: { p_name: string };
-        Returns: Record<string, unknown>;
+      suggest_form_short_name: {
+        Args: { p_form?: string; p_org: string; p_text: string };
+        Returns: string;
+      };
+      suggest_short_name: {
+        Args: { p_org?: string; p_text: string };
+        Returns: string;
       };
       sync_connect_catalog: {
         Args: { p_account: string; p_prices: Json; p_products: Json };
@@ -1778,6 +2197,10 @@ export type Database = {
       };
       update_fname: { Args: { new_fname: string }; Returns: undefined };
       update_lname: { Args: { new_lname: string }; Returns: undefined };
+      upload_guard: {
+        Args: { p_exclude?: string; p_org: string; p_size: number };
+        Returns: string;
+      };
       upsert_submission: {
         Args: {
           p_data: Json;
@@ -1874,12 +2297,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals;
 }
@@ -1901,12 +2324,13 @@ export type Tables<
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals;
 }
@@ -1925,12 +2349,13 @@ export type TablesInsert<
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals;
 }
@@ -1949,12 +2374,13 @@ export type TablesUpdate<
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never) = never,
+    : never = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals;
 }
@@ -1967,11 +2393,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never) = never,
+    : never = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals;
 }
