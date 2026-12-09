@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Tunji Productions LLC. Same licence as the Conference Suite SDK (github.com/conferencesuite/sdk).
 // Copied from the suite (src/lib/names.ts); the SDK will ship the one copy.
 /**
  * Length rules for people's names and institutions, in any script. Counted in
