@@ -48,7 +48,8 @@ async function fill(page: Page) {
   await page.getByLabel(/Summary/).fill("How the loom inspired the engine.");
 }
 
-test.describe("the proposal form", () => {
+// Native form is parked: /sessions links to the Google Form for now.
+test.describe.skip("the proposal form", () => {
   test("a guest submits it natively, and it has no axe violations", async ({ page }) => {
     const submits = await mockSuite(page);
     await page.goto("/sessions");
@@ -112,7 +113,7 @@ test.describe("the proposal form", () => {
   });
 });
 
-test.describe("signed in", () => {
+test.describe.skip("signed in", () => {
   const USER = { id: "22222222-2222-2222-2222-222222222222", aud: "authenticated", role: "authenticated", email: "grace@example.com", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
   const SESSION = { access_token: "member-token", token_type: "bearer", expires_in: 3600, refresh_token: "ref", user: USER };
 
@@ -163,4 +164,11 @@ test.describe("signed in", () => {
     expect(submits[0].headers.authorization).toBe("Bearer member-token");
     expect(submits[0].body.user_json).toBeUndefined();
   });
+});
+
+test("/sessions links to the Google Form", async ({ page }) => {
+  await page.goto("/sessions");
+  const link = page.getByRole("link", { name: /open submission form/i });
+  await expect(link).toHaveAttribute("href", "https://forms.gle/VDm53L7xTU91XXRi9");
+  await expect(link).toHaveAttribute("target", "_blank");
 });

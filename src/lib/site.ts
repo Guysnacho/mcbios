@@ -2,8 +2,9 @@
 export const SUITE_URL =
   process.env.NEXT_PUBLIC_SUITE_URL || "https://www.conferencesuite.net";
 
-// Session proposals: the suite's public form, rendered natively (needs NEXT_PUBLIC_PROPOSAL_FORM_ID).
+// Session proposals go through a Google Form. PROPOSAL_FORM_ID is the suite's native form, kept for later.
 export const PROPOSAL_FORM_ID = process.env.NEXT_PUBLIC_PROPOSAL_FORM_ID ?? "";
+export const SESSION_PROPOSAL_URL = "https://forms.gle/VDm53L7xTU91XXRi9";
 
 /** Full suite page for a form: signed-in members see and can edit their submission here. */
 export const suiteFormUrl = (formId: string) => `${SUITE_URL}/form/${formId}`;

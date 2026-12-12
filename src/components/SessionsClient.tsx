@@ -2,15 +2,13 @@
 
 import {
   PROPOSAL_DEADLINE_LABEL,
-  PROPOSAL_FORM_ID,
-  suiteFormUrl,
+  SESSION_PROPOSAL_URL,
   SUGGESTED_TOPICS,
 } from "@/lib/site";
-import { suiteConfig } from "@/suite.config";
-import { ProposalForm } from "@conferencesuite/ui";
 import {
   AlertCircle,
   Clock,
+  ExternalLink,
   Info,
   Search,
   Send,
@@ -130,45 +128,25 @@ export function SubmitPanel() {
     );
   }
 
-  if (PROPOSAL_FORM_ID) {
-    return (
-      <div id="submit" className="space-y-4">
-        <div className="text-center space-y-1">
-          <h2 className="text-3xl">Submit your proposal</h2>
-          <p className="max-w-xl mx-auto">
-            Prepare your proposal summary and speaker details first. You can
-            send it as a guest, or sign in to keep it with your account.
-          </p>
-        </div>
-        <ProposalForm
-          config={suiteConfig}
-          formId={PROPOSAL_FORM_ID}
-          fallbackUrl={suiteFormUrl(PROPOSAL_FORM_ID)}
-        />
-        <p className="text-center text-sm opacity-80">
-          Already submitted and need to change something?{" "}
-          <a
-            href={suiteFormUrl(PROPOSAL_FORM_ID)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link font-medium text-base-content"
-          >
-            Sign in on Conference Suite to edit your proposal
-          </a>
-          .
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="card card-border bg-base-200/80 backdrop-blur-md">
       <div className="card-body items-center text-center">
         <Send className="size-10 text-primary" />
-        <h2 className="card-title text-3xl">Proposals open soon</h2>
+        <h2 className="card-title text-3xl">Ready to submit?</h2>
         <p className="max-w-xl">
-          The submission form isn&apos;t available yet. Please check back soon.
+          Proposals are submitted through a Google Form. Prepare your proposal
+          summary and speaker details before opening the form.
         </p>
+        <div className="card-actions pt-2">
+          <a
+            href={SESSION_PROPOSAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-lg"
+          >
+            Open submission form <ExternalLink className="size-5" />
+          </a>
+        </div>
       </div>
     </div>
   );
