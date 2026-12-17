@@ -1,3 +1,4 @@
+import { getMembership } from "@conferencesuite/core/registration/member";
 import { SupabaseClient } from "@supabase/supabase-js";
 import { getBaseServiceURL } from "./common";
 import { getOrgId } from "./org";
@@ -48,10 +49,7 @@ export const authFetcher = async (client: SupabaseClient<Database>) => {
   const videos = await fetchRecordings(client);
   // What the suite says this person's registration is: the database decides "registered this
   // conference" and "ever registered"; nothing here works it out from dates.
-  const { data: membership } = await client.rpc("my_membership", {
-    p_org: orgId,
-  });
-  const m = membership?.[0];
+  const m = await getMembership(client, orgId);
   const user = await client.auth.getUser();
 
   if (data) {
@@ -62,12 +60,12 @@ export const authFetcher = async (client: SupabaseClient<Database>) => {
         /** Registered for the UPCOMING conference (not just ever registered) */
         paidThisCycle: m?.paid_this_cycle === true,
         /** Recordings stay available to anyone who has ever registered */
-        everRegistered: m?.ever_registered === true,
+        everRegistered: (m as { ever_registered?: boolean } | null)?.ever_registered === true,
         registration: m?.registration_id
           ? {
               tierName: m.tier_name,
               status: m.registration_status,
-              addons: (m.addons ?? []) as { addonId: string; name: string; quantity: number }[],
+              addons: m.addons ?? [],
             }
           : null,
       },
