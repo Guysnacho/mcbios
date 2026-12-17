@@ -1,28 +1,52 @@
 /*
- * Styles for the Conference Suite SDK (@conferencesuite/ui) only. Deliberately NOT `@import "tailwindcss"`:
- *  - no preflight (Chakra owns the reset on this site),
- *  - `source(none)`: utilities are generated only for the SDK's own class names (@source below), so the
- *    `className` strings already on Chakra pages stay inert exactly as they are today,
- *  - daisyUI's global base (reset, root colour, scrollbar, scroll lock) is excluded; only its variables and the
- *    component classes the SDK uses are emitted.
+ * The site's stylesheet: Tailwind, daisyUI (for this site and the Conference Suite SDK's components) and the
+ * MCBIOS theme. Dark mode is the `.dark` class on <html> (next-themes).
  */
-/*
- * Layer order is decided by the first declaration. Chakra v3 puts its reset (`* { margin: 0; padding: 0; ... }`)
- * in `@layer reset`; declared after ours it would beat the SDK's utilities (p-6, gap, btn...), so Chakra's
- * layers are listed first and the SDK's come after them.
- */
-@layer reset, base, tokens, recipes, compositions, theme, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tailwindcss";
 
 @source "../node_modules/@conferencesuite/ui/dist";
 
-@plugin "daisyui" {
-  themes: false;
-  exclude: reset, rootcolor, scrollbar, rootscrolllock, rootscrollgutter;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-zinc-200);
+  }
+  .dark *,
+  .dark ::before,
+  .dark ::after {
+    border-color: var(--color-zinc-800);
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-zinc-950);
+    min-height: 100dvh;
+  }
+  .dark body {
+    background: #000000;
+    color: var(--color-zinc-50);
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
 }
 
-/* Brand maroon on white; the dark palette follows Chakra's `.dark` class on <html> (next-themes). */
+/* daisyUI greys a disabled button, but a colour utility on it wins: fade it as well. */
+@layer utilities {
+  .btn:disabled {
+    opacity: 0.5;
+  }
+}
+
+@plugin "daisyui" {
+  themes: false;
+  exclude: rootcolor, scrollbar, rootscrolllock, rootscrollgutter;
+}
+
+/* Brand maroon on white; the dark palette follows the `.dark` class on <html> (next-themes). */
 @plugin "daisyui/theme" {
   name: "mcbios";
   default: true;

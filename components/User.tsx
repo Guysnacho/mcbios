@@ -1,5 +1,4 @@
-import { Avatar } from "@/components/ui/avatar";
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { UserAvatar } from "./UserAvatar";
 
 export const User = ({
   fname,
@@ -11,13 +10,15 @@ export const User = ({
   /** admin | member */
   access: "admin" | "member" | undefined | null;
 }) => (
-  <Flex>
-    <Avatar src="https://api.dicebear.com/9.x/thumbs/png?seed=Lily&size=75" />
-    <Box ml="3">
-      <Text fontWeight="bold">
+  <div className="flex">
+    <UserAvatar name={[fname, lname].filter(Boolean).join(" ")} />
+    <div className="ml-3">
+      <p className="font-bold">
         {fname} {lname}
-      </Text>
-      <Text fontSize="sm">{access === "admin" ? "MCBIOS Admin" : "MCBIOS Member"}</Text>
-    </Box>
-  </Flex>
+      </p>
+      <p className="text-sm">
+        {access === "admin" ? "MCBIOS Admin" : "MCBIOS Member"}
+      </p>
+    </div>
+  </div>
 );

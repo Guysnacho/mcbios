@@ -1,16 +1,5 @@
 import { Events, useAnalytics } from "@/lib";
 import type { Recording } from "@/lib/swrFetchers";
-import {
-  Box,
-  Button,
-  Card,
-  Container,
-  Flex,
-  Heading,
-  Icon,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useCallback, useState } from "react";
 
@@ -55,131 +44,72 @@ export const MemberContent = ({ videos }: { videos?: Recording[] }) => {
 
   if (!videos?.length) {
     return (
-      <Flex
-        direction="column"
-        align="center"
-        justify="center"
-        py="16"
-        textAlign="center"
-      >
-        <Text fontSize="6xl" mb="4">
-          🎬
-        </Text>
-        <Heading
-          as="h3"
-          fontSize="xl"
-          fontWeight="semibold"
-          color={{ base: "gray.700", _dark: "gray.300" }}
-          mb="2"
-        >
+      <div className="flex flex-col items-center justify-center py-16 text-center">
+        <p className="text-6xl mb-4">🎬</p>
+        <h3 className="leading-tight text-xl font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
           No Recordings Available Yet
-        </Heading>
-        <Text color={{ base: "gray.500", _dark: "gray.400" }} maxW="md">
+        </h3>
+        <p className="text-zinc-500 dark:text-zinc-400 max-w-md">
           Conference recordings will appear here once they are uploaded. Check
           back after the next conference session.
-        </Text>
-      </Flex>
+        </p>
+      </div>
     );
   }
 
   const currentVideo = videos[currentIndex];
 
   return (
-    <Container maxW="5xl" px={{ base: 4, sm: 6, lg: 8 }} py="8">
+    <div className="mx-auto w-full md:px-6 lg:px-8 max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
       {/* Header Section */}
-      <Stack gap="2" textAlign="center" mb="8">
-        <Heading
-          as="h2"
-          fontSize="2xl"
-          fontWeight="bold"
-          color={{ base: "gray.800", _dark: "white" }}
-        >
+      <div className="flex flex-col gap-2 text-center mb-8">
+        <h2 className="leading-tight text-2xl font-bold text-zinc-800 dark:text-white">
           Conference Recordings
-        </Heading>
-        <Text
-          color={{ base: "gray.600", _dark: "gray.300" }}
-          maxW="2xl"
-          mx="auto"
-        >
+        </h2>
+        <p className="text-zinc-600 dark:text-zinc-300 max-w-2xl mx-auto">
           Catch up on sessions you missed or revisit your favorite
           presentations. Browse through our archive of past conference
           recordings below.
-        </Text>
-      </Stack>
+        </p>
+      </div>
 
       {/* Main Video Player */}
-      <Card.Root
-        mb="6"
-        overflow="hidden"
-        shadow="lg"
-        borderWidth="1px"
-        borderColor={{ base: "gray.200", _dark: "gray.700" }}
-      >
-        <Card.Body p="0">
-          <Box
-            position="relative"
-            paddingBottom="56.25%"
-            bg={{ base: "gray.900", _dark: "gray.950" }}
-            overflow="hidden"
-          >
+      <div className="flex flex-col rounded-lg border bg-white dark:bg-black mb-6 overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-700">
+        <div className="flex flex-1 flex-col p-0">
+          <div className="relative pb-[56.25%] bg-zinc-900 dark:bg-zinc-950 overflow-hidden">
             {!isCurrentLoaded ? (
               // Placeholder State - prevents iframe preloading
-              <Box
-                position="absolute"
-                inset="0"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                cursor="pointer"
+              <div
                 onClick={handleLoadVideo}
                 role="group"
+                className="group absolute inset-0 flex items-center justify-center cursor-pointer"
               >
-                <Box
-                  position="absolute"
-                  inset="0"
-                  bgGradient="to-t"
-                  gradientFrom="blackAlpha.600"
-                  gradientVia="transparent"
-                  gradientTo="transparent"
-                />
-                <Stack gap="4" align="center" zIndex="10">
-                  <Flex
-                    w="20"
-                    h="20"
-                    rounded="full"
-                    bg="whiteAlpha.900"
-                    align="center"
-                    justify="center"
-                    shadow="lg"
-                    transition="transform 0.2s"
-                    _groupHover={{ transform: "scale(1.1)" }}
-                  >
-                    <Icon boxSize="8" color="gray.800" ml="1">
-                      <Play />
-                    </Icon>
-                  </Flex>
-                  <Text color="white" fontSize="sm" fontWeight="medium">
+                <div className="absolute inset-0 bg-linear-to-t from-black/48 via-transparent to-transparent" />
+                <div className="flex flex-col gap-4 items-center z-[10]">
+                  <div className="flex w-20 h-20 rounded-full bg-white/92 items-center justify-center shadow-lg transition-transform group-hover:[transform:scale(1.1)]">
+                    <Play className="shrink-0 size-8 text-zinc-800 ml-1 dark:text-zinc-200" />
+                  </div>
+                  <p className="text-white text-sm font-medium">
                     Click to play
-                  </Text>
-                </Stack>
-              </Box>
+                  </p>
+                </div>
+              </div>
+            ) : currentVideo.source === "upload" ? (
+              <video
+                src={currentVideo.url ?? undefined}
+                controls
+                autoPlay
+                preload="metadata"
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  height: "100%",
+                  background: "black",
+                }}
+              />
             ) : (
-              currentVideo.source === "upload" ? (
-                <video
-                  src={currentVideo.url ?? undefined}
-                  controls
-                  autoPlay
-                  preload="metadata"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%",
-                    background: "black",
-                  }}
-                />
-              ) : (
               <iframe
                 title={currentVideo.title}
                 src={currentVideo.url ?? undefined}
@@ -194,164 +124,85 @@ export const MemberContent = ({ videos }: { videos?: Recording[] }) => {
                 allow="autoplay; fullscreen"
                 allowFullScreen
               />
-              )
             )}
-          </Box>
+          </div>
 
           {/* Video Info */}
-          <Box p="6">
-            <Flex align="start" justify="space-between">
-              <Box>
-                <Heading
-                  as="h3"
-                  fontSize="xl"
-                  fontWeight="semibold"
-                  color={{ base: "gray.800", _dark: "white" }}
-                  mb="1"
-                >
+          <div className="p-6">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="leading-tight text-xl font-semibold text-zinc-800 dark:text-white mb-1">
                   {currentVideo.title || "Untitled Session"}
-                </Heading>
-                <Text
-                  color={{ base: "gray.500", _dark: "gray.400" }}
-                  fontSize="sm"
-                >
+                </h3>
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm">
                   {formatDate(currentVideo.date)}
-                </Text>
-              </Box>
-              <Text
-                fontSize="sm"
-                color={{ base: "gray.400", _dark: "gray.500" }}
-              >
+                </p>
+              </div>
+              <p className="text-sm text-zinc-400 dark:text-zinc-500">
                 {currentIndex + 1} of {videos.length}
-              </Text>
-            </Flex>
-          </Box>
-        </Card.Body>
-      </Card.Root>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Navigation Controls */}
-      <Flex align="center" justify="center" gap="4" mb="8">
-        <Button
+      <div className="flex items-center justify-center gap-4 mb-8">
+        <button
+          type="button"
           onClick={handlePrevious}
-          variant="outline"
-          colorPalette="gray"
           aria-label="Previous video"
+          className="btn btn-outline"
         >
-          <Icon boxSize="5">
-            <ChevronLeft />
-          </Icon>
+          <ChevronLeft className="shrink-0 size-5" />
           Previous
-        </Button>
-        <Button
+        </button>
+        <button
+          type="button"
           onClick={handleNext}
-          variant="outline"
-          colorPalette="gray"
           aria-label="Next video"
+          className="btn btn-outline"
         >
           Next
-          <Icon boxSize="5">
-            <ChevronRight />
-          </Icon>
-        </Button>
-      </Flex>
+          <ChevronRight className="shrink-0 size-5" />
+        </button>
+      </div>
 
       {/* Thumbnail Strip */}
       {videos.length > 1 && (
-        <Box
-          borderTopWidth="1px"
-          borderColor={{ base: "gray.200", _dark: "gray.700" }}
-          pt="6"
-        >
-          <Heading
-            as="h4"
-            fontSize="sm"
-            fontWeight="medium"
-            color={{ base: "gray.500", _dark: "gray.400" }}
-            textTransform="uppercase"
-            letterSpacing="wide"
-            mb="4"
-          >
+        <div className="border-t border-zinc-200 dark:border-zinc-700 pt-6">
+          <h4 className="leading-tight text-sm font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide mb-4">
             All Recordings ({videos.length})
-          </Heading>
-          <Flex
-            gap="3"
-            overflowX="auto"
-            pb="4"
-            css={{
-              "&::-webkit-scrollbar": {
-                height: "6px",
-              },
-              "&::-webkit-scrollbar-thumb": {
-                background: "gray.300",
-                borderRadius: "3px",
-              },
-            }}
-          >
+          </h4>
+          <div className="flex gap-3 overflow-x-auto pb-4">
             {videos.map((video, index) => (
-              <Box
-                as="button"
+              <button
                 key={video.id}
                 onClick={() => handleThumbnailClick(index)}
-                flexShrink={0}
-                w="48"
-                rounded="lg"
-                overflow="hidden"
-                transition="all 0.2s"
-                borderWidth="2px"
-                borderColor={
-                  index === currentIndex
-                    ? { base: "blue.500", _dark: "blue.400" }
-                    : "transparent"
-                }
-                opacity={index === currentIndex ? 1 : 0.7}
-                _hover={{ opacity: 1 }}
+                className={`shrink-0 w-48 rounded-lg overflow-hidden transition-all border-2 hover:opacity-100 ${index === currentIndex ? "border-blue-500 dark:border-blue-400" : "border-transparent"} ${index === currentIndex ? "opacity-100" : "opacity-70"}`}
               >
-                <Flex
-                  bg={{ base: "gray.800", _dark: "gray.900" }}
-                  aspectRatio="16/9"
-                  align="center"
-                  justify="center"
-                >
-                  <Icon boxSize="8" color="whiteAlpha.600">
-                    <Play />
-                  </Icon>
-                </Flex>
-                <Box
-                  p="2"
-                  bg={{ base: "gray.50", _dark: "gray.800" }}
-                  textAlign="left"
-                >
-                  <Text
-                    fontSize="xs"
-                    fontWeight="medium"
-                    color={{ base: "gray.700", _dark: "gray.300" }}
-                    lineClamp={1}
-                  >
+                <div className="flex bg-zinc-800 dark:bg-zinc-900 aspect-[16/9] items-center justify-center">
+                  <Play className="shrink-0 size-8 text-white/48" />
+                </div>
+                <div className="p-2 bg-zinc-50 dark:bg-zinc-800 text-left">
+                  <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300 line-clamp-1">
                     {video.title || "Untitled"}
-                  </Text>
-                  <Text
-                    fontSize="xs"
-                    color={{ base: "gray.400", _dark: "gray.500" }}
-                  >
+                  </p>
+                  <p className="text-xs text-zinc-400 dark:text-zinc-500">
                     {formatDate(video.date)}
-                  </Text>
-                </Box>
-              </Box>
+                  </p>
+                </div>
+              </button>
             ))}
-          </Flex>
-        </Box>
+          </div>
+        </div>
       )}
 
       {/* Helper Text */}
-      <Text
-        textAlign="center"
-        fontSize="sm"
-        color={{ base: "gray.400", _dark: "gray.500" }}
-        mt="6"
-      >
+      <p className="text-center text-sm text-zinc-400 dark:text-zinc-500 mt-6">
         Having trouble viewing? Try refreshing the page or contact support.
-      </Text>
-    </Container>
+      </p>
+    </div>
   );
 };
 

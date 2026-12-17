@@ -1,15 +1,18 @@
 import { Footer } from "@/components/Footer";
 import Nav from "@/components/Nav";
 import { SuiteProviders } from "@/components/SuiteProviders";
-import { Provider } from "@/components/ui/provider";
-import { Toaster } from "@/components/ui/toaster";
+import { Providers } from "@/components/Providers";
+import { Toaster } from "@/components/toaster";
 import { Metadata } from "next";
 import "./suite.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://mcbios.org"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://mcbios.org",
+  ),
   title: {
-    default: "MCBIOS | MidSouth Computational Biology and Bioinformatics Society",
+    default:
+      "MCBIOS | MidSouth Computational Biology and Bioinformatics Society",
     template: "%s | MCBIOS",
   },
   description:
@@ -39,16 +42,16 @@ export const metadata: Metadata = {
 export default function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props;
   return (
-    <html suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <Provider>
+        <Providers>
           <SuiteProviders>
             <Nav />
             {children}
             <Footer />
             <Toaster />
           </SuiteProviders>
-        </Provider>
+        </Providers>
       </body>
     </html>
   );

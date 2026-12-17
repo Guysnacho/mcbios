@@ -1,7 +1,6 @@
-import { toaster } from "@/components/ui/toaster";
+import { toaster } from "@/components/toaster";
 import { memberRegistrationFetcher } from "@/lib";
 import { createClient } from "@/lib/supabase/client";
-import { Box, Flex, Spinner, Table } from "@chakra-ui/react";
 import useSWR from "swr";
 
 /**
@@ -16,7 +15,8 @@ export const Registrations = () => {
     () => memberRegistrationFetcher(client),
     {
       onError(err) {
-        toaster.error({
+        toaster.create({
+        type: "error",
           title: "Issue fetching registrations",
           description: err.message,
         });
@@ -25,74 +25,76 @@ export const Registrations = () => {
   );
 
   return (
-    <Box>
-      <Table.ScrollArea
-        maxH="500px"
-        overflowY="auto"
-        borderWidth="1px"
-        borderColor={{ base: "gray.200", _dark: "gray.700" }}
-        rounded="lg"
-      >
+    <div>
+      <div className="overflow-auto max-h-[500px] overflow-y-auto border border-zinc-200 dark:border-zinc-700 rounded-lg">
         {isLoading ? (
-          <Flex justify="center" align="center" minH="200px">
-            <Spinner size="lg" color="purple.500" />
-          </Flex>
+          <div className="flex justify-center items-center min-h-[200px]">
+            <span className="loading loading-spinner text-purple-500" />
+          </div>
         ) : (
-          <Table.Root variant="outline" striped size="sm">
-            <Table.Caption color={{ base: "slate.600", _dark: "gray.400" }}>
+          <table className="w-full border-collapse text-left text-sm [&_tbody_tr:nth-child(odd)]:bg-zinc-50 dark:[&_tbody_tr:nth-child(odd)]:bg-zinc-900">
+            <caption className="caption-bottom py-2 text-slate-600 dark:text-zinc-400">
               A view into all conference registrations.
-            </Table.Caption>
-            <Table.Header>
-              <Table.Row bg={{ base: "gray.50", _dark: "gray.800" }}>
+            </caption>
+            <thead>
+              <tr className="border-b bg-zinc-50 dark:bg-zinc-800">
                 {columns.map((header) => (
-                  <Table.ColumnHeader
+                  <th
                     key={header}
-                    color={{ base: "slate.900", _dark: "white" }}
-                    fontWeight="bold"
-                    fontSize="xs"
-                    textTransform="uppercase"
-                    py="3"
+                    className="px-3 py-2 text-slate-900 dark:text-white font-bold text-xs uppercase py-3"
                   >
                     {header}
-                  </Table.ColumnHeader>
+                  </th>
                 ))}
-              </Table.Row>
-            </Table.Header>
+              </tr>
+            </thead>
 
-            <Table.Body>
+            <tbody>
               {data?.map((user, idx) => (
-                <Table.Row key={user.user_id}>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                <tr key={user.user_id} className="border-b">
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
                     {idx + 1}
-                  </Table.Cell>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                  </td>
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
                     {user.fname} {user.lname}
-                  </Table.Cell>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                  </td>
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
                     {user.email}
-                  </Table.Cell>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                  </td>
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
                     {user.tierName ?? "—"}
-                  </Table.Cell>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                  </td>
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
                     {user.status}
-                  </Table.Cell>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
-                    {user.addons.length ? user.addons.map((a) => `${a.name} × ${a.quantity}`).join(", ") : "—"}
-                  </Table.Cell>
-                  <Table.Cell fontSize="sm" color={{ base: "slate.700", _dark: "gray.300" }}>
+                  </td>
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
+                    {user.addons.length
+                      ? user.addons
+                          .map((a) => `${a.name} × ${a.quantity}`)
+                          .join(", ")
+                      : "—"}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-slate-700 dark:text-zinc-300">
                     {user.institution}
-                  </Table.Cell>
-                </Table.Row>
+                  </td>
+                </tr>
               ))}
-            </Table.Body>
-          </Table.Root>
+            </tbody>
+          </table>
         )}
-      </Table.ScrollArea>
-    </Box>
+      </div>
+    </div>
   );
 };
 
-const columns = ["#", "Name", "Email", "Tier", "Status", "Add-ons", "Institution"];
+const columns = [
+  "#",
+  "Name",
+  "Email",
+  "Tier",
+  "Status",
+  "Add-ons",
+  "Institution",
+];
 
 export default Registrations;

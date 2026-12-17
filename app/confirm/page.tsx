@@ -5,16 +5,6 @@ import { DnaHelix } from "@/components/svg/DnaHelix";
 import { Events, useAnalytics } from "@/lib";
 import { useOrgId } from "@/lib/useOrgId";
 import {
-  Box,
-  Button,
-  Container,
-  Flex,
-  Heading,
-  Icon,
-  SimpleGrid,
-  Text,
-} from "@chakra-ui/react";
-import {
   AlertTriangle,
   ChevronLeft,
   Globe,
@@ -64,42 +54,15 @@ export default function Page({
       </Head>
 
       {/* Hero Section */}
-      <Box
-        as="section"
-        pt="40"
-        pb="16"
-        bg={{ base: "slate.50", _dark: "gray.900" }}
-        position="relative"
-        overflow="hidden"
-      >
-        <Box
-          position="absolute"
-          right="-80px"
-          top="50%"
-          transform="translateY(-50%) rotate(-10deg)"
-          opacity="0.03"
-          display={{ base: "none", lg: "block" }}
-        >
+      <section className="pt-40 pb-16 bg-slate-50 dark:bg-zinc-900 relative overflow-hidden">
+        <div className="absolute -right-[80px] top-[50%] [transform:translateY(-50%)_rotate(-10deg)] opacity-3 hidden lg:block">
           <DnaHelix className="w-48 h-100" color="#800000" opacity="1" />
-        </Box>
+        </div>
 
-        <Container
-          maxW="6xl"
-          px={{ base: 4, sm: 6, lg: 8 }}
-          position="relative"
-          zIndex="10"
-        >
-          <Flex
-            direction={{ base: "column", lg: "row" }}
-            align="center"
-            gap={{ base: 8, lg: 12 }}
-          >
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-6xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
             {/* Left - Image */}
-            <Box
-              flex="1"
-              maxW={{ base: "350px", lg: "450px" }}
-              order={{ base: 2, lg: 1 }}
-            >
+            <div className="flex-1 max-w-[350px] lg:max-w-[450px] order-2 lg:order-1">
               <Image
                 src="/images/conferenceroom.avif"
                 alt="Wood Conference Room, Photo by Aditya Sethia on Unsplash"
@@ -107,231 +70,114 @@ export default function Page({
                 height={700}
                 style={{ borderRadius: "24px", objectFit: "cover" }}
               />
-            </Box>
+            </div>
 
             {/* Right - Content */}
-            <Box flex="1" order={{ base: 1, lg: 2 }}>
+            <div className="flex-1 order-1 lg:order-2">
               {isValid ? (
                 <>
-                  <Flex align="center" gap="3" mb="4">
-                    <Flex
-                      p="3"
-                      bg={{ base: "emerald.100", _dark: "emerald.900" }}
-                      rounded="xl"
-                      align="center"
-                      justify="center"
-                    >
-                      <Icon color={{ base: "emerald.700", _dark: "emerald.300" }} boxSize="6">
-                        <LuPartyPopper />
-                      </Icon>
-                    </Flex>
-                    <Text
-                      fontSize="sm"
-                      fontWeight="bold"
-                      textTransform="uppercase"
-                      letterSpacing="widest"
-                      color={{ base: "emerald.700", _dark: "emerald.300" }}
-                    >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="flex p-3 bg-emerald-100 dark:bg-emerald-900 rounded-xl items-center justify-center">
+                      <LuPartyPopper className="shrink-0 text-emerald-700 dark:text-emerald-300 size-6" />
+                    </div>
+                    <p className="text-sm font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
                       Welcome Aboard
-                    </Text>
-                  </Flex>
-                  <Heading
-                    as="h1"
-                    fontSize={{ base: "3xl", md: "4xl" }}
-                    fontWeight="black"
-                    color={{ base: "slate.900", _dark: "white" }}
-                    mb="4"
-                    lineHeight="tight"
-                  >
+                    </p>
+                  </div>
+                  <h1 className="font-semibold text-3xl md:text-4xl text-slate-900 dark:text-white mb-4 leading-tight">
                     Thank You for Joining MCBIOS
-                  </Heading>
-                  <Text fontSize="lg" color={{ base: "slate.600", _dark: "gray.300" }} lineHeight="relaxed">
+                  </h1>
+                  <p className="text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
                     We appreciate your contribution and time! Your membership
                     helps advance computational biology and bioinformatics in
                     the MidSouth region.
-                  </Text>
+                  </p>
                 </>
               ) : (
                 <>
-                  <Flex align="center" gap="3" mb="4">
-                    <Flex
-                      p="3"
-                      bg={{ base: "orange.100", _dark: "orange.900" }}
-                      rounded="xl"
-                      align="center"
-                      justify="center"
-                    >
-                      <Icon color={{ base: "orange.700", _dark: "orange.300" }} boxSize="6">
-                        <AlertTriangle />
-                      </Icon>
-                    </Flex>
-                    <Text
-                      fontSize="sm"
-                      fontWeight="bold"
-                      textTransform="uppercase"
-                      letterSpacing="widest"
-                      color={{ base: "orange.700", _dark: "orange.300" }}
-                    >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="flex p-3 bg-orange-100 dark:bg-orange-900 rounded-xl items-center justify-center">
+                      <AlertTriangle className="shrink-0 text-orange-800 dark:text-orange-300 size-6" />
+                    </div>
+                    <p className="text-sm font-bold uppercase tracking-widest text-orange-800 dark:text-orange-300">
                       Oops
-                    </Text>
-                  </Flex>
-                  <Heading
-                    as="h1"
-                    fontSize={{ base: "3xl", md: "4xl" }}
-                    fontWeight="black"
-                    color={{ base: "slate.900", _dark: "white" }}
-                    mb="4"
-                    lineHeight="tight"
-                  >
+                    </p>
+                  </div>
+                  <h1 className="font-semibold text-3xl md:text-4xl text-slate-900 dark:text-white mb-4 leading-tight">
                     Something Went Wrong
-                  </Heading>
-                  <Text fontSize="lg" color={{ base: "slate.600", _dark: "gray.300" }} lineHeight="relaxed">
+                  </h1>
+                  <p className="text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
                     If you were in the middle of a registration, please try
                     again later or reach out to us. If you got here by accident,
                     no worries!
-                  </Text>
+                  </p>
                 </>
               )}
 
-              <Button
-                asChild
-                mt="8"
-                size="lg"
-                bg={isValid ? "red.700" : "orange.600"}
-                color="white"
-                fontWeight="bold"
-                _hover={{ bg: isValid ? "red.800" : "orange.700" }}
+              <Link
+                type="button"
+                href={
+                  isValid && isMcbiosOrg
+                    ? "/membership?confirmed=true"
+                    : isValid
+                      ? "https://mcbios.com"
+                      : "/"
+                }
+                className={`btn btn-lg mt-8 text-white font-bold ${isValid ? "bg-red-800" : "bg-orange-600"} ${isValid ? "hover:bg-red-950" : "hover:bg-orange-800"}`}
               >
-                <Link
-                  href={
-                    isValid && isMcbiosOrg
-                      ? "/membership?confirmed=true"
-                      : isValid
-                        ? "https://mcbios.com"
-                        : "/"
-                  }
-                >
-                  <ChevronLeft size={18} />
-                  {isValid && isMcbiosOrg ? "Go to Membership" : "Return Home"}
-                </Link>
-              </Button>
-            </Box>
-          </Flex>
-        </Container>
-      </Box>
+                <ChevronLeft size={18} />
+                {isValid && isMcbiosOrg ? "Go to Membership" : "Return Home"}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Benefits Section - Only show if valid */}
       {isValid && (
-        <Box
-          as="section"
-          py="20"
-          bg={{ base: "white", _dark: "gray.950" }}
-          position="relative"
-          overflow="hidden"
-        >
-          <Box
-            position="absolute"
-            left="-60px"
-            bottom="-80px"
-            opacity="0.02"
-            transform="rotate(15deg)"
-            display={{ base: "none", xl: "block" }}
-          >
+        <section className="py-20 bg-white dark:bg-zinc-950 relative overflow-hidden">
+          <div className="absolute -left-[60px] -bottom-[80px] opacity-2 [transform:rotate(15deg)] hidden xl:block">
             <DnaHelix className="w-48 h-100" color="#800000" opacity="1" />
-          </Box>
+          </div>
 
-          <Container
-            maxW="6xl"
-            px={{ base: 4, sm: 6, lg: 8 }}
-            position="relative"
-            zIndex="10"
-          >
-            <Flex align="center" gap="3" mb="3" justify="center">
-              <Icon color="red.700" boxSize="5">
-                <Sparkles />
-              </Icon>
-              <Text
-                fontSize="sm"
-                fontWeight="bold"
-                textTransform="uppercase"
-                letterSpacing="widest"
-                color="red.700"
-              >
+          <div className="mx-auto w-full md:px-6 lg:px-8 max-w-6xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+            <div className="flex items-center gap-3 mb-3 justify-center">
+              <Sparkles className="shrink-0 text-red-800 size-5 dark:text-red-300" />
+              <p className="text-sm font-bold uppercase tracking-widest text-red-800 dark:text-red-300">
                 Member Benefits
-              </Text>
-            </Flex>
-            <Heading
-              as="h2"
-              fontSize={{ base: "2xl", md: "3xl" }}
-              fontWeight="black"
-              color={{ base: "slate.900", _dark: "white" }}
-              mb="12"
-              textAlign="center"
-            >
+              </p>
+            </div>
+            <h2 className="font-semibold leading-tight text-2xl md:text-3xl text-slate-900 dark:text-white mb-12 text-center">
               What You Get as a Member
-            </Heading>
+            </h2>
 
-            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {perks.map((perk, idx) => (
-                <Box
+                <div
                   key={idx}
-                  p="6"
-                  bg={{ base: "slate.50", _dark: "gray.800" }}
-                  rounded="2xl"
-                  borderWidth="1px"
-                  borderColor={{ base: "slate.200", _dark: "gray.700" }}
-                  transition="all 0.2s"
-                  _hover={{ borderColor: "red.200", shadow: "md" }}
+                  className="p-6 bg-slate-50 dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-700 transition-all hover:border-red-200 hover:shadow-md"
                 >
-                  <Flex
-                    w="12"
-                    h="12"
-                    bg="red.100"
-                    rounded="xl"
-                    align="center"
-                    justify="center"
-                    mb="4"
-                  >
-                    <Icon color="red.700" boxSize="6">
-                      <perk.icon />
-                    </Icon>
-                  </Flex>
-                  <Heading
-                    as="h3"
-                    fontSize="md"
-                    fontWeight="bold"
-                    color={{ base: "slate.900", _dark: "white" }}
-                    mb="2"
-                  >
+                  <div className="flex w-12 h-12 bg-red-100 rounded-xl items-center justify-center mb-4 dark:bg-red-950">
+                    <perk.icon className="shrink-0 text-red-800 size-6 dark:text-red-300" />
+                  </div>
+                  <h3 className="leading-tight text-base font-bold text-slate-900 dark:text-white mb-2">
                     {perk.heading}
-                  </Heading>
-                  <Text fontSize="sm" color={{ base: "slate.600", _dark: "gray.300" }} lineHeight="relaxed">
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
                     {perk.blurb}
-                  </Text>
-                </Box>
+                  </p>
+                </div>
               ))}
-            </SimpleGrid>
+            </div>
 
-            <Flex
-              mt="12"
-              p="6"
-              bg={{ base: "emerald.50", _dark: "emerald.950" }}
-              rounded="2xl"
-              borderWidth="1px"
-              borderColor={{ base: "emerald.200", _dark: "emerald.800" }}
-              align="center"
-              justify="center"
-              gap="3"
-            >
-              <Icon color={{ base: "emerald.600", _dark: "emerald.400" }} boxSize="5">
-                <LuCircleCheck />
-              </Icon>
-              <Text color={{ base: "emerald.800", _dark: "emerald.200" }} fontWeight="medium">
+            <div className="flex mt-12 p-6 bg-emerald-50 dark:bg-emerald-950 rounded-2xl border border-emerald-200 dark:border-emerald-800 items-center justify-center gap-3">
+              <LuCircleCheck className="shrink-0 text-emerald-600 dark:text-emerald-400 size-5" />
+              <p className="text-emerald-800 dark:text-emerald-200 font-medium">
                 Your membership is now active. Check your email for next steps!
-              </Text>
-            </Flex>
-          </Container>
-        </Box>
+              </p>
+            </div>
+          </div>
+        </section>
       )}
     </>
   );

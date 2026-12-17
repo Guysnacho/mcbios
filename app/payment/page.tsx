@@ -12,7 +12,12 @@ function Status() {
   return (
     <main className="mx-auto max-w-lg px-4 py-10">
       <PageViewTracker event={Events.NAV.PAYMENT} />
-      <PaymentStatus config={suiteConfig} sessionId={sessionId} registerHref="/events" homeHref="/" />
+      <PaymentStatus
+        config={suiteConfig}
+        sessionId={sessionId}
+        registerHref="/events"
+        homeHref="/"
+      />
     </main>
   );
 }

@@ -1,19 +1,8 @@
+import NextLink from "next/link";
 import { PaymentAnalyticsTrigger } from "@/components/payment/PaymentAnalyticsTrigger";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { getOrgId } from "@/lib/org";
-import {
-  Alert,
-  Box,
-  Button,
-  Center,
-  Container,
-  Heading,
-  Image,
-  Link,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import { ChevronLeft } from "lucide-react";
 import { Metadata } from "next";
 
@@ -54,46 +43,44 @@ export default async function Page({
   const isComplete = status === "complete";
 
   return (
-    <Container maxW="lg" py={10}>
+    <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-lg py-10">
       <PageViewTracker event={Events.NAV.PAYMENT} />
-      <Center>
-        <Stack gap={6} textAlign="center">
+      <div className="flex items-center justify-center">
+        <div className="flex flex-col gap-6 text-center">
           {/* Logo */}
-          <Box>
-            <Image
+          <div>
+            <img
               src="/images/logo.jpg"
               alt="MCBIOS Logo"
-              mx="auto"
               style={{
                 maskImage:
                   "linear-gradient(to left, transparent 0%, black 20%, black 80%, transparent 100%)",
               }}
+              className="mx-auto"
             />
-          </Box>
+          </div>
 
           {isComplete && <PaymentAnalyticsTrigger />}
 
           {/* Title */}
-          <Heading size="lg">
+          <h2 className="font-semibold leading-tight text-xl">
             {isComplete ? "Payment Confirmed" : "Payment Issue"}
-          </Heading>
+          </h2>
 
           {/* Status Message */}
-          <Alert.Root
-            status={isComplete ? "success" : "error"}
-            variant="subtle"
-            textAlign="left"
+          <div
+            className={`alert text-left ${isComplete ? "alert-success alert-soft" : "alert-error alert-soft"}`}
           >
-            <Alert.Description>
+            <div>
               {isComplete ? (
                 <>
                   Thank you for your contribution to the society! A confirmation
                   email has been sent to{" "}
-                  <Text as="span" fontWeight="medium">
+                  <span className="font-medium">
                     {customer_email
                       ? customer_email + "."
                       : "the provided email."}
-                  </Text>
+                  </span>
                 </>
               ) : (
                 <>
@@ -102,31 +89,28 @@ export default async function Page({
                   attempting another purchase.
                 </>
               )}
-            </Alert.Description>
-          </Alert.Root>
+            </div>
+          </div>
 
           {/* Navigation */}
-          <Link href="/" asChild>
-            <Button mx="auto" colorPalette="teal" variant="solid" gap={2}>
-              <ChevronLeft size={18} />
-              Home
-            </Button>
-          </Link>
+          <NextLink href="/" className="btn bg-teal-700 text-white mx-auto gap-2 underline-offset-2 hover:underline hover:no-underline">
+            <ChevronLeft size={18} />
+            Home
+          </NextLink>
 
           {/* Support */}
-          <Text fontSize="sm">
+          <p className="text-sm">
             If you have any questions, please email{" "}
-            <Link
+            <a
               href="mailto:team@tunjiproductions.com"
-              color="blue.600"
-              textDecoration="underline"
+              className="underline-offset-2 hover:underline text-blue-600 underline dark:text-blue-400"
             >
               team@tunjiproductions.com
-            </Link>
+            </a>
             .
-          </Text>
-        </Stack>
-      </Center>
-    </Container>
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }

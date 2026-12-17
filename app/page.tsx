@@ -1,27 +1,11 @@
 "use client";
 
+import { toaster } from "@/components/toaster";
 import { MembershipPlans } from "@/components/MembershipPlans";
 import { DnaHelix } from "@/components/svg/DnaHelix";
 import { useRegistrationStatus } from "@/lib/registration";
-import { toaster } from "@/components/ui/toaster";
 import { Events, membershipBenefits } from "@/lib/constants";
 import { PageViewTracker } from "@/components/PageViewTracker";
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  Container,
-  Flex,
-  Grid,
-  GridItem,
-  Heading,
-  Icon,
-  Image,
-  SimpleGrid,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import {
   ArrowRight,
   CheckCircle,
@@ -66,521 +50,283 @@ export default function Page({
   }, 500);
 
   return (
-    <Box>
+    <div>
       <PageViewTracker event={Events.NAV.HOME} />
       {/* Hero Section */}
-      <Box
-        position="relative"
-        overflow="hidden"
-        bg="white"
-        _dark={{ bg: "gray.900" }}
-      >
+      <div className="relative overflow-hidden bg-white dark:bg-zinc-900">
         {/* Background DNA Helix decorations */}
-        <Box
-          position="absolute"
-          right={-20}
-          top={0}
-          h="full"
-          opacity={0.05}
-          display={{ base: "none", xl: "block" }}
-        >
+        <div className="absolute -right-20 top-0 h-full opacity-5 hidden xl:block">
           <DnaHelix className="h-full" color="currentColor" opacity="1" />
-        </Box>
-        <Box
-          position="absolute"
-          left={-20}
-          bottom={0}
-          h="60%"
-          opacity={0.03}
-          display={{ base: "none", lg: "block" }}
-        >
+        </div>
+        <div className="absolute -left-20 bottom-0 h-[60%] opacity-3 hidden lg:block">
           <DnaHelix className="h-full" color="currentColor" opacity="1" />
-        </Box>
+        </div>
 
-        <Container maxW="7xl" py={{ base: 12, md: 20 }} position="relative">
-          <Grid
-            templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
-            gap={{ base: 10, lg: 16 }}
-            alignItems="center"
-          >
+        <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-7xl py-12 md:py-20 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16 items-center">
             {/* Left Content */}
-            <GridItem>
-              <Stack gap={6}>
+            <div>
+              <div className="flex flex-col gap-6">
                 {/* Badge */}
-                <Badge
-                  colorPalette="red"
-                  variant="subtle"
-                  px={3}
-                  py={1}
-                  borderRadius="full"
-                  w="fit-content"
-                  fontSize="xs"
-                  fontWeight={600}
-                  textTransform="uppercase"
-                  letterSpacing="wide"
-                >
-                  <Flex align="center" gap={2}>
-                    <Box w={2} h={2} bg="red.500" borderRadius="full" />
-                    {registration.open ? "MCBIOS 2027 Registration is open!" : "MCBIOS 2027 Registration opening soon!"}
-                  </Flex>
-                </Badge>
+                <span className="badge px-3 py-1 bg-red-50 text-red-800 border-0 dark:bg-red-950 dark:text-red-200 rounded-full w-[fit-content] text-xs font-semibold uppercase tracking-wide">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 bg-red-500 rounded-full" />
+                    {registration.open
+                      ? "MCBIOS 2027 Registration is open!"
+                      : "MCBIOS 2027 Registration opening soon!"}
+                  </div>
+                </span>
 
                 {/* Headline */}
-                <Image src="/images/logo.jpg" w={[250, null, null, 300]} />
-                <Heading
-                  as="h1"
-                  fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
-                  fontWeight={700}
-                  lineHeight={1.1}
-                  color="gray.900"
-                  _dark={{ color: "white" }}
-                >
+                <img
+                  src="/images/logo.jpg"
+                  alt="MCBIOS"
+                  className="w-[250px] lg:w-[300px]"
+                />
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.1] text-zinc-900 dark:text-white">
                   Frontiers of{" "}
-                  <Text as="span" color="red.700" _dark={{ color: "red.400" }}>
+                  <span className="text-red-800 dark:text-red-400">
                     Computational
-                  </Text>
+                  </span>
                   <br />
-                  <Text as="span" color="red.700" _dark={{ color: "red.400" }}>
+                  <span className="text-red-800 dark:text-red-400">
                     Biology
-                  </Text>{" "}
+                  </span>{" "}
                   & Data
-                </Heading>
+                </h1>
 
                 {/* Subtext */}
-                <Text
-                  fontSize={{ base: "md", md: "lg" }}
-                  color="gray.600"
-                  _dark={{ color: "gray.400" }}
-                  maxW="lg"
-                >
+                <p className="text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-lg">
                   Advancing the MidSouth research community through innovation,
                   interdisciplinary collaboration, and excellence in
                   bioinformatics education since 2004.
-                </Text>
+                </p>
 
                 {/* CTA Buttons */}
-                <Flex gap={4} flexWrap="wrap">
-                  <Button
-                    size="lg"
-                    bg="red.700"
-                    color="white"
-                    fontWeight={600}
-                    _hover={{ bg: "red.800" }}
+                <div className="flex gap-4 flex-wrap">
+                  <button
+                    type="button"
                     disabled={!registration.open}
                     onClick={() => router.push("/events")}
+                    className="btn btn-lg bg-red-800 text-white font-semibold hover:bg-red-950"
                   >
-                    {registration.open ? "Register for 2027" : registration.label}
+                    {registration.open
+                      ? "Register for 2027"
+                      : registration.label}
                     <ArrowRight size={18} />
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    borderColor="gray.300"
-                    color="gray.700"
-                    _dark={{ borderColor: "gray.600", color: "gray.200" }}
-                    fontWeight={500}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => router.push("/leadership")}
+                    className="btn btn-outline btn-lg border-zinc-300 text-zinc-700 dark:border-zinc-600 dark:text-zinc-200 font-medium"
                   >
                     Learn More
-                  </Button>
-                </Flex>
+                  </button>
+                </div>
 
                 {/* Stats */}
-                <Flex gap={{ base: 6, md: 10 }} mt={4} flexWrap="wrap">
+                <div className="flex gap-6 md:gap-10 mt-4 flex-wrap">
                   {stats.map((stat) => (
-                    <Box key={stat.label}>
-                      <Text
-                        fontSize={{ base: "2xl", md: "3xl" }}
-                        fontWeight={700}
-                        color="red.700"
-                        _dark={{ color: "red.400" }}
-                      >
+                    <div key={stat.label}>
+                      <p className="text-2xl md:text-3xl font-bold text-red-800 dark:text-red-400">
                         {stat.value}
-                      </Text>
-                      <Text
-                        fontSize="xs"
-                        color="gray.500"
-                        textTransform="uppercase"
-                        letterSpacing="wide"
-                      >
+                      </p>
+                      <p className="text-xs text-zinc-500 uppercase tracking-wide dark:text-zinc-400">
                         {stat.label}
-                      </Text>
-                    </Box>
+                      </p>
+                    </div>
                   ))}
-                </Flex>
-              </Stack>
-            </GridItem>
+                </div>
+              </div>
+            </div>
 
             {/* Right Content - Image */}
-            <GridItem position="relative">
+            <div className="relative">
               {/* Background box with tilt */}
-              <Box
-                position="absolute"
-                top={-4}
-                left={-4}
-                right={-4}
-                bottom={-4}
-                bg="red.800/5"
-                _dark={{ bg: "red.400/10" }}
-                borderRadius="40px"
-                transform="rotate(-3deg)"
-              />
-              <Box
-                position="relative"
-                borderRadius="32px"
-                overflow="hidden"
-                boxShadow="2xl"
-                transform="rotate(2deg)"
-              >
-                <Image
+              <div className="absolute -top-4 -left-4 -right-4 -bottom-4 bg-red-950/5 dark:bg-red-400/10 rounded-[40px] [transform:rotate(-3deg)]" />
+              <div className="relative rounded-[32px] overflow-hidden shadow-2xl [transform:rotate(2deg)]">
+                <img
                   src="/images/banners/lab-hero.png"
                   alt="Laboratory research"
-                  w="full"
-                  h={{ base: "300px", md: "400px" }}
-                  objectFit="cover"
+                  className="w-full h-[300px] md:h-[400px] object-cover"
                 />
                 {/* Decorative overlay */}
-                <Box
-                  position="absolute"
-                  top={0}
-                  left={0}
-                  right={0}
-                  bottom={0}
-                  bgGradient="to-t"
-                  gradientFrom="blackAlpha.400"
-                  gradientTo="transparent"
-                />
-              </Box>
+                <div className="absolute top-0 left-0 right-0 bottom-0 bg-linear-to-t from-black/24 to-transparent" />
+              </div>
 
               {/* Research Focus Card */}
-              <Card.Root
-                position={{ base: "relative", md: "absolute" }}
-                bottom={{ md: -6 }}
-                right={{ md: -6 }}
-                mt={{ base: 4, md: 0 }}
-                maxW={{ base: "full", md: "280px" }}
-                bg="white"
-                _dark={{ bg: "gray.800" }}
-                boxShadow="xl"
-                borderRadius="xl"
-                p={4}
-              >
-                <Flex gap={3}>
-                  <Flex
-                    w={10}
-                    h={10}
-                    bg="red.100"
-                    _dark={{ bg: "red.900" }}
-                    borderRadius="lg"
-                    align="center"
-                    justify="center"
-                    flexShrink={0}
-                  >
-                    <Icon color="red.600" _dark={{ color: "red.400" }}>
-                      <TriangleAlert size={20} />
-                    </Icon>
-                  </Flex>
-                  <Box>
-                    <Text
-                      fontWeight={600}
-                      fontSize="sm"
-                      color="gray.900"
-                      _dark={{ color: "white" }}
-                    >
+              <div className="flex flex-col border relative md:absolute md:-bottom-6 md:-right-6 mt-4 md:mt-0 max-w-full md:max-w-[280px] bg-white dark:bg-zinc-800 shadow-xl rounded-xl p-4">
+                <div className="flex gap-3">
+                  <div className="flex w-10 h-10 bg-red-100 dark:bg-red-950 rounded-lg items-center justify-center shrink-0">
+                    <TriangleAlert
+                      size={20}
+                      className="shrink-0 size-4 text-red-600 dark:text-red-400"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm text-zinc-900 dark:text-white">
                       Research Focus
-                    </Text>
-                    <Text
-                      fontSize="xs"
-                      color="gray.500"
-                      _dark={{ color: "gray.400" }}
-                      mt={1}
-                    >
+                    </p>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                       Bridging the critical gap between raw biological data and
                       clinical computational insights.
-                    </Text>
-                  </Box>
-                </Flex>
-              </Card.Root>
-            </GridItem>
-          </Grid>
-        </Container>
-      </Box>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Society Objectives Section */}
-      <Box
-        py={{ base: 16, md: 24 }}
-        bg="gray.50"
-        _dark={{ bg: "gray.800" }}
-        position="relative"
-      >
+      <div className="py-16 md:py-24 bg-zinc-50 dark:bg-zinc-800 relative">
         {/* Background decoration */}
-        <Box
-          position="absolute"
-          right={0}
-          top="50%"
-          transform="translateY(-50%)"
-          opacity={0.02}
-          display={{ base: "none", lg: "block" }}
-        >
+        <div className="absolute right-0 top-[50%] [transform:translateY(-50%)] opacity-2 hidden lg:block">
           <DnaHelix className="h-96" color="currentColor" opacity="1" />
-        </Box>
+        </div>
 
-        <Container maxW="7xl" position="relative">
-          <Stack gap={12}>
+        <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-7xl relative">
+          <div className="flex flex-col gap-12">
             {/* Section Header */}
-            <Box textAlign="center" maxW="2xl" mx="auto">
-              <Text
-                fontSize="sm"
-                fontWeight={600}
-                textTransform="uppercase"
-                letterSpacing="wider"
-                color="red.600"
-                _dark={{ color: "red.400" }}
-                mb={2}
-              >
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-sm font-semibold uppercase tracking-wider text-red-600 dark:text-red-400 mb-2">
                 Our Mission
-              </Text>
-              <Heading
-                as="h2"
-                fontSize={{ base: "2xl", md: "3xl", lg: "4xl" }}
-                fontWeight={700}
-                color="gray.900"
-                _dark={{ color: "white" }}
-                mb={4}
-              >
+              </p>
+              <h2 className="leading-tight text-2xl md:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white mb-4">
                 Society Objectives
-              </Heading>
-              <Text
-                color="gray.600"
-                _dark={{ color: "gray.400" }}
-                fontSize={{ base: "md", md: "lg" }}
-              >
+              </h2>
+              <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg">
                 MCBIOS is dedicated to creating a vibrant ecosystem where data
                 science meets biological innovation.
-              </Text>
-            </Box>
+              </p>
+            </div>
 
             {/* Objectives Grid */}
-            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={6}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {objectives.map((objective) => (
-                <Card.Root
+                <div
                   key={objective.title}
-                  bg="white"
-                  _dark={{ bg: "gray.900", borderColor: "gray.700" }}
-                  borderRadius="xl"
-                  p={6}
-                  boxShadow="sm"
-                  borderWidth="1px"
-                  borderColor="gray.100"
-                  transition="all 0.2s"
-                  _hover={{ boxShadow: "md", transform: "translateY(-2px)" }}
+                  className="flex flex-col border bg-white dark:bg-zinc-900 dark:border-zinc-700 rounded-xl p-6 shadow-sm border border-zinc-100 transition-all hover:shadow-md hover:[transform:translateY(-2px)]"
                 >
-                  <Stack gap={4}>
-                    <Flex
-                      w={12}
-                      h={12}
-                      bg="red.50"
-                      _dark={{ bg: "red.900" }}
-                      borderRadius="lg"
-                      align="center"
-                      justify="center"
-                    >
-                      <Icon color="red.600" _dark={{ color: "red.400" }}>
-                        <objective.icon size={24} />
-                      </Icon>
-                    </Flex>
-                    <Heading
-                      as="h3"
-                      fontSize="lg"
-                      fontWeight={600}
-                      color="gray.900"
-                      _dark={{ color: "white" }}
-                    >
+                  <div className="flex flex-col gap-4">
+                    <div className="flex w-12 h-12 bg-red-50 dark:bg-red-950 rounded-lg items-center justify-center">
+                      <objective.icon
+                        size={24}
+                        className="shrink-0 size-4 text-red-600 dark:text-red-400"
+                      />
+                    </div>
+                    <h3 className="leading-tight text-lg font-semibold text-zinc-900 dark:text-white">
                       {objective.title}
-                    </Heading>
-                    <Text
-                      fontSize="sm"
-                      color="gray.600"
-                      _dark={{ color: "gray.400" }}
-                    >
+                    </h3>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
                       {objective.description}
-                    </Text>
-                  </Stack>
-                </Card.Root>
+                    </p>
+                  </div>
+                </div>
               ))}
-            </SimpleGrid>
-          </Stack>
-        </Container>
-      </Box>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Membership Section */}
-      <Box
-        py={{ base: 16, md: 24 }}
-        bg="gray.800"
-        _dark={{ bg: "gray.950" }}
-        position="relative"
-        overflow="hidden"
-      >
+      <div className="py-16 md:py-24 bg-zinc-800 dark:bg-zinc-950 relative overflow-hidden">
         {/* Background decoration */}
-        <Box
-          position="absolute"
-          left={0}
-          top={0}
-          h="full"
-          opacity={0.05}
-          display={{ base: "none", lg: "block" }}
-        >
+        <div className="absolute left-0 top-0 h-full opacity-5 hidden lg:block">
           <DnaHelix className="h-full" color="white" opacity="1" />
-        </Box>
+        </div>
 
-        <Container maxW="7xl" position="relative">
-          <Grid
-            templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
-            gap={{ base: 12, lg: 16 }}
-            alignItems="start"
-          >
+        <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-7xl relative">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 lg:gap-16 items-start">
             {/* Left - Benefits */}
-            <Stack gap={8}>
-              <Box>
-                <Heading
-                  as="h2"
-                  fontSize={{ base: "2xl", md: "3xl" }}
-                  fontWeight={700}
-                  color="white"
-                  mb={4}
-                >
+            <div className="flex flex-col gap-8">
+              <div>
+                <h2 className="leading-tight text-2xl md:text-3xl font-bold text-white mb-4">
                   Join the MCBIOS Community
-                </Heading>
-                <Text color="gray.300" fontSize="lg">
+                </h2>
+                <p className="text-zinc-300 text-lg">
                   Unlock exclusive benefits and professional networking in the
                   premier bioinformatics network of the MidSouth.
-                </Text>
-              </Box>
+                </p>
+              </div>
 
-              <Stack gap={3}>
+              <div className="flex flex-col gap-3">
                 {membershipBenefits.map((benefit) => (
-                  <Flex key={benefit} align="center" gap={3}>
-                    <Flex
-                      w={6}
-                      h={6}
-                      bg="red.600"
-                      borderRadius="full"
-                      align="center"
-                      justify="center"
-                      flexShrink={0}
-                    >
+                  <div key={benefit} className="flex items-center gap-3">
+                    <div className="flex w-6 h-6 bg-red-600 rounded-full items-center justify-center shrink-0">
                       <CheckCircle size={14} color="white" />
-                    </Flex>
-                    <Text
-                      color="gray.200"
-                      fontSize="sm"
-                      textTransform="uppercase"
-                      letterSpacing="wide"
-                    >
+                    </div>
+                    <p className="text-zinc-200 text-sm uppercase tracking-wide">
                       {benefit}
-                    </Text>
-                  </Flex>
+                    </p>
+                  </div>
                 ))}
-              </Stack>
+              </div>
 
-              <Flex gap={4} align="center" mt={4}>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  borderColor="white"
-                  color="white"
-                  _hover={{ bg: "whiteAlpha.100" }}
+              <div className="flex gap-4 items-center mt-4">
+                <button
+                  type="button"
                   disabled={!registration.open}
                   onClick={() => router.push("/events")}
+                  className="btn btn-outline btn-lg border-white text-white hover:bg-white/6"
                 >
                   {registration.open ? "Register for 2027" : registration.label}
-                </Button>
-              </Flex>
-            </Stack>
+                </button>
+              </div>
+            </div>
 
             {/* Right - Pricing Cards */}
             <MembershipPlans
               variant="card"
               onPlanSelect={() => router.push("/membership")}
             />
-          </Grid>
-        </Container>
-      </Box>
+          </div>
+        </div>
+      </div>
 
       {/* CTA Section */}
-      <Box
-        py={{ base: 16, md: 24 }}
-        bg="gray.100"
-        _dark={{ bg: "gray.900" }}
-        position="relative"
-      >
-        <Container maxW="4xl">
-          <Card.Root
-            bg="white"
-            _dark={{ bg: "gray.800" }}
-            borderRadius="2xl"
-            boxShadow="xl"
-            overflow="hidden"
-            position="relative"
-          >
+      <div className="py-16 md:py-24 bg-zinc-100 dark:bg-zinc-900 relative">
+        <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-4xl">
+          <div className="flex flex-col border bg-white dark:bg-zinc-800 rounded-2xl shadow-xl overflow-hidden relative">
             {/* Background decoration */}
-            <Box position="absolute" right={-10} top={-10} opacity={0.05}>
+            <div className="absolute -right-10 -top-10 opacity-5">
               <DnaHelix
                 className="h-64 w-32"
                 color="currentColor"
                 opacity="1"
               />
-            </Box>
+            </div>
 
-            <Box p={{ base: 8, md: 12 }} textAlign="center" position="relative">
-              <Heading
-                as="h2"
-                fontSize={{ base: "2xl", md: "3xl" }}
-                fontWeight={700}
-                color="gray.900"
-                _dark={{ color: "white" }}
-                mb={4}
-              >
+            <div className="p-8 md:p-12 text-center relative">
+              <h2 className="leading-tight text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white mb-4">
                 Ready to shape the future of bioinformatics?
-              </Heading>
-              <Text
-                color="gray.600"
-                _dark={{ color: "gray.400" }}
-                mb={8}
-                maxW="lg"
-                mx="auto"
-              >
+              </h2>
+              <p className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-lg mx-auto">
                 Join our community of researchers, educators, and innovators
                 making a difference in computational biology.
-              </Text>
-              <Flex gap={4} justify="center" flexWrap="wrap">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  borderColor="gray.300"
-                  color="gray.700"
-                  _dark={{ borderColor: "gray.600", color: "gray.200" }}
-                  fontWeight={500}
+              </p>
+              <div className="flex gap-4 justify-center flex-wrap">
+                <button
+                  type="button"
                   disabled={!registration.open}
                   onClick={() => router.push("/events")}
+                  className="btn btn-outline btn-lg border-zinc-300 text-zinc-700 dark:border-zinc-600 dark:text-zinc-200 font-medium"
                 >
                   {registration.open ? "Register for 2027" : registration.label}
-                </Button>
-                <Button
-                  size="lg"
-                  bg="red.700"
-                  color="white"
-                  fontWeight={600}
-                  _hover={{ bg: "red.800" }}
+                </button>
+                <button
+                  type="button"
                   onClick={() => router.push("/membership")}
+                  className="btn btn-lg bg-red-800 text-white font-semibold hover:bg-red-950"
                 >
                   Become a Member
-                </Button>
-              </Flex>
-            </Box>
-          </Card.Root>
-        </Container>
-      </Box>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Sticky Bottom Nav (Mobile) */}
       {/* <Box
@@ -644,7 +390,7 @@ export default function Page({
 
       {/* Spacer for fixed bottom nav on mobile */}
       {/* <Box display={{ base: "block", lg: "none" }} h="60px" /> */}
-    </Box>
+    </div>
   );
 }
 

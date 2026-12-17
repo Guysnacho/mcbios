@@ -1,39 +1,21 @@
 "use client";
 
+import { Dialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
+import { UserAvatar } from "@/components/UserAvatar";
+
 import { AdminPanel } from "@/components/dashboard/admin/AdminPanel";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { MemberContent } from "@/components/dashboard/admin/MemberContent";
 import { suiteConfig } from "@/suite.config";
 import { RegistrationForm } from "@conferencesuite/ui";
-import { Avatar } from "@/components/ui/avatar";
-import {
-  DrawerRoot,
-  DrawerContent,
-  DrawerBody,
-  DrawerCloseTrigger,
-  DrawerHeader,
-  DrawerTitle,
-} from "@/components/ui/drawer";
 import { authFetcher } from "@/lib";
 import { useUserStore, UserStore } from "@/lib/store/userStore";
 import useStore from "@/lib/store/useStore";
 import { createClient } from "@/lib/supabase/client";
-import {
-  Badge,
-  Box,
-  Button,
-  Card,
-  Container,
-  Flex,
-  Heading,
-  Icon,
-  Link,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import Head from "next/head";
-import { ChevronLeft, Menu, Shield, User, Video } from "lucide-react";
+import { Menu, Shield, User, Video, X } from "lucide-react";
 import { useState } from "react";
 import useSWR from "swr";
 
@@ -43,9 +25,18 @@ type DashboardSection = "admin" | "content" | "profile";
  * The badge next to a name: an admin is "Admin" (access); everyone else shows what they registered as (their
  * tier, an organizer's own word), or "Member" before they have.
  */
-function badgeFor(user: { access?: string | null; registration?: { tierName: string | null } | null } | undefined | null) {
+function badgeFor(
+  user:
+    | {
+        access?: string | null;
+        registration?: { tierName: string | null } | null;
+      }
+    | undefined
+    | null,
+) {
   if (user?.access === "admin") return { label: "Admin", color: "purple" };
-  if (user?.registration?.tierName) return { label: user.registration.tierName, color: "blue" };
+  if (user?.registration?.tierName)
+    return { label: user.registration.tierName, color: "blue" };
   return { label: "Member", color: "gray" };
 }
 
@@ -96,86 +87,45 @@ export default function Page() {
   };
 
   const sidebarContent = (
-    <Stack gap="6">
+    <div className="flex flex-col gap-6">
       {/* User card */}
-      <Box p="4" rounded="xl" bg={{ base: "gray.50", _dark: "gray.800" }}>
-        <Flex align="center" gap="3">
-          <Avatar
-            name={
+      <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800">
+        <div className="flex items-center gap-3">
+          <UserAvatar name={
               data?.user ? `${data.user.fname} ${data.user.lname}` : undefined
-            }
-            src="https://api.dicebear.com/9.x/thumbs/png?seed=Lily&size=75"
-            size="lg"
-          />
-          <Box overflow="hidden">
-            <Text
-              fontWeight="bold"
-              fontSize="sm"
-              color={{ base: "gray.900", _dark: "white" }}
-              truncate
-            >
+            } size="lg" />
+          <div className="overflow-hidden">
+            <p className="font-bold text-sm text-zinc-900 dark:text-white truncate">
               {data?.user
                 ? `${data.user.fname} ${data.user.lname}`
                 : "Loading..."}
-            </Text>
+            </p>
             {data?.user && (
-              <Badge
-                colorPalette={badgeFor(data.user).color}
-                size="sm"
-                mt="1"
-              >
+              <span className="badge badge-soft mt-1">
                 {badgeFor(data.user).label}
-              </Badge>
+              </span>
             )}
-          </Box>
-        </Flex>
-      </Box>
+          </div>
+        </div>
+      </div>
 
       {/* Navigation */}
-      <Stack gap="1">
+      <div className="flex flex-col gap-1">
         {visibleNavItems.map((item) => {
           const isActive = section === item.key;
           return (
-            <Box
-              as="button"
+            <button
               key={item.key}
               onClick={() => handleNavClick(item.key)}
-              display="flex"
-              alignItems="center"
-              gap="3"
-              w="full"
-              px="3"
-              py="2.5"
-              rounded="lg"
-              fontSize="sm"
-              fontWeight="medium"
-              transition="all 0.15s"
-              bg={
-                isActive
-                  ? { base: "blue.50", _dark: "blue.950" }
-                  : "transparent"
-              }
-              color={
-                isActive
-                  ? { base: "blue.700", _dark: "blue.300" }
-                  : { base: "gray.600", _dark: "gray.400" }
-              }
-              _hover={
-                isActive
-                  ? undefined
-                  : { bg: { base: "gray.100", _dark: "gray.800" } }
-              }
-              textAlign="left"
+              className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-left ${isActive ? "bg-blue-50 dark:bg-blue-950" : "bg-transparent"} ${isActive ? "text-blue-800 dark:text-blue-300" : "text-zinc-600 dark:text-zinc-400"} ${isActive ? "" : "hover:bg-zinc-100 hover:dark:bg-zinc-800"}`}
             >
-              <Icon boxSize="5">
-                <item.icon />
-              </Icon>
+              <item.icon className="shrink-0 size-5" />
               {item.label}
-            </Box>
+            </button>
           );
         })}
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 
   return (
@@ -186,122 +136,108 @@ export default function Page() {
         <meta content="Dashboard | MidSouth Computational Biology and Bioinformatics Society" />
       </Head>
 
-      <Container maxW="7xl" py="6" px={{ base: "4", lg: "8" }}>
+      <div className="mx-auto w-full md:px-6 lg:px-8 max-w-7xl py-6 px-4 lg:px-8">
         {error && (
-          <Flex justify="center" py="8">
-            <Box textAlign="center" maxW="md">
-              <Heading
-                as="h5"
-                fontSize="lg"
-                fontWeight="semibold"
-                color={{ base: "gray.900", _dark: "white" }}
-                mb="4"
-              >
+          <div className="flex justify-center py-8">
+            <div className="text-center max-w-md">
+              <h5 className="leading-tight text-lg font-semibold text-zinc-900 dark:text-white mb-4">
                 We ran into an issue
-              </Heading>
-              <Text color={{ base: "gray.600", _dark: "gray.300" }}>
+              </h5>
+              <p className="text-zinc-600 dark:text-zinc-300">
                 There was an error fetching your account information. If an
                 issue persists, please reach out to{" "}
-                <Link
+                <a
                   href="mailto:team@tunjiproductions.com"
-                  color="blue.600"
-                  _dark={{ color: "blue.400" }}
-                  textDecoration="underline"
+                  className="underline-offset-2 hover:underline text-blue-600 dark:text-blue-400 underline"
                 >
                   team@tunjiproductions.com
-                </Link>
+                </a>
                 .
-              </Text>
-            </Box>
-          </Flex>
+              </p>
+            </div>
+          </div>
         )}
 
         {!error && (
-          <Flex gap="8" display={{ base: "none", lg: "flex" }}>
+          <div className="gap-8 hidden lg:flex">
             {/* Desktop Sidebar */}
-            <Box
-              w="250px"
-              flexShrink={0}
-              position="sticky"
-              top="24"
-              alignSelf="flex-start"
-            >
+            <div className="w-[250px] shrink-0 sticky top-24 self-start">
               {sidebarContent}
-            </Box>
+            </div>
 
             {/* Desktop Content */}
-            <Box flex="1" minW="0">
+            <div className="flex-1 min-w-0">
               <DashboardContent
                 section={section}
                 client={client}
                 data={data}
                 store={store}
               />
-            </Box>
-          </Flex>
+            </div>
+          </div>
         )}
 
         {/* Mobile Layout */}
         {!error && (
-          <Box display={{ base: "block", lg: "none" }}>
+          <div className="block lg:hidden">
             {/* Mobile header */}
-            <Flex align="center" justify="space-between" mb="6">
-              <Flex align="center" gap="3">
-                <Avatar
-                  name={
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <UserAvatar name={
                     data?.user
                       ? `${data.user.fname} ${data.user.lname}`
                       : undefined
-                  }
-                  src="https://api.dicebear.com/9.x/thumbs/png?seed=Lily&size=75"
-                  size="sm"
-                />
-                <Box>
-                  <Text
-                    fontWeight="bold"
-                    fontSize="sm"
-                    color={{ base: "gray.900", _dark: "white" }}
-                  >
+                  } size="sm" />
+                <div>
+                  <p className="font-bold text-sm text-zinc-900 dark:text-white">
                     {data?.user
                       ? `${data.user.fname} ${data.user.lname}`
                       : "Loading..."}
-                  </Text>
+                  </p>
                   {data?.user && (
-                    <Badge
-                      colorPalette={badgeFor(data.user).color}
-                      size="sm"
-                    >
+                    <span className="badge badge-soft">
                       {badgeFor(data.user).label}
-                    </Badge>
+                    </span>
                   )}
-                </Box>
-              </Flex>
-              <Button
-                variant="ghost"
-                size="sm"
+                </div>
+              </div>
+              <button
+                type="button"
                 onClick={() => setDrawerOpen(true)}
                 aria-label="Open navigation"
+                className="btn btn-ghost btn-sm"
               >
-                <Icon boxSize="5">
-                  <Menu />
-                </Icon>
-              </Button>
-            </Flex>
+                <Menu className="shrink-0 size-5" />
+              </button>
+            </div>
 
             {/* Mobile Drawer */}
-            <DrawerRoot
+            <Dialog.Root
               open={drawerOpen}
               onOpenChange={(e) => setDrawerOpen(e.open)}
-              placement="start"
+              lazyMount
+              unmountOnExit
             >
-              <DrawerContent>
-                <DrawerHeader>
-                  <DrawerTitle>Navigation</DrawerTitle>
-                </DrawerHeader>
-                <DrawerBody>{sidebarContent}</DrawerBody>
-                <DrawerCloseTrigger />
-              </DrawerContent>
-            </DrawerRoot>
+              <Portal>
+                <Dialog.Backdrop className="fixed inset-0 z-[1100] bg-black/50" />
+                <Dialog.Positioner className="fixed inset-0 z-[1100] flex justify-start">
+                  <Dialog.Content className="flex h-full w-80 max-w-full flex-col gap-4 overflow-y-auto bg-white p-6 dark:bg-zinc-900">
+                    <div className="flex items-center justify-between">
+                      <Dialog.Title className="text-lg font-semibold">
+                        Navigation
+                      </Dialog.Title>
+                      <Dialog.CloseTrigger
+                        aria-label="Close navigation"
+                        className="btn btn-ghost btn-square btn-sm"
+                      >
+                        <X className="size-5" />
+                      </Dialog.CloseTrigger>
+                    </div>
+                    {sidebarContent}
+                  </Dialog.Content>
+                </Dialog.Positioner>
+              </Portal>
+            </Dialog.Root>
 
             {/* Mobile Content */}
             <DashboardContent
@@ -310,9 +246,9 @@ export default function Page() {
               data={data}
               store={store}
             />
-          </Box>
+          </div>
         )}
-      </Container>
+      </div>
     </>
   );
 }
@@ -339,105 +275,73 @@ function DashboardContent({
       )}
 
       {section === "profile" && (
-        <Stack gap="6" py="4">
+        <div className="flex flex-col gap-6 py-4">
           {/* Profile Card */}
-          <Card.Root
-            variant="outline"
-            borderColor={{ base: "gray.200", _dark: "gray.700" }}
-          >
-            <Card.Body>
-              <Flex align="center" gap="4">
-                <Avatar
-                  name={
+          <div className="flex flex-col rounded-lg border bg-white dark:bg-black border-zinc-200 dark:border-zinc-700">
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-center gap-4">
+                <UserAvatar name={
                     data?.user
                       ? `${data.user.fname} ${data.user.lname}`
                       : undefined
-                  }
-                  src="https://api.dicebear.com/9.x/thumbs/png?seed=Lily&size=75"
-                  size="xl"
-                />
-                <Box>
-                  <Heading
-                    fontSize="xl"
-                    fontWeight="bold"
-                    color={{ base: "gray.900", _dark: "white" }}
-                  >
+                  } size="xl" />
+                <div>
+                  <h2 className="leading-tight text-xl font-bold text-zinc-900 dark:text-white">
                     {data?.user?.fname} {data?.user?.lname}
-                  </Heading>
-                  <Text
-                    fontSize="sm"
-                    color={{ base: "gray.500", _dark: "gray.400" }}
-                    mb="2"
-                  >
+                  </h2>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-2">
                     {data?.user?.email}
-                  </Text>
-                  <Badge
-                    colorPalette={badgeFor(data?.user).color}
-                    size="md"
-                  >
+                  </p>
+                  <span className="badge badge-soft">
                     MCBIOS {badgeFor(data?.user).label}
-                  </Badge>
-                </Box>
-              </Flex>
-            </Card.Body>
-          </Card.Root>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Registration / Payment Section */}
           {(!data?.user || !data.user.paidThisCycle) && (
-            <Stack gap="6">
-              <Card.Root
-                variant="outline"
-                borderColor={{ base: "gray.200", _dark: "gray.700" }}
-              >
-                <Card.Header>
-                  <Card.Title
-                    fontSize="lg"
-                    color={{ base: "gray.900", _dark: "white" }}
-                  >
+            <div className="flex flex-col gap-6">
+              <div className="flex flex-col rounded-lg border bg-white dark:bg-black border-zinc-200 dark:border-zinc-700">
+                <div className="flex flex-col gap-1.5 px-6 pt-6">
+                  <h3 className="font-semibold text-lg text-zinc-900 dark:text-white">
                     Welcome to MCBIOS Registration!
-                  </Card.Title>
-                </Card.Header>
-                <Card.Body>
-                  <Stack gap="6">
-
-                    <Text
-                      color={{ base: "gray.600", _dark: "gray.300" }}
-                      lineHeight="relaxed"
-                      fontSize="sm"
-                    >
+                  </h3>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-col gap-6">
+                    <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-sm">
                       If you haven&apos;t already, please pay your registration
                       fees to finish MCBIOS onboarding. Registration fees
                       include access to all scientific sessions, meals,
                       receptions, banquet, and 1 year of MCBIOS membership.
                       Membership gives you access to past conference recordings,
                       upcoming elections, and more!
-                    </Text>
-                  </Stack>
-                </Card.Body>
-              </Card.Root>
+                    </p>
+                  </div>
+                </div>
+              </div>
 
               {/* What to register for */}
-              <Card.Root
-                variant="outline"
-                borderColor={{ base: "gray.200", _dark: "gray.700" }}
-              >
-                <Card.Header>
-                  <Card.Title
-                    fontSize="md"
-                    color={{ base: "gray.900", _dark: "white" }}
-                  >
+              <div className="flex flex-col rounded-lg border bg-white dark:bg-black border-zinc-200 dark:border-zinc-700">
+                <div className="flex flex-col gap-1.5 px-6 pt-6">
+                  <h3 className="font-semibold text-base text-zinc-900 dark:text-white">
                     Choose your registration
-                  </Card.Title>
-                </Card.Header>
-                <Card.Body>
-                  <Flex direction="column" gap="4">
-                    <RegistrationForm config={suiteConfig} returnPath="/payment" />
-                  </Flex>
-                </Card.Body>
-              </Card.Root>
-            </Stack>
+                  </h3>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-col gap-4">
+                    <RegistrationForm
+                      config={suiteConfig}
+                      returnPath="/payment"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
-        </Stack>
+        </div>
       )}
     </>
   );
