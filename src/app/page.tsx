@@ -145,7 +145,8 @@ export default function Home() {
             <p>
               We welcome session proposals across 16 suggested topics, from drug
               discovery and precision oncology to single-cell genomics and LLMs
-              for drug safety. Proposals are due December 15, 2026.
+              for drug safety.
+              {/* Proposals are due December 31, 2026. */}
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="badge badge-outline">AI in drug discovery</span>
