@@ -1,17 +1,6 @@
 "use client";
 
 import { ConfYears, Events, useAnalytics } from "@/lib";
-import {
-  Box,
-  Container,
-  Flex,
-  Grid,
-  GridItem,
-  Image,
-  Link,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import NextLink from "next/link";
 
 const footerLinks = {
@@ -96,22 +85,14 @@ const FooterLinkGroup = ({
   const { trackEvent } = useAnalytics();
 
   return (
-    <Stack gap={3}>
-      <Text
-        fontSize="xs"
-        fontWeight={600}
-        textTransform="uppercase"
-        letterSpacing="wider"
-        color="gray.500"
-      >
+    <div className="flex flex-col gap-3">
+      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
         {title}
-      </Text>
-      <Stack gap={2}>
+      </p>
+      <div className="flex flex-col gap-2">
         {links.map((link) => (
-          <Link
+          <span
             key={link.label}
-            asChild
-            fontSize="sm"
             onClick={() => {
               if (analyticsEnabled) {
                 trackEvent(Events.NAV.CONF_YEAR, {
@@ -119,9 +100,7 @@ const FooterLinkGroup = ({
                 });
               }
             }}
-            color="gray.600"
-            _dark={{ color: "gray.400" }}
-            _hover={{ color: "red.700", _dark: { color: "red.400" } }}
+            className="text-sm text-zinc-600 underline-offset-2 hover:text-red-800 hover:underline dark:text-zinc-400 dark:hover:text-red-400"
           >
             {link.external ? (
               <a href={link.href} target="_blank" rel="noopener noreferrer">
@@ -130,10 +109,10 @@ const FooterLinkGroup = ({
             ) : (
               <NextLink href={link.href}>{link.label}</NextLink>
             )}
-          </Link>
+          </span>
         ))}
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };
 
@@ -141,137 +120,90 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Box
-      as="footer"
-      bg="gray.50"
-      _dark={{ bg: "gray.900", borderColor: "gray.800" }}
-      borderTopWidth="1px"
-      borderColor={{ base: "gray.200" }}
-    >
-      <Container maxW="7xl" py={16}>
-        <Grid
-          templateColumns={{
-            base: "1fr",
-            sm: "repeat(2, 1fr)",
-            md: "repeat(3, 1fr)",
-            lg: "2fr repeat(3, 1fr)",
-          }}
-          gap={{ base: 8, lg: 12 }}
-        >
+    <footer className="bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 border-t border-zinc-200">
+      <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-7xl py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[2fr_repeat(3,1fr)] gap-8 lg:gap-12">
           {/* Brand Column */}
-          <GridItem colSpan={{ base: 1, sm: 2, md: 3, lg: 1 }}>
-            <Stack gap={4}>
-              <Link asChild _hover={{ textDecoration: "none" }}>
-                <NextLink href="/">
-                  <Flex align="center" gap={3}>
-                    <Image
-                      src="/images/logo.jpg"
-                      alt="MCBIOS"
-                      h="50px"
-                      w="auto"
-                      borderRadius="md"
-                    />
-                  </Flex>
-                </NextLink>
-              </Link>
-              <Text
-                fontSize="sm"
-                color="gray.600"
-                _dark={{ color: "gray.400" }}
-                maxW="280px"
+          <div className="col-span-1 sm:col-span-2 md:col-span-3 lg:col-span-1">
+            <div className="flex flex-col gap-4">
+              <NextLink
+                href="/"
+                className="underline-offset-2 hover:underline hover:no-underline"
               >
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/images/logo.jpg"
+                    alt="MCBIOS"
+                    className="h-[50px] w-auto rounded-md"
+                  />
+                </div>
+              </NextLink>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-[280px]">
                 The MidSouth Computational Biology and Bioinformatics Society
                 (MCBIOS) is a regional society of the International Society for
                 Computational Biology.
-              </Text>
-              <Flex gap={3} mt={2}>
+              </p>
+              <div className="flex gap-3 mt-2">
                 {socialLinks.map((social) => (
-                  <Link
+                  <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    p={2}
-                    borderRadius="md"
-                    color="gray.500"
-                    _hover={{
-                      color: "red.700",
-                      bg: "gray.100",
-                      _dark: { color: "red.400", bg: "gray.800" },
-                    }}
                     aria-label={social.name}
+                    className="underline-offset-2 hover:underline p-2 rounded-md text-zinc-500 hover:text-red-800 hover:bg-zinc-100 hover:dark:text-red-400 hover:dark:bg-zinc-800 dark:text-zinc-400"
                   >
                     {social.icon}
-                  </Link>
+                  </a>
                 ))}
-              </Flex>
-            </Stack>
-          </GridItem>
+              </div>
+            </div>
+          </div>
 
           {/* Link Columns */}
-          <GridItem>
+          <div>
             <FooterLinkGroup {...footerLinks.society} />
-          </GridItem>
-          <GridItem>
+          </div>
+          <div>
             <FooterLinkGroup {...footerLinks.conferences} analyticsEnabled />
-          </GridItem>
-          <GridItem>
+          </div>
+          <div>
             <FooterLinkGroup {...footerLinks.resources} />
-          </GridItem>
+          </div>
           {/* <GridItem>
             <FooterLinkGroup {...footerLinks.support} />
           </GridItem> */}
-        </Grid>
+        </div>
 
         {/* Bottom Bar */}
-        <Flex
-          mt={12}
-          pt={8}
-          borderTopWidth="1px"
-          borderColor="gray.200"
-          _dark={{ borderColor: "gray.800" }}
-          direction={{ base: "column", md: "row" }}
-          justify="space-between"
-          align={{ base: "center", md: "center" }}
-          gap={4}
-        >
-          <Text
-            fontSize="sm"
-            color="gray.500"
-            textAlign={{ base: "center", md: "left" }}
-          >
+        <div className="flex mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex-col md:flex-row justify-between items-center md:items-center gap-4">
+          <p className="text-sm text-zinc-500 text-center md:text-left dark:text-zinc-400">
             &copy; {currentYear} MidSouth Computational Biology and
             Bioinformatics Society. All rights reserved.
-          </Text>
-          <Text
-            fontSize="sm"
-            color="gray.500"
-            textAlign={{ base: "center", md: "right" }}
-          >
+          </p>
+          <p className="text-sm text-zinc-500 text-center md:text-right dark:text-zinc-400">
             Registration and member tools by{" "}
-            <Link
+            <a
               href="https://www.conferencesuite.net"
               target="_blank"
               rel="noopener"
-              textDecoration="underline"
-              _hover={{ color: "red.700", _dark: { color: "red.400" } }}
+              className="underline-offset-2 hover:underline underline hover:text-red-800 hover:dark:text-red-400"
             >
               Conference Suite
-            </Link>
+            </a>
             , built by{" "}
-            <Link
+            <a
               href="https://tunjiproductions.com"
               target="_blank"
               rel="noopener"
-              textDecoration="underline"
-              _hover={{ color: "red.700", _dark: { color: "red.400" } }}
+              className="underline-offset-2 hover:underline underline hover:text-red-800 hover:dark:text-red-400"
             >
               Tunji Productions
-            </Link>
+            </a>
             .
-          </Text>
-        </Flex>
-      </Container>
-    </Box>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 };

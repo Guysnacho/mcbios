@@ -2,9 +2,8 @@ import { expect, test } from "@playwright/test";
 import { CORS, ORG, TEST_ORG, json, mockOrg } from "./support/mock";
 
 /**
- * The SDK's provider is mounted next to Chakra's (nothing else uses it yet). These check that mounting it is
- * invisible: it asks the suite who the org is, reads a session cookie written by @supabase/ssr, and its CSS
- * cannot restyle the Chakra pages.
+ * The SDK's provider and stylesheet share the page with this site's. These check that it asks the suite who
+ * the org is, reads a session cookie written by @supabase/ssr, and stays apart from the site's own client.
  */
 
 test("the SDK resolves the org by its short name", async ({ page }) => {
@@ -30,33 +29,6 @@ test("a session cookie in @supabase/ssr's format is read, and left in place", as
   await expect.poll(() => bearer.length).toBeGreaterThan(0);
   expect(bearer[0]).toBe("Bearer tok-from-cookie");
   expect((await context.cookies()).some((c) => c.name.startsWith("sb-supabase-auth-token"))).toBe(true);
-});
-
-test("the SDK's styles do not leak onto the Chakra pages", async ({ page }) => {
-  await mockOrg(page);
-  await page.goto("/bylaws");
-  await page.locator("h1, h2").first().waitFor();
-  const leak = await page.evaluate(() => {
-    const heading = document.querySelector("h1, h2");
-    const sizes = heading ? getComputedStyle(heading).fontSize : "";
-    const bodySize = getComputedStyle(document.body).fontSize;
-    // daisyUI's global bases (root colour, reset, scrollbar) would show up as rules on :root / [data-theme]
-    let rootRules = 0;
-    for (const sheet of Array.from(document.styleSheets)) {
-      let rules: CSSRuleList;
-      try { rules = sheet.cssRules; } catch { continue; }
-      const walk = (list: CSSRuleList) => {
-        for (const rule of Array.from(list)) {
-          if (rule instanceof CSSStyleRule && /(^|,)\s*(:root|\[data-theme\]):?[^,]*$/.test(rule.selectorText) && rule.style.backgroundColor && /root-bg/.test(rule.style.backgroundColor)) rootRules++;
-          if ("cssRules" in rule && (rule as CSSGroupingRule).cssRules) walk((rule as CSSGroupingRule).cssRules);
-        }
-      };
-      walk(rules);
-    }
-    return { headingBigger: heading ? parseFloat(sizes) > parseFloat(bodySize) : true, rootRules };
-  });
-  expect(leak.rootRules).toBe(0);
-  expect(leak.headingBigger).toBe(true);
 });
 
 test("this site's own Supabase client and the SDK's are separate instances", async ({ page }) => {

@@ -13,20 +13,6 @@ import QianqianSong from "@/public/images/leadership/Qianqian-Song.jpg";
 import VinayRaj from "@/public/images/leadership/Vinay-Raj.jpg";
 import XuefengWang from "@/public/images/leadership/Xuefeng-Wang.png";
 import ZongliangYue from "@/public/images/leadership/Zongliang-Yue.png";
-import {
-  Box,
-  Button,
-  Container,
-  Flex,
-  Grid,
-  GridItem,
-  Heading,
-  Icon,
-  Image,
-  SimpleGrid,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import { useState } from "react";
 import { LuHistory, LuQuote, LuTrophy, LuUsers } from "react-icons/lu";
 
@@ -59,471 +45,216 @@ export default function Page() {
   const [boardView, setBoardView] = useState<"current" | "past">("current");
 
   return (
-    <Box bg={{ base: "white", _dark: "gray.950" }}>
+    <div className="bg-white dark:bg-zinc-950">
       <PageViewTracker event={Events.NAV.LEADERSHIP} />
       {/* Leadership Hero */}
-      <Box
-        as="section"
-        pt="40"
-        pb="20"
-        bg={{ base: "slate.50", _dark: "gray.900" }}
-        borderBottomWidth="1px"
-        borderColor={{ base: "slate.200", _dark: "gray.700" }}
-      >
-        <Container maxW="7xl" px={{ base: 4, sm: 6, lg: 8 }}>
-          <Box maxW="3xl">
-            <Heading
-              as="h1"
-              fontSize="6xl"
-              fontWeight="black"
-              color={{ base: "slate.900", _dark: "white" }}
-              mb="6"
-            >
+      <section className="pt-40 pb-20 bg-slate-50 dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-700">
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h1 className="font-semibold leading-tight text-6xl text-slate-900 dark:text-white mb-6">
               Our Leadership
-            </Heading>
-            <Text
-              fontSize="xl"
-              color={{ base: "slate.600", _dark: "gray.300" }}
-              lineHeight="relaxed"
-            >
+            </h1>
+            <p className="text-xl text-slate-600 dark:text-zinc-300 leading-relaxed">
               Guided by the vision of leading computational biologists and
               bioinformaticians from across the MidSouth region and beyond.
-            </Text>
-          </Box>
+            </p>
+          </div>
 
-          <SimpleGrid columns={{ base: 1, md: 3 }} gap="8" mt="16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
             {/* Current Board Card */}
-            <Flex
-              bg={{ base: "white", _dark: "gray.800" }}
-              p="8"
-              rounded="3xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-              align="flex-start"
-              gap="4"
-            >
-              <Flex p="3" bg="indigo.50" rounded="2xl" color="indigo.600">
-                <Icon boxSize="6">
-                  <LuUsers />
-                </Icon>
-              </Flex>
-              <Box>
-                <Text
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div className="flex bg-white dark:bg-zinc-800 p-8 rounded-3xl border border-slate-200 dark:border-zinc-700 items-start gap-4">
+              <div className="flex p-3 bg-indigo-50 rounded-2xl text-indigo-600 dark:text-indigo-400 dark:bg-indigo-950">
+                <LuUsers className="shrink-0 size-6" />
+              </div>
+              <div>
+                <p className="font-bold text-slate-900 dark:text-white">
                   Current Board
-                </Text>
-                <Text
-                  fontSize="sm"
-                  color={{ base: "slate.500", _dark: "gray.400" }}
-                >
+                </p>
+                <p className="text-sm text-slate-500 dark:text-zinc-400">
                   {boardMembers.length} Distinguished members
-                </Text>
-              </Box>
-            </Flex>
+                </p>
+              </div>
+            </div>
 
             {/* Past Leadership Card */}
-            <Flex
-              bg={{ base: "white", _dark: "gray.800" }}
-              p="8"
-              rounded="3xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-              align="flex-start"
-              gap="4"
-            >
-              <Flex p="3" bg="indigo.50" rounded="2xl" color="indigo.600">
-                <Icon boxSize="6">
-                  <LuHistory />
-                </Icon>
-              </Flex>
-              <Box>
-                <Text
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div className="flex bg-white dark:bg-zinc-800 p-8 rounded-3xl border border-slate-200 dark:border-zinc-700 items-start gap-4">
+              <div className="flex p-3 bg-indigo-50 rounded-2xl text-indigo-600 dark:text-indigo-400 dark:bg-indigo-950">
+                <LuHistory className="shrink-0 size-6" />
+              </div>
+              <div>
+                <p className="font-bold text-slate-900 dark:text-white">
                   Past Leadership
-                </Text>
-                <Text
-                  fontSize="sm"
-                  color={{ base: "slate.500", _dark: "gray.400" }}
-                >
+                </p>
+                <p className="text-sm text-slate-500 dark:text-zinc-400">
                   {pastPrez.length} Years of guidance
-                </Text>
-              </Box>
-            </Flex>
+                </p>
+              </div>
+            </div>
 
             {/* Society Awards Card */}
-            <Flex
-              bg={{ base: "white", _dark: "gray.800" }}
-              p="8"
-              rounded="3xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-              align="flex-start"
-              gap="4"
-            >
-              <Flex p="3" bg="indigo.50" rounded="2xl" color="indigo.600">
-                <Icon boxSize="6">
-                  <LuTrophy />
-                </Icon>
-              </Flex>
-              <Box>
-                <Text
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div className="flex bg-white dark:bg-zinc-800 p-8 rounded-3xl border border-slate-200 dark:border-zinc-700 items-start gap-4">
+              <div className="flex p-3 bg-indigo-50 rounded-2xl text-indigo-600 dark:text-indigo-400 dark:bg-indigo-950">
+                <LuTrophy className="shrink-0 size-6" />
+              </div>
+              <div>
+                <p className="font-bold text-slate-900 dark:text-white">
                   Society Awards
-                </Text>
-                <Text
-                  fontSize="sm"
-                  color={{ base: "slate.500", _dark: "gray.400" }}
-                >
+                </p>
+                <p className="text-sm text-slate-500 dark:text-zinc-400">
                   Honoring excellence
-                </Text>
-              </Box>
-            </Flex>
-          </SimpleGrid>
-        </Container>
-      </Box>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* President Greeting */}
-      <Box
-        as="section"
-        py="24"
-        bg="#1a1a1a"
-        color="white"
-        overflow="hidden"
-        position="relative"
-        borderY="1px solid"
-        borderColor="slate.800"
-      >
+      <section className="py-24 bg-[#1a1a1a] text-white overflow-hidden relative border-y border-slate-800">
         {/* Background image overlay */}
-        <Box
-          position="absolute"
-          top="0"
-          left="0"
-          w="full"
-          h="full"
-          opacity="0.05"
-          pointerEvents="none"
-          filter="grayscale(100%)"
-        >
-          <Image
+        <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none [filter:grayscale(100%)]">
+          <img
             src="https://images.unsplash.com/photo-1678845530864-18a666ca9762?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1920"
             alt=""
-            w="full"
-            h="full"
-            objectFit="cover"
+            className="w-full h-full object-cover"
           />
-        </Box>
+        </div>
 
-        <Container
-          maxW="7xl"
-          px={{ base: 4, sm: 6, lg: 8 }}
-          position="relative"
-          zIndex="10"
-        >
-          <Grid
-            templateColumns={{ base: "1fr", lg: "2fr 3fr" }}
-            gap="20"
-            alignItems="center"
-          >
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-7xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+          <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-20 items-center">
             {/* Left column - President photo and info */}
-            <GridItem>
-              <Box position="relative" display="inline-block">
-                <Box
-                  w="72"
-                  h="96"
-                  rounded="40px"
-                  overflow="hidden"
-                  borderWidth="8px"
-                  borderColor="whiteAlpha.100"
-                >
-                  <Image
+            <div>
+              <div className="relative inline-block">
+                <div className="w-72 h-96 rounded-[40px] overflow-hidden border-8 border-white/6">
+                  <img
                     src={AikChoonTan.src}
                     alt="President Aik Choon Tan"
-                    w="full"
-                    h="full"
-                    objectFit="cover"
+                    className="w-full h-full object-cover"
                   />
-                </Box>
-                <Flex
-                  position="absolute"
-                  bottom="-6"
-                  right="-6"
-                  bg="#800000"
-                  p="6"
-                  rounded="2xl"
-                  shadow="2xl"
-                >
-                  <Icon boxSize="10" color="white">
-                    <LuQuote />
-                  </Icon>
-                </Flex>
-              </Box>
-              <Box mt="12">
-                <Heading
-                  as="h3"
-                  fontSize="3xl"
-                  fontWeight="black"
-                  letterSpacing="tight"
-                >
+                </div>
+                <div className="flex absolute -bottom-6 -right-6 bg-[#800000] p-6 rounded-2xl shadow-2xl">
+                  <LuQuote className="shrink-0 size-10 text-white" />
+                </div>
+              </div>
+              <div className="mt-12">
+                <h3 className="font-semibold leading-tight text-3xl tracking-tight">
                   Aik Choon Tan, Ph.D.
-                </Heading>
-                <Text
-                  color="red.500"
-                  fontWeight="black"
-                  textTransform="uppercase"
-                  letterSpacing="widest"
-                  fontSize="xs"
-                  mt="2"
-                >
+                </h3>
+                <p className="text-red-500 uppercase tracking-widest text-xs mt-2">
                   MCBIOS President (2024-2025)
-                </Text>
-                <Stack
-                  mt="6"
-                  gap="1"
-                  color="slate.400"
-                  fontSize="sm"
-                  fontWeight="medium"
-                >
-                  <Text>Professor | Senior Director of Data Science</Text>
-                  <Text>Huntsman Cancer Institute</Text>
-                  <Text>University of Utah</Text>
-                </Stack>
-              </Box>
-            </GridItem>
+                </p>
+                <div className="flex flex-col mt-6 gap-1 text-slate-400 text-sm font-medium">
+                  <p>Professor | Senior Director of Data Science</p>
+                  <p>Huntsman Cancer Institute</p>
+                  <p>University of Utah</p>
+                </div>
+              </div>
+            </div>
 
             {/* Right column - Greeting content */}
-            <GridItem>
-              <Heading
-                as="h2"
-                fontSize="5xl"
-                fontWeight="black"
-                mb="10"
-                letterSpacing="tight"
-                lineHeight="tight"
-              >
+            <div>
+              <h2 className="font-semibold text-5xl mb-10 tracking-tight leading-tight">
                 Greetings from the{" "}
-                <Text as="span" color="#800000">
-                  President
-                </Text>
-              </Heading>
+                <span className="text-[#800000]">President</span>
+              </h2>
 
-              <Stack gap="6">
+              <div className="flex flex-col gap-6">
                 {greetingSections.map((section, idx) => (
-                  <Box
+                  <div
                     key={idx}
-                    p="8"
-                    rounded="32px"
-                    transition="all 0.2s"
-                    cursor="pointer"
-                    borderWidth="2px"
-                    borderColor={activeTab === idx ? "#800000" : "transparent"}
-                    bg={activeTab === idx ? "whiteAlpha.100" : "transparent"}
-                    _hover={{ bg: "whiteAlpha.100" }}
                     onClick={() => setActiveTab(idx)}
+                    className={`p-8 rounded-[32px] transition-all cursor-pointer border-2 hover:bg-white/6 ${activeTab === idx ? "border-[#800000]" : "border-transparent"} ${activeTab === idx ? "bg-white/6" : "bg-transparent"}`}
                   >
-                    <Heading
-                      as="h4"
-                      fontSize="xl"
-                      fontWeight="black"
-                      mb="4"
-                      textTransform="uppercase"
-                      letterSpacing="wider"
-                      color={activeTab === idx ? "white" : "slate.500"}
+                    <h4
+                      className={`font-semibold leading-tight text-xl mb-4 uppercase tracking-wider ${activeTab === idx ? "text-white" : "text-slate-500 dark:text-zinc-400"}`}
                     >
                       {section.title}
-                    </Heading>
+                    </h4>
                     {activeTab === idx && (
-                      <Text
-                        color="slate.300"
-                        lineHeight="relaxed"
-                        fontWeight="medium"
-                        fontSize="lg"
-                      >
+                      <p className="text-slate-300 leading-relaxed font-medium text-lg">
                         {section.content}
-                      </Text>
+                      </p>
                     )}
-                  </Box>
+                  </div>
                 ))}
-              </Stack>
-            </GridItem>
-          </Grid>
-        </Container>
-      </Box>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Board Members */}
-      <Box as="section" py="24" bg={{ base: "slate.50", _dark: "gray.900" }}>
-        <Container maxW="7xl" px={{ base: 4, sm: 6, lg: 8 }}>
-          <Flex
-            direction={{ base: "column", md: "row" }}
-            justify="space-between"
-            align={{ base: "flex-start", md: "flex-end" }}
-            mb="16"
-            gap="6"
-          >
-            <Box maxW="2xl">
-              <Text
-                color="indigo.600"
-                fontWeight="bold"
-                letterSpacing="wider"
-                textTransform="uppercase"
-                fontSize="sm"
-                mb="4"
-              >
+      <section className="py-24 bg-slate-50 dark:bg-zinc-900">
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+            <div className="max-w-2xl">
+              <p className="text-indigo-600 font-bold tracking-wider uppercase text-sm mb-4 dark:text-indigo-400">
                 Leadership
-              </Text>
-              <Heading
-                as="h3"
-                fontSize="4xl"
-                fontWeight="bold"
-                color={{ base: "slate.900", _dark: "white" }}
-                mb="6"
-              >
+              </p>
+              <h3 className="leading-tight text-4xl font-bold text-slate-900 dark:text-white mb-6">
                 Board of Directors
-              </Heading>
-              <Text
-                fontSize="lg"
-                color={{ base: "slate.600", _dark: "gray.300" }}
-              >
+              </h3>
+              <p className="text-lg text-slate-600 dark:text-zinc-300">
                 Our leadership team comprises distinguished researchers and
                 educators dedicated to steering the society towards excellence
                 in computational biology.
-              </Text>
-            </Box>
-            <Flex
-              gap="2"
-              p="1"
-              bg={{ base: "white", _dark: "gray.800" }}
-              rounded="xl"
-              shadow="sm"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-            >
-              <Button
-                px="4"
-                py="2"
-                rounded="lg"
-                fontWeight="bold"
-                fontSize="sm"
-                bg={boardView === "current" ? "indigo.600" : "transparent"}
-                color={{
-                  _light: boardView === "current" ? "slate.500" : "blackAlpha.800",
-                  _dark: boardView === "current" ? "slate.500" : "white",
-                }}
-                _hover={{
-                  bg: boardView === "current" ? "indigo.700" : "slate.50",
-                }}
+              </p>
+            </div>
+            <div className="flex gap-2 p-1 bg-white dark:bg-zinc-800 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-700">
+              <button
+                type="button"
                 onClick={() => setBoardView("current")}
+                aria-pressed={boardView === "current"}
+                className={`btn px-4 py-2 rounded-lg font-bold text-sm border-0 ${boardView === "current" ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "bg-transparent text-zinc-800 dark:text-white"}`}
               >
                 Current Board
-              </Button>
-              <Button
-                px="4"
-                py="2"
-                rounded="lg"
-                fontWeight="bold"
-                fontSize="sm"
-                bg={boardView === "past" ? "indigo.600" : "transparent"}
-                color={{
-                  _light: boardView === "past" ? "white" : "blackAlpha.800",
-                  _dark: boardView === "past" ? "slate.500" : "white",
-                }}
-                _hover={{
-                  bg: boardView === "past" ? "indigo.700" : "slate.50",
-                }}
+              </button>
+              <button
+                type="button"
                 onClick={() => setBoardView("past")}
+                aria-pressed={boardView === "past"}
+                className={`btn px-4 py-2 rounded-lg font-bold text-sm border-0 ${boardView === "past" ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" : "bg-transparent text-zinc-800 dark:text-white"}`}
               >
                 Past Presidents
-              </Button>
-            </Flex>
-          </Flex>
+              </button>
+            </div>
+          </div>
 
           {boardView === "current" ? (
-            <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} gap="6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {boardMembers.map((member, index) => (
-                <Box
+                <div
                   key={index}
-                  bg={{ base: "white", _dark: "gray.800" }}
-                  p="6"
-                  rounded="3xl"
-                  borderWidth="1px"
-                  borderColor={{ base: "slate.200", _dark: "gray.700" }}
-                  transition="all 0.2s"
-                  _hover={{ borderColor: "indigo.600" }}
                   role="group"
+                  className="group bg-white dark:bg-zinc-800 p-6 rounded-3xl border border-slate-200 dark:border-zinc-700 transition-all hover:border-indigo-600"
                 >
                   {member.image ? (
-                    <Image
+                    <img
                       src={member.image}
                       alt={member.name}
-                      w="16"
-                      h="16"
-                      rounded="2xl"
-                      objectFit="cover"
-                      mb="6"
+                      className="w-16 h-16 rounded-2xl object-cover mb-6"
                     />
                   ) : (
-                    <Flex
-                      w="16"
-                      h="16"
-                      rounded="2xl"
-                      bg={{ base: "slate.100", _dark: "gray.700" }}
-                      mb="6"
-                      align="center"
-                      justify="center"
-                      transition="all 0.2s"
-                      _groupHover={{ bg: "indigo.50" }}
-                    >
-                      <Text
-                        fontSize="xl"
-                        fontWeight="bold"
-                        color="slate.400"
-                        _groupHover={{ color: "indigo.600" }}
-                        transition="all 0.2s"
-                      >
+                    <div className="flex w-16 h-16 rounded-2xl bg-slate-100 dark:bg-zinc-700 mb-6 items-center justify-center transition-all group-hover:bg-indigo-50">
+                      <p className="text-xl font-bold text-slate-400 group-hover:text-indigo-600 transition-all">
                         {member.name[0]}
-                      </Text>
-                    </Flex>
+                      </p>
+                    </div>
                   )}
-                  <Heading
-                    as="h4"
-                    fontSize="lg"
-                    fontWeight="bold"
-                    color={{ base: "slate.900", _dark: "white" }}
-                    mb="1"
-                    _groupHover={{ color: "indigo.600" }}
-                    transition="all 0.2s"
-                  >
+                  <h4 className="leading-tight text-lg font-bold text-slate-900 dark:text-white mb-1 group-hover:text-indigo-600 transition-all">
                     {member.name}
-                  </Heading>
-                  <Text
-                    color="indigo.600"
-                    fontSize="sm"
-                    fontWeight="semibold"
-                    mb="2"
-                  >
+                  </h4>
+                  <p className="text-indigo-600 text-sm font-semibold mb-2 dark:text-indigo-400">
                     {member.title}
-                  </Text>
+                  </p>
                   {member.department && (
-                    <Text
-                      color={{ base: "slate.500", _dark: "gray.400" }}
-                      fontSize="xs"
-                      mb="1"
-                    >
+                    <p className="text-slate-500 dark:text-zinc-400 text-xs mb-1">
                       {member.department}
-                    </Text>
+                    </p>
                   )}
-                  <Text
-                    color={{ base: "slate.500", _dark: "gray.400" }}
-                    fontSize="xs"
-                    mb="6"
-                  >
+                  <p className="text-slate-500 dark:text-zinc-400 text-xs mb-6">
                     {member.affiliation}
-                  </Text>
+                  </p>
 
                   {/* <Flex pt="6" borderTopWidth="1px" borderColor="slate.100" align="center" gap="3">
                     <Box
@@ -547,79 +278,36 @@ export default function Page() {
                       </Icon>
                     </Box>
                   </Flex> */}
-                </Box>
+                </div>
               ))}
-            </SimpleGrid>
+            </div>
           ) : (
-            <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} gap="6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {pastPrez.map((member, index) => (
-                <Box
+                <div
                   key={index}
-                  bg={{ base: "white", _dark: "gray.800" }}
-                  p="6"
-                  rounded="3xl"
-                  borderWidth="1px"
-                  borderColor={{ base: "slate.200", _dark: "gray.700" }}
-                  transition="all 0.2s"
-                  _hover={{ borderColor: "indigo.600" }}
                   role="group"
+                  className="group bg-white dark:bg-zinc-800 p-6 rounded-3xl border border-slate-200 dark:border-zinc-700 transition-all hover:border-indigo-600"
                 >
-                  <Flex
-                    w="16"
-                    h="16"
-                    rounded="2xl"
-                    bg="slate.100"
-                    mb="6"
-                    align="center"
-                    justify="center"
-                    transition="all 0.2s"
-                    _groupHover={{ bg: "indigo.50" }}
-                  >
-                    <Text
-                      fontSize="xl"
-                      fontWeight="bold"
-                      color="slate.400"
-                      _groupHover={{ color: "indigo.600" }}
-                      transition="all 0.2s"
-                    >
+                  <div className="flex w-16 h-16 rounded-2xl bg-slate-100 mb-6 items-center justify-center transition-all group-hover:bg-indigo-50 dark:bg-zinc-800">
+                    <p className="text-xl font-bold text-slate-400 group-hover:text-indigo-600 transition-all">
                       #{pastPrez.length - index}
-                    </Text>
-                  </Flex>
-                  <Heading
-                    as="h4"
-                    fontSize="lg"
-                    fontWeight="bold"
-                    color={{ base: "slate.900", _dark: "white" }}
-                    mb="1"
-                    _groupHover={{ color: "indigo.600" }}
-                    transition="all 0.2s"
-                  >
+                    </p>
+                  </div>
+                  <h4 className="leading-tight text-lg font-bold text-slate-900 dark:text-white mb-1 group-hover:text-indigo-600 transition-all">
                     {member.name}
-                  </Heading>
-                  <Text
-                    color="indigo.600"
-                    fontSize="sm"
-                    fontWeight="semibold"
-                    mb="2"
-                  >
+                  </h4>
+                  <p className="text-indigo-600 text-sm font-semibold mb-2 dark:text-indigo-400">
                     {member.title}
-                  </Text>
+                  </p>
                   {member.department && (
-                    <Text
-                      color={{ base: "slate.500", _dark: "gray.400" }}
-                      fontSize="xs"
-                      mb="1"
-                    >
+                    <p className="text-slate-500 dark:text-zinc-400 text-xs mb-1">
                       {member.department}
-                    </Text>
+                    </p>
                   )}
-                  <Text
-                    color={{ base: "slate.500", _dark: "gray.400" }}
-                    fontSize="xs"
-                    mb="6"
-                  >
+                  <p className="text-slate-500 dark:text-zinc-400 text-xs mb-6">
                     {member.affiliation}
-                  </Text>
+                  </p>
 
                   {/* <Flex pt="6" borderTopWidth="1px" borderColor="slate.100" align="center" gap="3">
                     <Box
@@ -643,13 +331,13 @@ export default function Page() {
                       </Icon>
                     </Box>
                   </Flex> */}
-                </Box>
+                </div>
               ))}
-            </SimpleGrid>
+            </div>
           )}
-        </Container>
-      </Box>
-    </Box>
+        </div>
+      </section>
+    </div>
   );
 }
 

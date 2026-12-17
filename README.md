@@ -2,7 +2,7 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e4477398-f378-49cb-99ec-b2b506e0c1dd/deploy-status)](https://app.netlify.com/sites/mcbios/deploys)
 
-The MCBIOS society site: events, membership, forms, member dashboard and conference registration. Built with Next.js (App Router) and Chakra UI v3. Palette by [Realtime Colors](https://www.realtimecolors.com/?colors=100217-f4f2f1-ae2a0f-bfd9d0-764091&fonts=Poppins-DM%20Sans).
+The MCBIOS society site: events, membership, forms, member dashboard and conference registration. Built with Next.js (App Router) Tailwind 4 (with daisyUI) and Ark UI for the interactive parts. Palette by [Realtime Colors](https://www.realtimecolors.com/?colors=100217-f4f2f1-ae2a0f-bfd9d0-764091&fonts=Poppins-DM%20Sans).
 
 This site is a client of the [Conference Suite](https://www.conferencesuite.net). It holds **no** Stripe secret key and **no** Supabase service-role key: it talks to Supabase with the anon key + the signed-in user's JWT (RLS applies), and everything that needs server power goes through suite endpoints.
 
@@ -29,9 +29,9 @@ Locally, run the suite on port 3001 and use an org whose `base_url` covers `http
 ## How registration works
 
 - **Open/closed, tiers, add-ons and prices come from the suite**, not from code: `GET /api/registration/catalog?org_id=` returns what is on sale (the org's own registration tiers and add-ons, with what is left) plus its registration window. Registration is open only between the org's *registration start date* and *conference date* (set in suite Settings), with an active subscription and something on sale.
-- **Checkout:** `components/dashboard/PaymentHandler.tsx` creates an embedded checkout via the suite (`/api/stripe/form-checkout`, for the registration form in `NEXT_PUBLIC_REGISTRATION_FORM_ID`); the suite's webhook records the registration. `/payment/[id]` reads the session status from the suite.
+- **Checkout:** the suite SDK's `RegistrationForm` (on `/events` and the dashboard) posts to the suite's `/api/stripe/form-checkout` for the form in `NEXT_PUBLIC_REGISTRATION_FORM_ID`; the suite's webhook records the registration. Stripe returns to `/payment?session_id=`.
 - **Registered state:** the dashboard reads the suite's `my_membership` (registered this conference, ever registered, tier and add-ons); no dates are worked out here.
-- **Admin tools:** the registrations list (tier, state, add-ons); members, comps and offline payments, add-on manifests and promo codes are managed in the suite (Members and Promotions pages).
+- **Dashboard:** a member's registration (the SDK's `RegistrationForm`), their past submissions with each version (`EntryHistory`), and the recordings. Running the conference (members, registrations, content, promotions) happens in the suite; admins get a link there.
 - **Auth:** email-first sign-in/up through the suite (`/api/auth`), cross-org accounts are synced on login.
 
 ## Deploy

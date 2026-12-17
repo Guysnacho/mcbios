@@ -1,3 +1,4 @@
+import { getMembership } from "@conferencesuite/core/registration/member";
 import { SupabaseClient } from "@supabase/supabase-js";
 import { getBaseServiceURL } from "./common";
 import { getOrgId } from "./org";
@@ -48,10 +49,7 @@ export const authFetcher = async (client: SupabaseClient<Database>) => {
   const videos = await fetchRecordings(client);
   // What the suite says this person's registration is: the database decides "registered this
   // conference" and "ever registered"; nothing here works it out from dates.
-  const { data: membership } = await client.rpc("my_membership", {
-    p_org: orgId,
-  });
-  const m = membership?.[0];
+  const m = await getMembership(client, orgId);
   const user = await client.auth.getUser();
 
   if (data) {
@@ -62,12 +60,12 @@ export const authFetcher = async (client: SupabaseClient<Database>) => {
         /** Registered for the UPCOMING conference (not just ever registered) */
         paidThisCycle: m?.paid_this_cycle === true,
         /** Recordings stay available to anyone who has ever registered */
-        everRegistered: m?.ever_registered === true,
+        everRegistered: (m as { ever_registered?: boolean } | null)?.ever_registered === true,
         registration: m?.registration_id
           ? {
               tierName: m.tier_name,
               status: m.registration_status,
-              addons: (m.addons ?? []) as { addonId: string; name: string; quantity: number }[],
+              addons: m.addons ?? [],
             }
           : null,
       },
@@ -75,47 +73,4 @@ export const authFetcher = async (client: SupabaseClient<Database>) => {
     };
   }
   return { user: undefined, videos: [] };
-};
-
-/** One row of the admin's registrations table. */
-export type Registration = {
-  user_id: string;
-  fname: string;
-  lname: string;
-  email: string | null;
-  institution: string | null;
-  tierName: string | null;
-  status: string;
-  addons: { name: string; quantity: number }[];
-};
-
-/**
- * Everyone registered for this year's conference, for an admin: the suite's `members_registration`
- * (tier, state, add-ons for this conference; readable only by the org's admins) joined to the members' names.
- */
-export const memberRegistrationFetcher = async (
-  client: SupabaseClient<Database>,
-): Promise<Registration[]> => {
-  const org = await getOrgId();
-  const [{ data: regs }, { data: members }] = await Promise.all([
-    client.rpc("members_registration", { p_org: org }).throwOnError(),
-    client.from("member").select("user_id, fname, lname, email, institution").eq("org_id", org).throwOnError(),
-  ]);
-  const byUser = new Map((members ?? []).map((m) => [m.user_id, m]));
-  return (regs ?? [])
-    .filter((r) => r.status !== "refunded")
-    .map((r) => {
-      const m = byUser.get(r.user_id);
-      return {
-        user_id: r.user_id,
-        fname: m?.fname ?? "",
-        lname: m?.lname ?? "",
-        email: m?.email ?? null,
-        institution: m?.institution ?? null,
-        tierName: r.tier_name,
-        status: r.status,
-        addons: (r.addons ?? []) as { name: string; quantity: number }[],
-      };
-    })
-    .sort((a, b) => `${a.lname} ${a.fname}`.localeCompare(`${b.lname} ${b.fname}`));
 };

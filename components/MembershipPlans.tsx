@@ -1,14 +1,5 @@
 "use client";
 
-import {
-  Box,
-  Card,
-  Flex,
-  Heading,
-  Icon,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import { formatMoney } from "@/lib/money";
 import { useRegistrationCatalog } from "@/lib/registration";
 import { LuStar, LuSparkles, LuZap } from "react-icons/lu";
@@ -68,239 +59,120 @@ export const MembershipPlans = ({
   const { data: catalog } = useRegistrationCatalog();
   const priceFor = (plan: MembershipPlan) => {
     const offers =
-      catalog?.tiers.find((t) => t.name.toLowerCase().startsWith(plan.id))?.offers ?? [];
+      catalog?.tiers.find((t) => t.name.toLowerCase().startsWith(plan.id))
+        ?.offers ?? [];
     const cheapest = [...offers].sort((a, b) => a.amount - b.amount)[0];
-    return cheapest ? (formatMoney(cheapest.amount, cheapest.currency, "en-US") ?? "—") : "—";
+    return cheapest
+      ? (formatMoney(cheapest.amount, cheapest.currency, "en-US") ?? "—")
+      : "—";
   };
 
   if (variant === "inline") {
     return (
-      <Stack gap="8">
+      <div className="flex flex-col gap-8">
         {membershipPlans.map((plan) => (
-          <Box
+          <div
             key={plan.id}
-            p="8"
-            rounded="32px"
-            bg="slate.50"
-            borderWidth="2px"
-            borderColor="transparent"
-            transition="all 0.2s"
-            cursor="pointer"
-            _hover={{ borderColor: "red.200", bg: "red.50/30" }}
             onClick={() => onPlanSelect?.(plan)}
             role="group"
+            className="group p-8 rounded-[32px] bg-slate-50 border-2 border-transparent transition-all cursor-pointer hover:border-red-200 hover:bg-red-50/30 dark:bg-zinc-950"
           >
-            <Flex justify="space-between" align="flex-start" mb="6">
-              <Box>
-                <Heading
-                  as="h4"
-                  fontSize="xl"
-                  fontWeight="black"
-                  color="slate.900"
-                  textTransform="uppercase"
-                  letterSpacing="wider"
-                >
+            <div className="flex justify-between items-start mb-6">
+              <div>
+                <h4 className="font-semibold leading-tight text-xl text-slate-900 uppercase tracking-wider dark:text-zinc-100">
                   {plan.name}
-                </Heading>
-                <Text
-                  color="slate.500"
-                  fontSize="xs"
-                  fontWeight="bold"
-                  textTransform="uppercase"
-                  letterSpacing="widest"
-                  mt="1"
-                >
+                </h4>
+                <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1 dark:text-zinc-400">
                   {plan.subtitle}
-                </Text>
+                </p>
 
-                <Stack
-                  gap="3"
-                  color="slate.600"
-                  fontSize="sm"
-                  fontWeight="medium"
-                  mt="3"
-                >
+                <div className="flex flex-col gap-3 text-slate-600 text-sm font-medium mt-3 dark:text-zinc-300">
                   {plan.benefits.map((benefit, idx) => (
-                    <Flex key={idx} align="center" gap="3">
-                      <Icon color="#800000" boxSize="4">
-                        <plan.icon />
-                      </Icon>
-                      <Text>{benefit}</Text>
-                    </Flex>
+                    <div key={idx} className="flex items-center gap-3">
+                      <plan.icon className="shrink-0 text-[#800000] size-4" />
+                      <p>{benefit}</p>
+                    </div>
                   ))}
-                </Stack>
-              </Box>
-              <Box>
-                <Text fontSize="4xl" fontWeight="black" color="#800000">
-                  {priceFor(plan)}
-                </Text>
-              </Box>
-            </Flex>
-          </Box>
+                </div>
+              </div>
+              <div>
+                <p className="text-4xl text-[#800000]">{priceFor(plan)}</p>
+              </div>
+            </div>
+          </div>
         ))}
 
         {showNote && (
-          <Flex
-            mt="4"
-            p="6"
-            bg="red.50/50"
-            rounded="2xl"
-            borderWidth="1px"
-            borderColor="red.100"
-            align="center"
-            gap="4"
-          >
-            <Icon color="emerald.600" boxSize="6">
-              <LuSparkles />
-            </Icon>
-            <Text
-              fontSize="11px"
-              fontWeight="black"
-              textTransform="uppercase"
-              letterSpacing="widest"
-              color="slate.500"
-              lineHeight="tight"
-            >
+          <div className="flex mt-4 p-6 bg-red-50/50 rounded-2xl border border-red-100 items-center gap-4 dark:bg-red-950">
+            <LuSparkles className="shrink-0 text-emerald-600 size-6 dark:text-emerald-400" />
+            <p className="text-[11px] uppercase tracking-widest text-slate-500 leading-tight dark:text-zinc-400">
               Registration fee for the annual conference includes a
               complimentary one-year membership.
-            </Text>
-          </Flex>
+            </p>
+          </div>
         )}
-      </Stack>
+      </div>
     );
   }
 
   // Card variant (for home page)
   return (
-    <Card.Root
-      bg="white"
-      _dark={{ bg: "gray.800" }}
-      borderRadius="2xl"
-      overflow="hidden"
-      boxShadow="xl"
-    >
-      <Box p={{ base: 6, md: 8 }}>
-        <Text
-          fontSize="sm"
-          fontWeight="600"
-          textTransform="uppercase"
-          letterSpacing="wider"
-          color="gray.500"
-          _dark={{ color: "gray.400" }}
-          mb="6"
-        >
+    <div className="flex flex-col border bg-white dark:bg-zinc-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="p-6 md:p-8">
+        <p className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-6">
           Conference Registration
-        </Text>
+        </p>
 
-        <Stack gap="4">
+        <div className="flex flex-col gap-4">
           {membershipPlans.map((plan) => (
-            <Box
+            <div
               key={plan.id}
-              p="5"
-              borderRadius="xl"
-              borderWidth="1px"
-              borderColor="gray.200"
-              _dark={{ borderColor: "gray.700" }}
-              transition="all 0.2s"
-              cursor="pointer"
               onClick={() => onPlanSelect?.(plan)}
-              _hover={{
-                borderColor: "red.300",
-                bg: "red.50",
-                boxShadow: "0 0 20px rgba(185, 28, 28, 0.15)",
-                transform: "translateY(-2px)",
-                _dark: { borderColor: "red.600", bg: "red.900" },
-              }}
+              className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-700 transition-all cursor-pointer hover:border-red-300 hover:bg-red-50 hover:shadow-[0_0_20px_rgba(185,_28,_28,_0.15)] hover:[transform:translateY(-2px)] hover:dark:border-red-600 hover:dark:bg-red-950"
             >
-              <Flex justify="space-between" align="flex-start" mb="3">
-                <Box>
-                  <Text
-                    fontWeight="700"
-                    color="gray.900"
-                    _dark={{ color: "white" }}
-                    fontSize="lg"
-                  >
+              <div className="flex justify-between items-start mb-3">
+                <div>
+                  <p className="font-bold text-zinc-900 dark:text-white text-lg">
                     {plan.name}
-                  </Text>
-                  <Text
-                    fontSize="xs"
-                    color="gray.500"
-                    textTransform="uppercase"
-                    letterSpacing="wide"
-                  >
+                  </p>
+                  <p className="text-xs text-zinc-500 uppercase tracking-wide dark:text-zinc-400">
                     {plan.subtitle}
-                  </Text>
-                </Box>
-                <Box textAlign="right">
-                  <Flex align="baseline" gap="1">
-                    <Text
-                      fontSize="3xl"
-                      fontWeight="700"
-                      color="red.700"
-                      _dark={{ color: "red.400" }}
-                    >
+                  </p>
+                </div>
+                <div className="text-right">
+                  <div className="flex items-baseline gap-1">
+                    <p className="text-3xl font-bold text-red-800 dark:text-red-400">
                       {priceFor(plan)}
-                    </Text>
-                  </Flex>
-                </Box>
-              </Flex>
-              <Stack gap="2">
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2">
                 {plan.benefits.map((benefit, idx) => (
-                  <Flex key={idx} align="center" gap="2">
-                    <Icon color="#B91C1C" boxSize="3.5">
-                      <LuStar />
-                    </Icon>
-                    <Text
-                      fontSize="sm"
-                      color="gray.600"
-                      _dark={{ color: "gray.400" }}
-                    >
+                  <div key={idx} className="flex items-center gap-2">
+                    <LuStar className="shrink-0 text-[#B91C1C] size-3.5" />
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
                       {benefit}
-                    </Text>
-                  </Flex>
+                    </p>
+                  </div>
                 ))}
-              </Stack>
-            </Box>
+              </div>
+            </div>
           ))}
-        </Stack>
+        </div>
 
         {showNote && (
-          <Flex
-            bg="red.50"
-            _dark={{ bg: "red.900" }}
-            borderRadius="lg"
-            p="4"
-            gap="3"
-            align="flex-start"
-            mt="6"
-          >
-            <Flex
-              w="6"
-              h="6"
-              bg="red.100"
-              _dark={{ bg: "red.800" }}
-              borderRadius="full"
-              align="center"
-              justify="center"
-              flexShrink={0}
-              mt="0.5"
-            >
-              <Icon color="#B91C1C" boxSize="3">
-                <LuSparkles />
-              </Icon>
-            </Flex>
-            <Text
-              fontSize="xs"
-              color="red.700"
-              my="auto"
-              _dark={{ color: "red.200" }}
-            >
+          <div className="flex bg-red-50 dark:bg-red-950 rounded-lg p-4 gap-3 items-start mt-6">
+            <div className="flex w-6 h-6 bg-red-100 dark:bg-red-950 rounded-full items-center justify-center shrink-0 mt-0.5">
+              <LuSparkles className="shrink-0 text-[#B91C1C] size-3" />
+            </div>
+            <p className="text-xs text-red-800 my-auto dark:text-red-200">
               Registration fee includes complimentary one-year MCBIOS
               membership.
-            </Text>
-          </Flex>
+            </p>
+          </div>
         )}
-      </Box>
-    </Card.Root>
+      </div>
+    </div>
   );
 };

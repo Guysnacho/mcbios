@@ -19,7 +19,9 @@ export default defineConfig({
     { name: "firefox", use: { ...devices["Desktop Firefox"] } },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
-  webServer: {
+  webServer: [
+    { command: "node e2e/support/supabase.mjs", url: "http://127.0.0.1:3151", reuseExistingServer: !process.env.CI },
+    {
     command: `yarn dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
@@ -27,10 +29,13 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_ORG: "example",
       NEXT_PUBLIC_REGISTRATION_FORM_ID: "11111111-2222-3333-4444-555555555555",
-      NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://supabase.test",
-      NEXT_PUBLIC_SUPABASE_PUB_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUB_KEY ?? "test-publishable-key",
+      // never the real suite or project, whatever .env.local says
+      NEXT_PUBLIC_SUITE_URL: "http://127.0.0.1:3151",
+      NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3151",
+      NEXT_PUBLIC_SUPABASE_PUB_KEY: "test-publishable-key",
       NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3150",
     },
     timeout: 180_000,
-  },
+    },
+  ],
 });

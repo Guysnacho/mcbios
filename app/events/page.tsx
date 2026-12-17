@@ -1,18 +1,8 @@
+import { Tabs } from "@ark-ui/react/tabs";
 import { ConferenceRegistration } from "@/components/ConferenceRegistration";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import CareerDev from "@/public/images/banners/career-development.jpg";
-import {
-  Box,
-  Container,
-  Heading,
-  Image,
-  List,
-  Separator,
-  Stack,
-  Tabs,
-  Text,
-} from "@chakra-ui/react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,22 +13,18 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Container maxW="6xl" py={10}>
+    <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-6xl py-10">
       <PageViewTracker event={Events.NAV.EVENTS} />
-      <Stack gap={10}>
-        <Heading textAlign="center">Events</Heading>
+      <div className="flex flex-col gap-10">
+        <h2 className="font-semibold text-xl leading-tight text-center">
+          Events
+        </h2>
 
-        <Tabs.Root
-          aria-label="Event Types"
-          size="lg"
-          fitted
-          variant="enclosed"
-          defaultValue="upcoming"
-        >
-          <Tabs.List>
-            <Tabs.Trigger value="upcoming">Upcoming Events</Tabs.Trigger>
-            <Tabs.Trigger value="career">Career Development</Tabs.Trigger>
-            <Tabs.Trigger value="working">Working Groups</Tabs.Trigger>
+        <Tabs.Root aria-label="Event Types" defaultValue="upcoming">
+          <Tabs.List className="mb-4 flex gap-1 rounded-md bg-zinc-100 p-1 dark:bg-zinc-900">
+            <Tabs.Trigger className="flex-1 cursor-pointer rounded-sm px-4 py-2 text-sm font-medium data-selected:bg-white data-selected:shadow-sm dark:data-selected:bg-black" value="upcoming">Upcoming Events</Tabs.Trigger>
+            <Tabs.Trigger className="flex-1 cursor-pointer rounded-sm px-4 py-2 text-sm font-medium data-selected:bg-white data-selected:shadow-sm dark:data-selected:bg-black" value="career">Career Development</Tabs.Trigger>
+            <Tabs.Trigger className="flex-1 cursor-pointer rounded-sm px-4 py-2 text-sm font-medium data-selected:bg-white data-selected:shadow-sm dark:data-selected:bg-black" value="working">Working Groups</Tabs.Trigger>
           </Tabs.List>
 
           {/* Upcoming Events */}
@@ -48,18 +34,18 @@ export default function Page() {
 
           {/* Career Development */}
           <Tabs.Content value="career">
-            <Stack gap={8}>
-              <Box>
-                <Image
+            <div className="flex flex-col gap-8">
+              <div>
+                <img
                   src={CareerDev.src}
                   alt="Career Development Series"
                   className="mx-auto px-5 md:px-10 lg:px-20"
                 />
-              </Box>
+              </div>
 
-              <Separator />
+              <hr className="w-full border-t" />
 
-              <Text>
+              <p>
                 Career Development Seminars are workshops and presentations free
                 and open to all MCBIOS members, especially for trainees and
                 junior faculty. Topics include professional development,
@@ -68,52 +54,52 @@ export default function Page() {
                 career in biomedical data sciences. Seminars are offered monthly
                 as virtual sessions, with in-person offerings during the MCBIOS
                 Annual Conference.
-              </Text>
+              </p>
 
-              <Separator />
+              <hr className="w-full border-t" />
 
-              <Text textAlign="center" fontWeight="medium" color="primary">
+              <p className="text-center font-medium">
                 Check in with us later for updates
-              </Text>
-            </Stack>
+              </p>
+            </div>
           </Tabs.Content>
 
           {/* Working Groups */}
           <Tabs.Content value="working">
-            <Stack gap={6}>
-              <Separator />
+            <div className="flex flex-col gap-6">
+              <hr className="w-full border-t" />
 
-              <Text fontSize="lg">
+              <p className="text-lg">
                 MCBIOS encourages the formation of working groups. Groups
                 require:
-              </Text>
+              </p>
 
-              <List.Root pl={4} listStyle="disc">
-                <List.Item>At least three members</List.Item>
-                <List.Item>An elected chairman</List.Item>
-                <List.Item>
+              <ul className="list-disc pl-4 list-disc">
+                <li>At least three members</li>
+                <li>An elected chairman</li>
+                <li>
                   A regular meeting schedule, with a minimum of two meetings per
                   year
-                </List.Item>
-                <List.Item>A purpose for organizing</List.Item>
-              </List.Root>
+                </li>
+                <li>A purpose for organizing</li>
+              </ul>
 
-              <Text fontSize="lg">
+              <p className="text-lg">
                 To apply for recognition as an MCBIOS working group, please
                 contact any Board Member or send us a message with the
                 information above, along with a copy of your bylaws if
                 applicable.
-              </Text>
+              </p>
 
-              <Separator />
+              <hr className="w-full border-t" />
 
-              <Text textAlign="center" fontWeight="medium" color="primary">
+              <p className="text-center font-medium">
                 Check in with us later for updates
-              </Text>
-            </Stack>
+              </p>
+            </div>
           </Tabs.Content>
         </Tabs.Root>
-      </Stack>
-    </Container>
+      </div>
+    </div>
   );
 }

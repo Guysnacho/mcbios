@@ -3,17 +3,6 @@
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { DnaHelix } from "@/components/svg/DnaHelix";
-import {
-  Box,
-  Button,
-  Container,
-  Flex,
-  Heading,
-  Icon,
-  Image,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import Head from "next/head";
 import { LuClipboardList, LuFileText, LuLock } from "react-icons/lu";
 
@@ -26,157 +15,84 @@ export default function Page() {
         <meta content="MCBIOS Forms | MidSouth Computational Biology and Bioinformatics Society" />
       </Head>
       {/* Hero Section */}
-      <Box as="section" pt="40" pb="16" bg={{ base: "slate.50", _dark: "gray.900" }} position="relative" overflow="hidden">
-        <Box
-          position="absolute"
-          right="-80px"
-          top="50%"
-          transform="translateY(-50%) rotate(-10deg)"
-          opacity="0.03"
-          display={{ base: "none", lg: "block" }}
-        >
+      <section className="pt-40 pb-16 bg-slate-50 dark:bg-zinc-900 relative overflow-hidden">
+        <div className="absolute -right-[80px] top-[50%] [transform:translateY(-50%)_rotate(-10deg)] opacity-3 hidden lg:block">
           <DnaHelix className="w-48 h-100" color="#800000" opacity="1" />
-        </Box>
+        </div>
 
-        <Container maxW="6xl" px={{ base: 4, sm: 6, lg: 8 }} position="relative" zIndex="10">
-          <Flex
-            direction={{ base: "column", lg: "row" }}
-            align="center"
-            gap={{ base: 8, lg: 12 }}
-          >
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-6xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
             {/* Left - Image */}
-            <Box
-              flex="1"
-              maxW={{ base: "300px", lg: "400px" }}
-              order={{ base: 2, lg: 1 }}
-            >
-              <Image
+            <div className="flex-1 max-w-[300px] lg:max-w-[400px] order-2 lg:order-1">
+              <img
                 src="https://blush.design/api/download?shareUri=unSj1VTUqC9V06JG&c=Hair_0%7E878787-0.2%7Ec38741_Skin_0%7Ec26e5e-0.2%7E7d4439&w=800&h=800&fm=png"
                 alt="People talking"
-                w="100%"
-                h="auto"
+                className="w-full h-auto"
               />
-            </Box>
+            </div>
 
             {/* Right - Content */}
-            <Box flex="1" order={{ base: 1, lg: 2 }}>
-              <Flex align="center" gap="3" mb="4">
-                <Flex p="3" bg="red.100" rounded="xl" align="center" justify="center">
-                  <Icon color="red.700" boxSize="6">
-                    <LuClipboardList />
-                  </Icon>
-                </Flex>
-                <Text
-                  fontSize="sm"
-                  fontWeight="bold"
-                  textTransform="uppercase"
-                  letterSpacing="widest"
-                  color="red.700"
-                >
+            <div className="flex-1 order-1 lg:order-2">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex p-3 bg-red-100 rounded-xl items-center justify-center dark:bg-red-950">
+                  <LuClipboardList className="shrink-0 text-red-800 size-6 dark:text-red-300" />
+                </div>
+                <p className="text-sm font-bold uppercase tracking-widest text-red-800 dark:text-red-300">
                   Resources
-                </Text>
-              </Flex>
-              <Heading
-                as="h1"
-                fontSize={{ base: "4xl", md: "5xl" }}
-                fontWeight="black"
-                color={{ base: "slate.900", _dark: "white" }}
-                mb="4"
-                lineHeight="tight"
-              >
+                </p>
+              </div>
+              <h1 className="font-semibold text-4xl md:text-5xl text-slate-900 dark:text-white mb-4 leading-tight">
                 MCBIOS Forms
-              </Heading>
-              <Text fontSize="lg" color={{ base: "slate.600", _dark: "gray.300" }} lineHeight="relaxed">
-                Access official forms for conference registration, name tags, and other
-                society-related submissions.
-              </Text>
-            </Box>
-          </Flex>
-        </Container>
-      </Box>
+              </h1>
+              <p className="text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
+                Access official forms for conference registration, name tags,
+                and other society-related submissions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Forms Section */}
-      <Box as="section" py="20" bg={{ base: "white", _dark: "gray.950" }} position="relative" overflow="hidden">
-        <Box
-          position="absolute"
-          left="-60px"
-          bottom="-80px"
-          opacity="0.02"
-          transform="rotate(15deg)"
-          display={{ base: "none", xl: "block" }}
-        >
+      <section className="py-20 bg-white dark:bg-zinc-950 relative overflow-hidden">
+        <div className="absolute -left-[60px] -bottom-[80px] opacity-2 [transform:rotate(15deg)] hidden xl:block">
           <DnaHelix className="w-48 h-100" color="#800000" opacity="1" />
-        </Box>
+        </div>
 
-        <Container maxW="3xl" px={{ base: 4, sm: 6, lg: 8 }} position="relative" zIndex="10">
-          <Stack gap="6">
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-3xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+          <div className="flex flex-col gap-6">
             {/* Name Tag Form Card */}
-            <Box
-              p={{ base: 6, md: 8 }}
-              bg={{ base: "slate.50", _dark: "gray.800" }}
-              rounded="2xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-            >
-              <Flex
-                direction={{ base: "column", sm: "row" }}
-                align={{ base: "start", sm: "center" }}
-                justify="space-between"
-                gap="4"
-              >
-                <Flex align="center" gap="4">
-                  <Flex
-                    w="12"
-                    h="12"
-                    bg="red.100"
-                    rounded="xl"
-                    align="center"
-                    justify="center"
-                    flexShrink={0}
-                  >
-                    <Icon color="red.700" boxSize="6">
-                      <LuFileText />
-                    </Icon>
-                  </Flex>
-                  <Box>
-                    <Heading as="h3" fontSize="lg" fontWeight="bold" color={{ base: "slate.900", _dark: "white" }} mb="1">
+            <div className="p-6 md:p-8 bg-slate-50 dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-700">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="flex w-12 h-12 bg-red-100 rounded-xl items-center justify-center shrink-0 dark:bg-red-950">
+                    <LuFileText className="shrink-0 text-red-800 size-6 dark:text-red-300" />
+                  </div>
+                  <div>
+                    <h3 className="leading-tight text-lg font-bold text-slate-900 dark:text-white mb-1">
                       Name Tag Confirmation
-                    </Heading>
-                    <Text fontSize="sm" color={{ base: "slate.500", _dark: "gray.400" }}>
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-zinc-400">
                       Confirm your name tag details for the upcoming conference
-                    </Text>
-                  </Box>
-                </Flex>
-                <Button
-                  colorPalette="red"
-                  disabled
-                  flexShrink={0}
-                >
+                    </p>
+                  </div>
+                </div>
+                <button type="button" disabled className="btn shrink-0">
                   <LuLock size={16} />
                   Closed
-                </Button>
-              </Flex>
-            </Box>
+                </button>
+              </div>
+            </div>
 
             {/* Placeholder for future forms */}
-            <Flex
-              p="6"
-              bg={{ base: "slate.100", _dark: "gray.800" }}
-              rounded="2xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-              borderStyle="dashed"
-              align="center"
-              justify="center"
-              minH="120px"
-            >
-              <Text color={{ base: "slate.500", _dark: "gray.400" }} fontSize="sm" fontWeight="medium">
+            <div className="flex p-6 bg-slate-100 dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-700 border-dashed items-center justify-center min-h-[120px]">
+              <p className="text-slate-600 dark:text-zinc-400 text-sm font-medium">
                 More forms will be available here as needed
-              </Text>
-            </Flex>
-          </Stack>
-        </Container>
-      </Box>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

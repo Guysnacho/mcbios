@@ -1,18 +1,6 @@
-import {
-  AccordionItem,
-  AccordionItemContent,
-  AccordionItemTrigger,
-  AccordionRoot,
-} from "@/components/ui/accordion";
-import {
-  Card,
-  Heading,
-  Image,
-  Separator,
-  Span,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
+import { Accordion } from "@ark-ui/react/accordion";
+
+import { ChevronDown } from "lucide-react";
 import EmbeddedVideo from "./EmbeddedVideo";
 
 export type ElectionProps = {
@@ -38,35 +26,39 @@ export default function ElectionNominee({
   electionOver,
 }: ElectionProps) {
   return (
-    <Card.Root w={{ base: "90%", md: "xl", xl: "2xl" }}>
-      <Card.Body>
+    <div className="flex flex-col rounded-lg border bg-white dark:bg-black w-[90%] md:w-xl xl:w-2xl">
+      <div className="flex flex-1 flex-col p-6">
         {avatar ? (
-          <Image
+          <img
             src={avatar}
             alt={name + " photo"}
-            mx="auto"
-            borderRadius="lg"
+            className="mx-auto rounded-lg"
           />
         ) : undefined}
-        <Stack mt="6" gap="3">
-          {name ? <Heading size="md">{name}</Heading> : undefined}
-          <Text color="blue.600" fontSize="lg">
+        <div className="flex flex-col mt-6 gap-3">
+          {name ? (
+            <h2 className="font-semibold leading-tight text-lg">{name}</h2>
+          ) : undefined}
+          <p className="text-blue-600 text-lg dark:text-blue-400">
             Brief overview {electionOver ? undefined : "of candidate"} for{" "}
             {isPrez ? "President" : "Student Board"}-Elect
-          </Text>
-          <AccordionRoot multiple>
+          </p>
+          <Accordion.Root multiple>
             {overview?.map(({ content, heading }) => (
-              <AccordionItem key={heading} value={heading} aria-label={heading}>
-                <AccordionItemTrigger>
-                  <Span flex="1" textAlign="left">
-                    {heading}
-                  </Span>
-                </AccordionItemTrigger>
-                <AccordionItemContent>{content}</AccordionItemContent>
-              </AccordionItem>
+              <Accordion.Item
+                key={heading}
+                value={heading}
+                aria-label={heading}
+              >
+                <Accordion.ItemTrigger className="flex w-full cursor-pointer items-center gap-2 border-b py-3 font-medium">
+                  <span className="flex-1 text-left">{heading}</span>
+                  <ChevronDown className="size-4" aria-hidden />
+                </Accordion.ItemTrigger>
+                <Accordion.ItemContent className="py-3 text-sm">{content}</Accordion.ItemContent>
+              </Accordion.Item>
             ))}
-          </AccordionRoot>
-          <Text color="blue.600" fontSize="lg">
+          </Accordion.Root>
+          <p className="text-blue-600 text-lg dark:text-blue-400">
             {isPrez &&
               electionOver &&
               "How do you plan to contribute to MCBIOS as the president?"}
@@ -79,37 +71,42 @@ export default function ElectionNominee({
             {!isPrez &&
               !electionOver &&
               "If elected, how do you plan to contribute to MCBIOS as a board member?"}
-          </Text>
+          </p>
           {plans ? (
-            <AccordionRoot collapsible>
+            <Accordion.Root collapsible>
               {plans.map((plan, idx) => (
-                <AccordionItem key={idx} value={`plan-${idx}`} aria-label={"plans " + idx}>
-                  <AccordionItemTrigger>
-                    <Span flex="1" textAlign="left">
+                <Accordion.Item
+                  key={idx}
+                  value={`plan-${idx}`}
+                  aria-label={"plans " + idx}
+                >
+                  <Accordion.ItemTrigger className="flex w-full cursor-pointer items-center gap-2 border-b py-3 font-medium">
+                    <span className="flex-1 text-left">
                       {`${plan.split(":")[0]}`}
-                    </Span>
-                  </AccordionItemTrigger>
-                  <AccordionItemContent>{plan.split(":")[1]}</AccordionItemContent>
-                </AccordionItem>
+                    </span>
+                  <ChevronDown className="size-4" aria-hidden />
+                  </Accordion.ItemTrigger>
+                  <Accordion.ItemContent className="py-3 text-sm">
+                    {plan.split(":")[1]}
+                  </Accordion.ItemContent>
+                </Accordion.Item>
               ))}
-            </AccordionRoot>
+            </Accordion.Root>
           ) : undefined}
-        </Stack>
-      </Card.Body>
-      <Separator />
+        </div>
+      </div>
+      <hr className="w-full border-t" />
       {recording && !electionOver ? (
-        <Card.Footer display="flex" flexDirection="column" alignItems="center">
-          <Text textAlign="center" color="blue.600" fontSize="lg">
+        <div className="items-center gap-2 px-6 pb-6 flex flex-col items-center">
+          <p className="text-center text-blue-600 text-lg dark:text-blue-400">
             {name}&apos;s Address
-          </Text>
+          </p>
           <EmbeddedVideo
-            w={{ base: "full", md: "xl", xl: "2xl" }}
-            className="max-w-md"
-            mx="auto"
+            className="mx-auto w-full max-w-md md:w-xl xl:w-2xl"
             src={recording!}
           />
-        </Card.Footer>
+        </div>
       ) : undefined}
-    </Card.Root>
+    </div>
   );
 }

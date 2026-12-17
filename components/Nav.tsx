@@ -1,30 +1,14 @@
 "use client";
 
-import { ColorModeButton } from "@/components/ui/color-mode";
-import {
-  MenuContent,
-  MenuItem,
-  MenuRoot,
-  MenuTrigger,
-} from "@/components/ui/menu";
+import { Popover } from "@ark-ui/react/popover";
+import { Dialog } from "@ark-ui/react/dialog";
+import { Menu } from "@ark-ui/react/menu";
+import { Portal } from "@ark-ui/react/portal";
+import { ColorModeButton } from "./ColorModeButton";
+import { UserAvatar } from "./UserAvatar";
 import { ConfYears, Events, useAnalytics } from "@/lib";
 import useStore from "@/lib/store/useStore";
 import { useUserStore } from "@/lib/store/userStore";
-import {
-  Avatar,
-  Box,
-  Button,
-  Container,
-  Drawer,
-  Flex,
-  Icon,
-  IconButton,
-  Image,
-  Link,
-  Popover,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import { useAuth } from "@conferencesuite/react";
 import { ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import NextLink from "next/link";
@@ -99,254 +83,167 @@ export default function Nav() {
   };
 
   return (
-    <Box
-      as="nav"
-      position="sticky"
-      top={0}
-      zIndex={1000}
-      bg="white"
-      _dark={{ bg: "gray.900" }}
-    >
+    <nav className="sticky top-0 z-[1000] bg-white dark:bg-zinc-900">
       <AuthListener />
 
       {/* Main Nav Bar */}
-      <Container maxW="7xl">
-        <Flex minH="70px" py={3} align="center" justify="space-between">
+      <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-7xl">
+        <div className="flex min-h-[70px] py-3 items-center justify-between">
           {/* Logo */}
-          <Link
-            asChild
-            fontFamily="heading"
-            fontWeight={700}
-            fontSize="xl"
-            color="gray.900"
-            _dark={{ color: "white" }}
-            _hover={{ textDecoration: "none" }}
+          <NextLink
+            href="/"
+            className="underline-offset-2 hover:underline font-bold text-xl text-zinc-900 dark:text-white hover:no-underline"
           >
-            <NextLink href="/">
-              <Flex align="center" gap={2}>
-                <Image
-                  src="/images/logo.jpg"
-                  alt="MCBIOS"
-                  h="40px"
-                  w="auto"
-                  borderRadius="md"
-                />
-              </Flex>
-            </NextLink>
-          </Link>
+            <div className="flex items-center gap-2">
+              <img
+                src="/images/logo.jpg"
+                alt="MCBIOS"
+                className="h-[40px] w-auto rounded-md"
+              />
+            </div>
+          </NextLink>
 
           {/* Desktop Navigation */}
-          <Flex display={{ base: "none", lg: "flex" }} align="center" gap={1}>
+          <div className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((navItem) => (
-              <Box key={navItem.label}>
+              <div key={navItem.label}>
                 {navItem.children ? (
                   <Popover.Root positioning={{ placement: "bottom-start" }}>
                     <Popover.Trigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        fontWeight={500}
-                        color={isActive(navItem.href) ? "red.700" : "gray.700"}
-                        _dark={{
-                          color: isActive(navItem.href)
-                            ? "red.400"
-                            : "gray.200",
-                        }}
-                        _hover={{ bg: "gray.100", _dark: { bg: "gray.800" } }}
+                      <button
+                        type="button"
+                        className={`btn btn-ghost btn-sm font-medium hover:bg-zinc-100 hover:dark:bg-zinc-800 ${isActive(navItem.href) ? "text-red-800 dark:text-red-300" : "text-zinc-700 dark:text-zinc-300"} ${isActive(navItem.href) ? "dark:text-red-400" : "dark:text-zinc-200"}`}
                       >
                         {navItem.label}
-                        <Icon boxSize={4} ml={1}>
-                          <ChevronDown />
-                        </Icon>
-                      </Button>
+                        <ChevronDown className="shrink-0 size-4 ml-1" />
+                      </button>
                     </Popover.Trigger>
                     <Popover.Positioner>
-                      <Popover.Content
-                        bg="white"
-                        _dark={{ bg: "gray.800", borderColor: "gray.700" }}
-                        borderRadius="lg"
-                        boxShadow="lg"
-                        border="1px solid"
-                        borderColor="gray.200"
-                        p={2}
-                        minW="200px"
-                      >
-                        <Stack gap={1}>
+                      <Popover.Content className="bg-white dark:bg-zinc-800 dark:border-zinc-700 rounded-lg shadow-lg border border-zinc-200 p-2 min-w-[200px]">
+                        <div className="flex flex-col gap-1">
                           {navItem.children.map((child) => (
-                            <Link
+                            <a
                               key={child.label}
-                              asChild
-                              display="block"
-                              px={3}
-                              py={2}
-                              borderRadius="md"
-                              fontSize="sm"
-                              color="gray.700"
-                              _dark={{ color: "gray.200" }}
-                              _hover={{
-                                bg: "red.50",
-                                color: "red.700",
-                                textDecoration: "none",
-                                _dark: { bg: "red.900", color: "red.200" },
-                              }}
                               onClick={() =>
                                 trackEvent(Events.NAV.CONF_YEAR, {
                                   to: child.label,
                                 })
                               }
+                              href={child.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline-offset-2 hover:underline block px-3 py-2 rounded-md text-sm text-zinc-700 dark:text-zinc-200 hover:bg-red-50 hover:text-red-800 hover:no-underline hover:dark:bg-red-950 hover:dark:text-red-200"
                             >
-                              <a
-                                href={child.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {child.label}
-                              </a>
-                            </Link>
+                              {child.label}
+                            </a>
                           ))}
-                        </Stack>
+                        </div>
                       </Popover.Content>
                     </Popover.Positioner>
                   </Popover.Root>
                 ) : (
-                  <Link asChild>
-                    <NextLink href={navItem.href ?? "#"}>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        fontWeight={isActive(navItem.href) ? 600 : 500}
-                        color={isActive(navItem.href) ? "red.700" : "gray.700"}
-                        _dark={{
-                          color: isActive(navItem.href)
-                            ? "red.400"
-                            : "gray.200",
-                        }}
-                        _hover={{ bg: "gray.100", _dark: { bg: "gray.800" } }}
-                      >
-                        {navItem.label}
-                      </Button>
-                    </NextLink>
-                  </Link>
+                  <NextLink
+                    href={navItem.href ?? "#"}
+                    aria-current={isActive(navItem.href) ? "page" : undefined}
+                    className={`btn btn-ghost btn-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 ${isActive(navItem.href) ? "font-semibold text-red-800 dark:text-red-400" : "font-medium text-zinc-700 dark:text-zinc-200"}`}
+                  >
+                    {navItem.label}
+                  </NextLink>
                 )}
-              </Box>
+              </div>
             ))}
 
             {/* Color Mode Toggle */}
-            <ColorModeButton ml={2} />
+            <ColorModeButton className="ml-2" />
 
             {/* User Menu */}
             {store && store.id ? (
-              <MenuRoot>
-                <MenuTrigger asChild>
-                  <Button
-                    aria-label="Account menu"
-                    ml={2}
-                    rounded="full"
-                    variant="ghost"
-                    cursor="pointer"
-                    minW={0}
-                  >
-                    <Avatar.Root size="sm">
-                      <Avatar.Image src="https://api.dicebear.com/9.x/thumbs/png?seed=Lily&size=75" />
-                      <Avatar.Fallback>U</Avatar.Fallback>
-                    </Avatar.Root>
-                  </Button>
-                </MenuTrigger>
-                <MenuContent>
-                  <MenuItem value="dashboard" asChild>
-                    <NextLink href="/dashboard">Dashboard</NextLink>
-                  </MenuItem>
-                  <MenuItem
-                    value="logout"
-                    onClick={handleLogout}
-                    _hover={{ textDecoration: "underline" }}
-                  >
-                    Log Out
-                  </MenuItem>
-                </MenuContent>
-              </MenuRoot>
+              <Menu.Root>
+                <Menu.Trigger
+                  aria-label="Account menu"
+                  className="btn btn-ghost btn-circle ml-2"
+                >
+                  <UserAvatar size="sm" />
+                </Menu.Trigger>
+                <Portal>
+                  <Menu.Positioner>
+                    <Menu.Content className="z-[1100] min-w-40 rounded-md border border-zinc-200 bg-white p-1 text-sm shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+                      <Menu.Item value="dashboard" asChild>
+                        <NextLink
+                          href="/dashboard"
+                          className="block rounded-sm px-3 py-2 data-highlighted:bg-zinc-100 dark:data-highlighted:bg-zinc-800"
+                        >
+                          Dashboard
+                        </NextLink>
+                      </Menu.Item>
+                      <Menu.Item
+                        value="logout"
+                        onSelect={handleLogout}
+                        className="cursor-pointer rounded-sm px-3 py-2 data-highlighted:bg-zinc-100 dark:data-highlighted:bg-zinc-800"
+                      >
+                        Log Out
+                      </Menu.Item>
+                    </Menu.Content>
+                  </Menu.Positioner>
+                </Portal>
+              </Menu.Root>
             ) : (
-              <Flex>
-                <Button
-                  ml={4}
-                  size="sm"
-                  bg="red.700"
-                  color="white"
-                  fontWeight={600}
-                  _hover={{ bg: "red.800" }}
+              <div className="flex">
+                <button
+                  type="button"
                   onClick={() => handleOpen(false)}
+                  className="btn btn-sm ml-4 bg-red-800 text-white font-semibold hover:bg-red-950"
                 >
                   Sign In
-                </Button>
-                <Button
-                  ml={4}
-                  size="sm"
-                  bg="red.700"
-                  color="white"
-                  fontWeight={600}
-                  _hover={{ bg: "red.800" }}
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleOpen(true)}
+                  className="btn btn-sm ml-4 bg-red-800 text-white font-semibold hover:bg-red-950"
                 >
                   Sign Up
-                </Button>
-              </Flex>
+                </button>
+              </div>
             )}
-          </Flex>
+          </div>
 
           {/* Mobile Menu Button */}
-          <IconButton
-            display={{ base: "flex", lg: "none" }}
+          <button
+            type="button"
             onClick={() => setIsOpen(true)}
-            variant="ghost"
             aria-label="Open Navigation"
-            color="gray.700"
-            _dark={{ color: "gray.200" }}
+            className="btn btn-ghost btn-square flex lg:hidden text-zinc-700 dark:text-zinc-200"
           >
             <MenuIcon size={24} />
-          </IconButton>
-        </Flex>
-      </Container>
+          </button>
+        </div>
+      </div>
 
       {/* Mobile Drawer */}
-      <Drawer.Root
+      <Dialog.Root
         open={isOpen}
         onOpenChange={(e) => setIsOpen(e.open)}
-        placement="end"
+        lazyMount
+        unmountOnExit
       >
-        <Drawer.Backdrop />
-        <Drawer.Positioner>
-          <Drawer.Content
-            bg="white"
-            _dark={{ bg: "gray.900" }}
-            maxW="100vw"
-            w="full"
-          >
-            <Drawer.Header
-              borderBottomWidth="1px"
-              borderColor="gray.200"
-              _dark={{ borderColor: "gray.700" }}
-            >
-              <Flex justify="space-between" align="center" w="full">
-                <Image
+        <Portal>
+          <Dialog.Positioner className="fixed inset-0 z-[1100]">
+            <Dialog.Content className="flex h-full w-full flex-col overflow-y-auto bg-white dark:bg-zinc-900">
+              <div className="flex w-full items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-700">
+                <Dialog.Title className="sr-only">Navigation</Dialog.Title>
+                <img
                   src="/images/logo.jpg"
                   alt="MCBIOS"
-                  h="40px"
-                  w="auto"
-                  borderRadius="md"
+                  className="h-[40px] w-auto rounded-md"
                 />
-                <Drawer.CloseTrigger asChild>
-                  <IconButton
-                    variant="ghost"
-                    aria-label="Close menu"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <X size={24} />
-                  </IconButton>
-                </Drawer.CloseTrigger>
-              </Flex>
-            </Drawer.Header>
-            <Drawer.Body p={0}>
-              <Stack gap={0}>
+                <Dialog.CloseTrigger
+                  aria-label="Close menu"
+                  className="btn btn-ghost btn-square"
+                >
+                  <X size={24} />
+                </Dialog.CloseTrigger>
+              </div>
+              <div className="flex flex-col">
                 {NAV_ITEMS.map((navItem) => (
                   <MobileNavItem
                     key={navItem.label}
@@ -355,119 +252,47 @@ export default function Nav() {
                     onClose={() => setIsOpen(false)}
                   />
                 ))}
-              </Stack>
+              </div>
 
-              <Stack p={4} gap={3} mt={4}>
-                {/* <Button
-                  w="full"
-                  size="lg"
-                  bg="red.700"
-                  color="white"
-                  fontWeight={600}
-                  _hover={{ bg: "red.800" }}
-                  onClick={() => {
-                    setIsOpen(false);
-                    router.push("/events");
-                  }}
-                >
-                  Register Now
-                </Button> */}
-
-                {/* <Button
-                  w="full"
-                  size="lg"
-                  bg="red.800"
-                  color="white"
-                  fontWeight={600}
-                  _hover={{ bg: "red.900" }}
-                  onClick={() => {
-                    setIsOpen(false);
-                    router.push("/events");
-                  }}
-                >
-                  Register for 2027
-                  <ArrowRight size={18} />
-                </Button> */}
-
-                {/* Color Mode Toggle */}
-                <Flex justify="center">
+              <div className="mt-4 flex flex-col gap-3 p-4">
+                <div className="flex justify-center">
                   <ColorModeButton />
-                </Flex>
-
-                {/* <Button
-                  w="full"
-                  size="lg"
-                  variant="outline"
-                  borderColor="gray.300"
-                  color="gray.700"
-                  _dark={{ borderColor: "gray.600", color: "gray.200" }}
-                  fontWeight={500}
-                  onClick={() => {
-                    setIsOpen(false);
-                    router.push("/leadership");
-                  }}
-                >
-                  Learn More
-                </Button> */}
-
-                {store && store.id ? (
-                  <>
-                    <Button
-                      w="full"
-                      size="lg"
-                      variant="ghost"
-                      onClick={() => {
-                        setIsOpen(false);
-                        router.push("/dashboard");
-                      }}
-                    >
-                      Dashboard
-                    </Button>
-                    <Button
-                      w="full"
-                      size="lg"
-                      variant="ghost"
-                      color="red.600"
-                      onClick={() => {
-                        setIsOpen(false);
-                        handleLogout();
-                      }}
-                    >
-                      Log Out
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button
-                      w="full"
-                      size="lg"
-                      variant="ghost"
-                      onClick={() => {
-                        setIsOpen(false);
-                        handleOpen(false);
-                      }}
-                    >
-                      Sign In
-                    </Button>
-                    <Button
-                      w="full"
-                      size="lg"
-                      variant="ghost"
-                      onClick={() => {
-                        setIsOpen(false);
-                        handleOpen(true);
-                      }}
-                    >
-                      Sign Up
-                    </Button>
-                  </>
-                )}
-              </Stack>
-            </Drawer.Body>
-          </Drawer.Content>
-        </Drawer.Positioner>
-      </Drawer.Root>
-    </Box>
+                </div>
+                {(store?.id
+                  ? [
+                      {
+                        label: "Dashboard",
+                        run: () => router.push("/dashboard"),
+                      },
+                      {
+                        label: "Log Out",
+                        run: handleLogout,
+                        tone: "text-red-600 dark:text-red-400",
+                      },
+                    ]
+                  : [
+                      { label: "Sign In", run: () => handleOpen(false) },
+                      { label: "Sign Up", run: () => handleOpen(true) },
+                    ]
+                ).map((action) => (
+                  <button
+                    key={action.label}
+                    type="button"
+                    className={`btn btn-ghost btn-lg w-full ${"tone" in action ? action.tone : ""}`}
+                    onClick={() => {
+                      setIsOpen(false);
+                      action.run();
+                    }}
+                  >
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            </Dialog.Content>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
+    </nav>
   );
 }
 
@@ -489,106 +314,58 @@ const MobileNavItem = ({
 
   if (children) {
     return (
-      <Box>
-        <Flex
-          as="button"
-          w="full"
-          px={6}
-          py={4}
-          justify="space-between"
-          align="center"
-          bg={isExpanded ? "gray.50" : "transparent"}
-          _dark={{
-            bg: isExpanded ? "gray.800" : "transparent",
-            borderColor: "gray.800",
-          }}
-          _hover={{ bg: "gray.50", _dark: { bg: "gray.800" } }}
+      <div>
+        <button
+          type="button"
+          aria-expanded={isExpanded}
           onClick={() => setIsExpanded(!isExpanded)}
-          borderBottomWidth="1px"
-          borderColor="gray.100"
+          className={`flex w-full px-6 py-4 justify-between items-center dark:border-zinc-800 hover:bg-zinc-50 hover:dark:bg-zinc-800 border-b border-zinc-100 ${isExpanded ? "bg-zinc-50 dark:bg-zinc-950" : "bg-transparent"} ${isExpanded ? "dark:bg-zinc-800" : "dark:bg-transparent"}`}
         >
-          <Text
-            fontWeight={600}
-            fontSize="md"
-            textTransform="uppercase"
-            letterSpacing="wide"
-            color="gray.800"
-            _dark={{ color: "gray.100" }}
-          >
+          <p className="font-semibold text-base uppercase tracking-wide text-zinc-800 dark:text-zinc-100">
             {label}
-          </Text>
-          <Icon
-            boxSize={5}
-            color="gray.500"
-            transition="transform 0.2s"
-            transform={isExpanded ? "rotate(180deg)" : "rotate(0deg)"}
-          >
-            <ChevronDown />
-          </Icon>
-        </Flex>
+          </p>
+          <ChevronDown
+            className={`shrink-0 size-5 text-zinc-500 transition-transform dark:text-zinc-400 ${isExpanded ? "[transform:rotate(180deg)]" : "[transform:rotate(0deg)]"}`}
+          />
+        </button>
         {isExpanded && (
-          <Stack gap={0} bg="gray.50" _dark={{ bg: "gray.800" }} pl={6}>
+          <div className="flex flex-col gap-0 bg-zinc-50 dark:bg-zinc-800 pl-6">
             {children.map((child) => (
-              <Link
+              <a
                 key={child.label}
-                asChild
-                display="block"
-                px={4}
-                py={3}
-                fontSize="sm"
-                color="gray.600"
-                _dark={{ color: "gray.300", borderColor: "gray.700" }}
-                _hover={{ color: "red.700", _dark: { color: "red.400" } }}
-                borderBottomWidth="1px"
-                borderColor="gray.100"
                 onClick={() =>
                   trackEvent(Events.NAV.CONF_YEAR, {
                     to: child.label,
                   })
                 }
+                href={child.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-2 hover:underline block px-4 py-3 text-sm text-zinc-600 dark:text-zinc-300 dark:border-zinc-700 hover:text-red-800 hover:dark:text-red-400 border-b border-zinc-100"
               >
-                <a href={child.href} target="_blank" rel="noopener noreferrer">
-                  {child.label}
-                </a>
-              </Link>
+                {child.label}
+              </a>
             ))}
-          </Stack>
+          </div>
         )}
-      </Box>
+      </div>
     );
   }
 
   return (
-    <Flex
-      as="button"
-      w="full"
-      px={6}
-      py={4}
-      justify="flex-start"
-      align="center"
-      bg={isActive ? "red.50" : "transparent"}
-      _dark={{
-        bg: isActive ? "red.900" : "transparent",
-        borderColor: "gray.800",
-      }}
-      _hover={{ bg: "gray.50", _dark: { bg: "gray.800" } }}
+    <button
+      type="button"
       onClick={() => {
         onClose();
         if (href) router.push(href);
       }}
-      borderBottomWidth="1px"
-      borderColor="gray.100"
+      className={`flex w-full px-6 py-4 justify-start items-center dark:border-zinc-800 hover:bg-zinc-50 hover:dark:bg-zinc-800 border-b border-zinc-100 ${isActive ? "bg-red-50 dark:bg-red-950" : "bg-transparent"} ${isActive ? "dark:bg-red-950" : "dark:bg-transparent"}`}
     >
-      <Text
-        fontWeight={600}
-        fontSize="md"
-        textTransform="uppercase"
-        letterSpacing="wide"
-        color={isActive ? "red.700" : "gray.800"}
-        _dark={{ color: isActive ? "red.400" : "gray.100" }}
+      <p
+        className={`font-semibold text-base uppercase tracking-wide ${isActive ? "text-red-800 dark:text-red-300" : "text-zinc-800 dark:text-zinc-200"} ${isActive ? "dark:text-red-400" : "dark:text-zinc-100"}`}
       >
         {label}
-      </Text>
-    </Flex>
+      </p>
+    </button>
   );
 };

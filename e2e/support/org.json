@@ -1,0 +1,12 @@
+{
+  "id": "00000000-0000-4000-8000-0000000000aa",
+  "url": "https://example.org",
+  "name": "Example",
+  "shortName": "Example",
+  "shortNameLabel": "Example",
+  "alias": false,
+  "timezone": "America/Chicago",
+  "theme": {},
+  "currency": "usd",
+  "supabase": { "url": "https://supabase.test", "publishableKey": "test-publishable-key" }
+}

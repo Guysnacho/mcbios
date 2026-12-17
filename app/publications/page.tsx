@@ -1,18 +1,6 @@
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { Events } from "@/lib/constants";
 import { DnaHelix } from "@/components/svg/DnaHelix";
-import {
-  Box,
-  Container,
-  Flex,
-  Grid,
-  GridItem,
-  Heading,
-  Icon,
-  Link,
-  Stack,
-  Text,
-} from "@chakra-ui/react";
 import { Metadata } from "next";
 import { LuBookOpen, LuFileText, LuTrendingUp } from "react-icons/lu";
 
@@ -43,332 +31,171 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Box>
+    <div>
       <PageViewTracker event={Events.NAV.PUBLICATIONS} />
       {/* Hero Section */}
-      <Box
-        as="section"
-        pt="40"
-        pb="16"
-        bg={{ base: "slate.50", _dark: "gray.900" }}
-        position="relative"
-        overflow="hidden"
-      >
-        <Box
-          position="absolute"
-          right="-80px"
-          top="50%"
-          transform="translateY(-50%) rotate(-10deg)"
-          opacity="0.03"
-          display={{ base: "none", lg: "block" }}
-        >
+      <section className="pt-40 pb-16 bg-slate-50 dark:bg-zinc-900 relative overflow-hidden">
+        <div className="absolute -right-[80px] top-[50%] [transform:translateY(-50%)_rotate(-10deg)] opacity-3 hidden lg:block">
           <DnaHelix className="w-48 h-100" color="#800000" opacity="1" />
-        </Box>
+        </div>
 
-        <Container
-          maxW="4xl"
-          px={{ base: 4, sm: 6, lg: 8 }}
-          position="relative"
-          zIndex="10"
-        >
-          <Flex align="center" gap="3" mb="4">
-            <Flex
-              p="3"
-              bg="red.100"
-              rounded="xl"
-              align="center"
-              justify="center"
-            >
-              <Icon color="red.700" boxSize="6">
-                <LuBookOpen />
-              </Icon>
-            </Flex>
-            <Text
-              fontSize="sm"
-              fontWeight="bold"
-              textTransform="uppercase"
-              letterSpacing="widest"
-              color="red.700"
-            >
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-4xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="flex p-3 bg-red-100 rounded-xl items-center justify-center dark:bg-red-950">
+              <LuBookOpen className="shrink-0 text-red-800 size-6 dark:text-red-300" />
+            </div>
+            <p className="text-sm font-bold uppercase tracking-widest text-red-800 dark:text-red-300">
               Research
-            </Text>
-          </Flex>
-          <Heading
-            as="h1"
-            fontSize={{ base: "4xl", md: "5xl" }}
-            fontWeight="black"
-            color={{ base: "slate.900", _dark: "white" }}
-            mb="4"
-            lineHeight="tight"
-          >
+            </p>
+          </div>
+          <h1 className="font-semibold text-4xl md:text-5xl text-slate-900 dark:text-white mb-4 leading-tight">
             Publications
-          </Heading>
-          <Text
-            fontSize="lg"
-            color={{ base: "slate.600", _dark: "gray.300" }}
-            lineHeight="relaxed"
-          >
+          </h1>
+          <p className="text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
             MCBIOS society has entering a strategic partnership with{" "}
-            <Link
+            <a
               href="https://bioinform.jmir.org"
               target="_blank"
-              textDecorationLine="underline"
+              className="underline-offset-2 hover:underline underline"
             >
               JMIR
-            </Link>{" "}
+            </a>{" "}
             Bioinformatics and Biotechnology journal to formally designates JMIR
             Bioinformatics and Biotechnology as the official journal of MCBIOS,
-            effective as of October 10, 2025. Learn more about the new partnership
-            and the article publishing discount here in{" "}
-            <Link
+            effective as of October 10, 2025. Learn more about the new
+            partnership and the article publishing discount here in{" "}
+            <a
               href="https://bioinform.jmir.org/announcements/625"
               target="_blank"
-              textDecorationLine="underline"
+              className="underline-offset-2 hover:underline underline"
             >
               this press release
-            </Link>
+            </a>
             .
-          </Text>
-        </Container>
-      </Box>
+          </p>
+        </div>
+      </section>
 
       {/* Main Content */}
-      <Box
-        as="section"
-        pb="8"
-        bg={{ base: "white", _dark: "gray.950" }}
-        position="relative"
-        overflow="hidden"
-      >
-        <Box
-          position="absolute"
-          left="-60px"
-          bottom="100px"
-          opacity="0.02"
-          transform="rotate(15deg)"
-          display={{ base: "none", xl: "block" }}
-        >
+      <section className="pb-8 bg-white dark:bg-zinc-950 relative overflow-hidden">
+        <div className="absolute -left-[60px] bottom-[100px] opacity-2 [transform:rotate(15deg)] hidden xl:block">
           <DnaHelix className="w-48 h-100" color="#800000" opacity="1" />
-        </Box>
+        </div>
 
-        <Container
-          maxW="4xl"
-          px={{ base: 4, sm: 6, lg: 8 }}
-          position="relative"
-          zIndex="10"
-        >
-          <Stack gap="12">
+        <div className="mx-auto w-full md:px-6 lg:px-8 max-w-4xl px-4 sm:px-6 lg:px-8 relative z-[10]">
+          <div className="flex flex-col gap-12">
             {/* About Publications */}
-            <Box
-              p={{ base: 6, md: 8 }}
-              bg={{ base: "slate.50", _dark: "gray.800" }}
-              rounded="2xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-            >
-              <Flex align="center" gap="3" mb="4">
-                <Icon color="red.700" boxSize="5">
-                  <LuFileText />
-                </Icon>
-                <Heading
-                  as="h2"
-                  fontSize="lg"
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div className="p-6 md:p-8 bg-slate-50 dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-700">
+              <div className="flex items-center gap-3 mb-4">
+                <LuFileText className="shrink-0 text-red-800 size-5 dark:text-red-300" />
+                <h2 className="leading-tight text-lg font-bold text-slate-900 dark:text-white">
                   Conference Proceedings
-                </Heading>
-              </Flex>
-              <Text
-                color={{ base: "slate.700", _dark: "gray.300" }}
-                lineHeight="relaxed"
-              >
+                </h2>
+              </div>
+              <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">
                 Individuals whose poster or platform abstracts are accepted for
                 presentation at the MCBIOS conference are eligible to submit a
                 full paper to be considered for formal, peer-reviewed
                 publication in the conference proceedings. Prior to the recent
                 partnership with JMIR Bioinformatics and Biotechnology,
                 proceedings have appeared in{" "}
-                <Link
+                <a
                   href="http://www.biomedcentral.com/bmcbioinformatics/"
-                  color="red.700"
-                  fontWeight="medium"
-                  _hover={{ textDecoration: "underline" }}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="underline-offset-2 hover:underline text-red-800 font-medium hover:underline dark:text-red-300"
                 >
                   special issues of BMC Bioinformatics
-                </Link>
+                </a>
                 .
-              </Text>
-            </Box>
+              </p>
+            </div>
 
             {/* Google Scholar */}
-            <Box
-              p={{ base: 6, md: 8 }}
-              bg={{ base: "slate.50", _dark: "gray.800" }}
-              rounded="2xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-            >
-              <Flex align="center" gap="3" mb="4">
-                <Icon color="red.700" boxSize="5">
-                  <LuTrendingUp />
-                </Icon>
-                <Heading
-                  as="h2"
-                  fontSize="lg"
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div className="p-6 md:p-8 bg-slate-50 dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-700">
+              <div className="flex items-center gap-3 mb-4">
+                <LuTrendingUp className="shrink-0 text-red-800 size-5 dark:text-red-300" />
+                <h2 className="leading-tight text-lg font-bold text-slate-900 dark:text-white">
                   MCBIOS on Google Scholar
-                </Heading>
-              </Flex>
-              <Text
-                color={{ base: "slate.700", _dark: "gray.300" }}
-                lineHeight="relaxed"
-              >
+                </h2>
+              </div>
+              <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">
                 Proceedings papers for all previous MCBIOS meetings are now
                 available on Google Scholar. For a listing of the papers and
                 citation metrics,{" "}
-                <Link
+                <a
                   href="https://scholar.google.com/citations?user=UX8w0_MAAAAJ&hl=en"
-                  color="red.700"
-                  fontWeight="medium"
-                  _hover={{ textDecoration: "underline" }}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="underline-offset-2 hover:underline text-red-800 font-medium hover:underline dark:text-red-300"
                 >
                   click here
                   {/* <Icon as={LuExternalLink} boxSize="3" ml="1" /> */}
-                </Link>
+                </a>
                 .
-              </Text>
-            </Box>
+              </p>
+            </div>
 
             {/* Archive */}
-            <Box>
-              <Flex align="center" gap="3" mb="6">
-                <Icon color="red.700" boxSize="5">
-                  <LuBookOpen />
-                </Icon>
-                <Heading
-                  as="h2"
-                  fontSize="lg"
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <LuBookOpen className="shrink-0 text-red-800 size-5 dark:text-red-300" />
+                <h2 className="leading-tight text-lg font-bold text-slate-900 dark:text-white">
                   Archive
-                </Heading>
-              </Flex>
-              <Text color={{ base: "slate.600", _dark: "gray.300" }} mb="6">
+                </h2>
+              </div>
+              <p className="text-slate-600 dark:text-zinc-300 mb-6">
                 Browse through past MCBIOS conference proceedings at the{" "}
-                <Text as="span" fontStyle="italic">
-                  BMC Bioinformatics
-                </Text>{" "}
-                publication archive:
-              </Text>
-              <Grid
-                templateColumns={{
-                  base: "repeat(2, 1fr)",
-                  sm: "repeat(3, 1fr)",
-                  md: "repeat(4, 1fr)",
-                }}
-                gap="3"
-              >
+                <span className="italic">BMC Bioinformatics</span> publication
+                archive:
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                 {[...publications].reverse().map((pub) => (
-                  <GridItem key={pub.year}>
-                    <Link
+                  <div key={pub.year}>
+                    <a
                       href={pub.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      display="block"
-                      p="4"
-                      bg={{ base: "slate.50", _dark: "gray.800" }}
-                      rounded="xl"
-                      borderWidth="1px"
-                      borderColor={{ base: "slate.200", _dark: "gray.700" }}
-                      textAlign="center"
-                      fontWeight="bold"
-                      color={{ base: "red.700", _dark: "red.400" }}
-                      transition="all 0.2s"
-                      _hover={{
-                        bg: { base: "red.50", _dark: "red.950" },
-                        borderColor: { base: "red.200", _dark: "red.800" },
-                        transform: "translateY(-2px)",
-                        shadow: "sm",
-                      }}
+                      className="underline-offset-2 hover:underline block p-4 bg-slate-50 dark:bg-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-700 text-center font-bold text-red-800 dark:text-red-400 transition-all hover:bg-red-50 hover:dark:bg-red-950 hover:border-red-200 hover:dark:border-red-950 hover:[transform:translateY(-2px)] hover:shadow-sm"
                     >
                       {pub.year}
-                    </Link>
-                  </GridItem>
+                    </a>
+                  </div>
                 ))}
-              </Grid>
-            </Box>
+              </div>
+            </div>
 
             {/* Impact Factors */}
-            <Box
-              p={{ base: 6, md: 8 }}
-              bg={{ base: "slate.50", _dark: "gray.800" }}
-              rounded="2xl"
-              borderWidth="1px"
-              borderColor={{ base: "slate.200", _dark: "gray.700" }}
-            >
-              <Flex align="center" gap="3" mb="4">
-                <Icon color="red.700" boxSize="5">
-                  <LuTrendingUp />
-                </Icon>
-                <Heading
-                  as="h2"
-                  fontSize="lg"
-                  fontWeight="bold"
-                  color={{ base: "slate.900", _dark: "white" }}
-                >
+            <div className="p-6 md:p-8 bg-slate-50 dark:bg-zinc-800 rounded-2xl border border-slate-200 dark:border-zinc-700">
+              <div className="flex items-center gap-3 mb-4">
+                <LuTrendingUp className="shrink-0 text-red-800 size-5 dark:text-red-300" />
+                <h2 className="leading-tight text-lg font-bold text-slate-900 dark:text-white">
                   Impact Factors
-                </Heading>
-              </Flex>
-              <Text color={{ base: "slate.600", _dark: "gray.300" }} mb="4">
+                </h2>
+              </div>
+              <p className="text-slate-600 dark:text-zinc-300 mb-4">
                 BMC Bioinformatics special issue journal impact factors:
-              </Text>
-              <Grid
-                templateColumns={{
-                  base: "repeat(2, 1fr)",
-                  sm: "repeat(3, 1fr)",
-                }}
-                gap="3"
-              >
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {impactFactors.map((item) => (
-                  <Flex
+                  <div
                     key={item.year}
-                    p="4"
-                    bg={{ base: "white", _dark: "gray.900" }}
-                    rounded="xl"
-                    borderWidth="1px"
-                    borderColor={{ base: "slate.200", _dark: "gray.700" }}
-                    justify="space-between"
-                    align="center"
+                    className="flex p-4 bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-700 justify-between items-center"
                   >
-                    <Text
-                      color={{ base: "slate.600", _dark: "gray.300" }}
-                      fontWeight="medium"
-                    >
+                    <p className="text-slate-600 dark:text-zinc-300 font-medium">
                       {item.year}
-                    </Text>
-                    <Text
-                      color={{ base: "red.700", _dark: "red.400" }}
-                      fontWeight="bold"
-                      fontSize="lg"
-                    >
+                    </p>
+                    <p className="text-red-800 dark:text-red-400 font-bold text-lg">
                       {item.factor}
-                    </Text>
-                  </Flex>
+                    </p>
+                  </div>
                 ))}
-              </Grid>
-            </Box>
-          </Stack>
-        </Container>
-      </Box>
-    </Box>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 

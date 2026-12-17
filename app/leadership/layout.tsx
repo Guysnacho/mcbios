@@ -19,8 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: "MCBIOS Leadership",
-    description:
-      "Meet the board of directors and leadership guiding MCBIOS.",
+    description: "Meet the board of directors and leadership guiding MCBIOS.",
   },
 };
 
