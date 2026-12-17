@@ -28,6 +28,10 @@ for (const theme of ["dark", "light"] as const) {
         if (theme === "light") {
           await page.getByLabel("Toggle light and dark theme").click();
           await expect(page.locator("input.theme-controller")).toBeChecked();
+          // The colours cross-fade: scanning mid-fade reports contrast that no one is left looking at
+          await page.evaluate(() =>
+            Promise.all(document.getAnimations().filter((x) => x.effect?.getTiming().iterations !== Infinity).map((x) => x.finished.catch(() => {}))),
+          );
         }
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
