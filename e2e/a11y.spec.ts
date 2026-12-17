@@ -14,7 +14,7 @@ const ROUTES = [
   "/membership/reset",
   "/confirm",
   "/publications",
-  "/payment/cs_test_x",
+  "/payment?session_id=cs_test_x",
 ];
 
 async function open(page: Page, route: string, theme: "light" | "dark" = "light") {
@@ -40,10 +40,13 @@ for (const theme of ["light", "dark"] as const) {
     test(`${route} has no axe violations (${theme})`, async ({ page }) => {
       test.setTimeout(90_000);
       await open(page, route, theme);
-      // the theme and any entrance animation must have settled before colours are measured
-      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished)));
-      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude("nextjs-portal").analyze();
-      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+      // the theme and any entrance animation must have settled before colours are measured; the retry covers
+      // the dev server reloading a page the first time it compiles it
+      await expect(async () => {
+        await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished)));
+        const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude("nextjs-portal").analyze();
+        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+      }).toPass({ timeout: 30_000 });
     });
   }
 }

@@ -14,7 +14,15 @@ const nextConfig = {
   },
   async redirects() {
     // Late registration is now just the registration window set in the suite
-    return [{ source: "/late", destination: "/events", permanent: true }];
+    return [
+      { source: "/late", destination: "/events", permanent: true },
+      // checkout return URLs issued before `/payment?session_id=`
+      {
+        source: "/payment/:id",
+        destination: "/payment?session_id=:id",
+        permanent: false,
+      },
+    ];
   },
 };
 

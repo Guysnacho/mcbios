@@ -31,7 +31,7 @@ Locally, run the suite on port 3001 and use an org whose `base_url` covers `http
 - **Open/closed, tiers, add-ons and prices come from the suite**, not from code: `GET /api/registration/catalog?org_id=` returns what is on sale (the org's own registration tiers and add-ons, with what is left) plus its registration window. Registration is open only between the org's *registration start date* and *conference date* (set in suite Settings), with an active subscription and something on sale.
 - **Checkout:** the suite SDK's `RegistrationForm` (on `/events` and the dashboard) posts to the suite's `/api/stripe/form-checkout` for the form in `NEXT_PUBLIC_REGISTRATION_FORM_ID`; the suite's webhook records the registration. Stripe returns to `/payment?session_id=`.
 - **Registered state:** the dashboard reads the suite's `my_membership` (registered this conference, ever registered, tier and add-ons); no dates are worked out here.
-- **Admin tools:** the registrations list (tier, state, add-ons); members, comps and offline payments, add-on manifests and promo codes are managed in the suite (Members and Promotions pages).
+- **Dashboard:** a member's registration (the SDK's `RegistrationForm`), their past submissions with each version (`EntryHistory`), and the recordings. Running the conference (members, registrations, content, promotions) happens in the suite; admins get a link there.
 - **Auth:** email-first sign-in/up through the suite (`/api/auth`), cross-org accounts are synced on login.
 
 ## Deploy

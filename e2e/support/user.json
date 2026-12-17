@@ -1,0 +1,9 @@
+{
+  "id": "11111111-1111-1111-1111-111111111111",
+  "aud": "authenticated",
+  "role": "authenticated",
+  "email": "ada@example.com",
+  "app_metadata": {},
+  "user_metadata": {},
+  "created_at": "2026-01-01T00:00:00Z"
+}
