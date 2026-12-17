@@ -3,6 +3,7 @@ import {
   SubmitPanel,
   TopicExplorer,
 } from "@/components/SessionsClient";
+import { YourProposal } from "@/components/YourProposal";
 import { CheckCircle2, Layers } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -104,6 +105,10 @@ export default function SessionsPage() {
       </div>
 
       <SubmitPanel />
+
+      <div className="mx-auto max-w-4xl">
+        <YourProposal />
+      </div>
     </div>
   );
 }
