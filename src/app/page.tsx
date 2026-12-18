@@ -89,7 +89,7 @@ export default function Home() {
         <div className="card card-border bg-base-100/80 backdrop-blur-md">
           <div className="card-body space-y-4">
             <h2 className="text-3xl text-center">Key conference dates</h2>
-            <ul className="timeline timeline-vertical lg:timeline-horizontal lg:justify-center">
+            <ul className="timeline timeline-vertical timeline-snap-icon max-md:timeline-compact">
               {KEY_DATES.map((d, i) => (
                 <li key={d.label}>
                   {i > 0 && <hr />}
@@ -146,7 +146,7 @@ export default function Home() {
               We welcome session proposals across 16 suggested topics, from drug
               discovery and precision oncology to single-cell genomics and LLMs
               for drug safety.
-              {/* Proposals are due December 31, 2026. */}
+              {/* Proposals are due January 8, 2027 (extended). */}
             </p>
             <div className="flex flex-wrap gap-2">
               <span className="badge badge-outline">AI in drug discovery</span>

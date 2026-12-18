@@ -9,9 +9,9 @@ export const SESSION_PROPOSAL_URL = "https://forms.gle/VDm53L7xTU91XXRi9";
 /** Full suite page for a form: signed-in members see and can edit their submission here. */
 export const suiteFormUrl = (formId: string) => `${SUITE_URL}/form/${formId}`;
 
-// End of day, Dec 31 2026 (open until January 1, 2027), in the viewer's local time. No time of day has been announced.
-export const PROPOSAL_DEADLINE = "2026-12-31T23:59:59";
-export const PROPOSAL_DEADLINE_LABEL = "December 31, 2026";
+// Extended from Dec 31, 2026. End of day, Jan 8 2027, in the viewer's local time. No time of day has been announced.
+export const PROPOSAL_DEADLINE = "2027-01-08T23:59:59";
+export const PROPOSAL_DEADLINE_LABEL = "January 8, 2027 (extended)";
 
 export const VENUE_NAME = "University of Dallas";
 export const VENUE_LOCATION = "Irving, Texas";
@@ -28,11 +28,14 @@ export const NAV_ITEMS = [
 ];
 
 export const KEY_DATES = [
-  { date: "Dec 31, 2026", label: "Session proposals due", tbd: false },
+  { date: "Now", label: "Abstract submission opens", tbd: false },
   // The date comes from the suite (the org's registration window), never from here
-  { date: "TBD", label: "Registration portal opens", tbd: false, registration: true },
-  { date: "TBD", label: "Abstract submission deadline", tbd: true },
-  { date: "TBD", label: "YSEA application deadline", tbd: true },
+  { date: "Now", label: "Registration opens", tbd: false, registration: true },
+  { date: "Jan 8, 2027", label: "Session proposals due (extended)", tbd: false },
+  { date: "Jan 15, 2027", label: "Early registration deadline", tbd: false },
+  { date: "Jan 30, 2027", label: "YSEA application deadline", tbd: false },
+  { date: "Feb 15, 2027", label: "Abstract submission deadline", tbd: false },
+  { date: "Feb 28, 2027", label: "Late-breaking abstract submission deadline", tbd: false },
   { date: "Mar 17-19, 2027", label: "MCBIOS 2027 conference", tbd: false },
 ];
 

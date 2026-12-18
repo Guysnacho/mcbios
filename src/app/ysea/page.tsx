@@ -9,8 +9,8 @@ export default function Page() {
   return (
     <ComingSoon title="Young Scientist Excellence Awards">
       MCBIOS offers the Young Scientist Excellence Podium and Poster Awards for
-      graduate students and postdoctoral fellows. Eligibility and deadlines will
-      be announced soon.
+      graduate students and postdoctoral fellows. The application deadline is
+      January 30, 2027. Eligibility details will be announced soon.
     </ComingSoon>
   );
 }

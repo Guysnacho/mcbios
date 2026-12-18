@@ -6,7 +6,9 @@ export const metadata: Metadata = { title: "Abstracts" };
 export default function Page() {
   return (
     <ComingSoon title="Abstracts">
-      Abstract submission details for MCBIOS 2027 will be announced soon.
+      Abstract submission for MCBIOS 2027 is open now. The abstract deadline is
+      February 15, 2027, and the late-breaking abstract deadline is February 28,
+      2027.
     </ComingSoon>
   );
 }
