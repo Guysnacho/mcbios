@@ -12,7 +12,6 @@ declare global {
       NEXT_PUBLIC_REGISTRATION_FORM_ID?: string;
       NEXT_PUBLIC_SUITE_URL?: string;
       NEXT_PUBLIC_COOKIE_DOMAIN?: string;
-      NEXT_PUBLIC_ANALYTICS_KEY: string;
     }
   }
 }

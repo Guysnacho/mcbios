@@ -1,11 +1,9 @@
 "use client";
 
-import { PageViewTracker } from "@/components/PageViewTracker";
-import { Events } from "@/lib/constants";
-import { useRegistrationStatus } from "@/lib/registration";
 import { MembershipPlan, MembershipPlans } from "@/components/MembershipPlans";
 import { DnaHelix } from "@/components/svg/DnaHelix";
 import { membershipBenefits } from "@/lib/constants";
+import { useRegistrationStatus } from "@/lib/registration";
 import { useUserStore } from "@/lib/store";
 import useStore from "@/lib/store/useStore";
 import { useAuth } from "@conferencesuite/react";
@@ -43,7 +41,6 @@ export default function Page({
 
   return (
     <>
-      <PageViewTracker event={Events.NAV.MEMBERSHIP} />
       {/* Hero Section */}
       <section className="pt-40 pb-20 bg-slate-50 dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-700">
         <div className="mx-auto w-full md:px-6 lg:px-8 max-w-7xl px-4 sm:px-6 lg:px-8">

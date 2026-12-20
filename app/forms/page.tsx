@@ -1,7 +1,5 @@
 "use client";
 
-import { PageViewTracker } from "@/components/PageViewTracker";
-import { Events } from "@/lib/constants";
 import { DnaHelix } from "@/components/svg/DnaHelix";
 import Head from "next/head";
 import { LuClipboardList, LuFileText, LuLock } from "react-icons/lu";
@@ -9,7 +7,6 @@ import { LuClipboardList, LuFileText, LuLock } from "react-icons/lu";
 export default function Page() {
   return (
     <>
-      <PageViewTracker event={Events.NAV.FORMS} />
       <Head>
         <title>MCBIOS Forms</title>
         <meta content="MCBIOS Forms | MidSouth Computational Biology and Bioinformatics Society" />

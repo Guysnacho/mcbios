@@ -1,8 +1,6 @@
 "use client";
 
-import { PageViewTracker } from "@/components/PageViewTracker";
 import { DnaHelix } from "@/components/svg/DnaHelix";
-import { Events, useAnalytics } from "@/lib";
 import { useOrgId } from "@/lib/useOrgId";
 import {
   AlertTriangle,
@@ -17,7 +15,7 @@ import {
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { use, useEffect } from "react";
+import { use } from "react";
 import { LuCircleCheck, LuPartyPopper } from "react-icons/lu";
 
 export default function Page({
@@ -34,20 +32,9 @@ export default function Page({
   // to the MCBIOS membership dashboard; otherwise we fall back to the home page.
   const suiteOrgId = useOrgId();
   const isMcbiosOrg = !!orgId && orgId === suiteOrgId;
-  const { trackEvent } = useAnalytics();
-
-  useEffect(() => {
-    if (isValid) {
-      trackEvent(Events.AUTH.SIGNUP_RESULT, {
-        success: true,
-        org_id: orgId!,
-      });
-    }
-  });
 
   return (
     <>
-      <PageViewTracker event={Events.NAV.CONFIRM} />
       <Head>
         <title>Signup Confirmation</title>
         <meta content="MCBIOS Membership Confirmation | MidSouth Computational Biology and Bioinformatics Society" />

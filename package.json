@@ -12,7 +12,6 @@
     "generate": "npx supabase gen types --lang=typescript --project-id tlyfzmmbdfkdxsavevdz --schema public > ./lib/supabase/types.ts"
   },
   "dependencies": {
-    "@aptabase/react": "^0.4.0",
     "@ark-ui/react": "^5.40.0",
     "@conferencesuite/core": "^0.5.0",
     "@conferencesuite/react": "^0.5.0",

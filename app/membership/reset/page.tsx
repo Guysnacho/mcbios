@@ -1,11 +1,9 @@
 "use client";
 
 import { toaster } from "@/components/toaster";
-import { Field } from "@ark-ui/react/field";
-import { PageViewTracker } from "@/components/PageViewTracker";
-import { Events, useAnalytics } from "@/lib";
 import { createClient } from "@/lib/supabase/client";
 import { Database } from "@/lib/supabase/types";
+import { Field } from "@ark-ui/react/field";
 import { SupabaseClient } from "@supabase/supabase-js";
 import { Eye, EyeOff } from "lucide-react";
 import Head from "next/head";
@@ -26,7 +24,6 @@ export default function Page({
   const [valid, setValid] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(true);
-  const { trackEvent } = useAnalytics();
 
   async function verifyResetSession(client: SupabaseClient<Database>) {
     const { error } = await client.auth.verifyOtp({
@@ -34,9 +31,6 @@ export default function Page({
       token_hash: params.tokenHash as string,
     });
 
-    trackEvent(Events.AUTH.PASSWORD_RESET_ATTEMPT, {
-      error: error ? error.message : false,
-    });
     if (error) {
       toaster.create({
         type: "error",
@@ -55,9 +49,6 @@ export default function Page({
       password,
     });
 
-    trackEvent(Events.AUTH.PASSWORD_RESET_RESULT, {
-      error: error ? error.message : false,
-    });
     if (error) {
       toaster.create({
         type: "error",
@@ -94,7 +85,6 @@ export default function Page({
 
   return (
     <>
-      <PageViewTracker event={Events.NAV.MEMBERSHIP_RESET} />
       <Head>
         <title>MCBIOS Account Recovery</title>
         <meta content="MCBIOS Membership Recovery | MidSouth Computational Biology and Bioinformatics Society" />

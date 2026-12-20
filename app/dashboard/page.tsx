@@ -2,10 +2,8 @@
 
 import { MemberContent } from "@/components/dashboard/MemberContent";
 import { MySubmissions } from "@/components/dashboard/MySubmissions";
-import { PageViewTracker } from "@/components/PageViewTracker";
 import { UserAvatar } from "@/components/UserAvatar";
 import { authFetcher, getBaseServiceURL } from "@/lib";
-import { Events } from "@/lib/constants";
 import { useUserStore } from "@/lib/store/userStore";
 import useStore from "@/lib/store/useStore";
 import { createClient } from "@/lib/supabase/client";
@@ -33,7 +31,6 @@ export default function Page() {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-8">
-      <PageViewTracker event={Events.NAV.DASHBOARD} />
 
       {error ? (
         <div role="alert" className="py-8 text-center">

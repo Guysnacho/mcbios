@@ -1,7 +1,5 @@
 "use client";
 
-import { Events } from "@/lib";
-import { PageViewTracker } from "@/components/PageViewTracker";
 import AikChoonTan from "@/public/images/leadership/Aik-Choon-Tan.jpg";
 import BernieDaigle from "@/public/images/leadership/Bernie-Daigle.jpg";
 import ChangSu from "@/public/images/leadership/Chang-Su.jpg";
@@ -46,7 +44,6 @@ export default function Page() {
 
   return (
     <div className="bg-white dark:bg-zinc-950">
-      <PageViewTracker event={Events.NAV.LEADERSHIP} />
       {/* Leadership Hero */}
       <section className="pt-40 pb-20 bg-slate-50 dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-700">
         <div className="mx-auto w-full md:px-6 lg:px-8 max-w-7xl px-4 sm:px-6 lg:px-8">

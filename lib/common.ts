@@ -1,23 +1,3 @@
-import { suiteConfig } from "@/suite.config";
-import { useAptabase } from "@aptabase/react";
-
-export const useAnalytics = () => {
-  const { trackEvent: aptabaseTrackEvent } = useAptabase();
-
-  function trackEvent(
-    eventName: string,
-    eventBody?: Record<string, string | number | boolean>,
-  ) {
-    aptabaseTrackEvent(eventName, {
-      ...eventBody,
-      org: suiteConfig.org,
-      url: process.env.NEXT_PUBLIC_APP_URL ?? "",
-    });
-  }
-
-  return { trackEvent };
-};
-
 export const isPresent = (str?: string) => {
   return str !== undefined && str !== "";
 };

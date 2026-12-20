@@ -1,7 +1,5 @@
 "use client";
 
-import { PageViewTracker } from "@/components/PageViewTracker";
-import { Events } from "@/lib/constants";
 import { suiteConfig } from "@/suite.config";
 import { ProposalForm } from "@conferencesuite/ui";
 import { use } from "react";
@@ -15,7 +13,6 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const formId = decodeURIComponent(id);
   return (
     <main className="mx-auto max-w-2xl px-4 pb-16 pt-32">
-      <PageViewTracker event={Events.NAV.FORMS} />
       <ProposalForm
         config={suiteConfig}
         formId={formId}

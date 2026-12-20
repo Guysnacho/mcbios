@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## Project
 
-MCBIOS main conference site: Next.js (App Router, `--webpack`), Tailwind 4 + daisyUI, Ark UI, Supabase (`@supabase/ssr`), Zustand + SWR, Aptabase. Yarn 4 (no npm). Deployed on Netlify. Sibling repos: the Conference Suite (`../conf_suite/suite`) and the Soapbox test-bench (`../conf_suite/soapbox`, same architecture), and the new `../2027` site.
+MCBIOS main conference site: Next.js (App Router, `--webpack`), Tailwind 4 + daisyUI, Ark UI, Supabase (`@supabase/ssr`), Zustand + SWR. Yarn 4 (no npm). Deployed on Netlify. Sibling repos: the Conference Suite (`../conf_suite/suite`) and the Soapbox test-bench (`../conf_suite/soapbox`, same architecture), and the new `../2027` site.
 
 ## Commands
 
@@ -30,7 +30,7 @@ Auth, registration, payment return and public forms render from the Conference S
 
 ## Conventions
 
-Tailwind utilities, dark mode via `dark:` (the `.dark` class from next-themes); give every light background or dark text a `dark:` partner. Brand red `#800000`/`red-800`. The theme and base styles are in `app/suite.css`. `e2e/a11y.spec.ts` runs axe on every page in both themes: add new pages to its list. Page-view analytics via `PageViewTracker` + `Events` in `lib/constants.ts`. Videos/content upload still writes directly via the anon client under RLS.
+Tailwind utilities, dark mode via `dark:` (the `.dark` class from next-themes); give every light background or dark text a `dark:` partner. Brand red `#800000`/`red-800`. The theme and base styles are in `app/suite.css`. `e2e/a11y.spec.ts` runs axe on every page in both themes: add new pages to its list. No analytics on this site (removed 2026-12-20): no trackers, event constants or analytics keys. Videos/content upload still writes directly via the anon client under RLS.
 
 ## Tracking work
 

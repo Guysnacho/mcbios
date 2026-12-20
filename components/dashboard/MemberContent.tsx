@@ -1,4 +1,3 @@
-import { Events, useAnalytics } from "@/lib";
 import type { Recording } from "@/lib/swrFetchers";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -6,15 +5,10 @@ import { useCallback, useState } from "react";
 export const MemberContent = ({ videos }: { videos?: Recording[] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loadedVideos, setLoadedVideos] = useState<Set<number>>(new Set());
-  const { trackEvent } = useAnalytics();
 
   const isCurrentLoaded = loadedVideos.has(currentIndex);
 
   const handleLoadVideo = useCallback(() => {
-    trackEvent(Events.CONTENT.VIDEO_LOAD, {
-      selected: videos![currentIndex].title,
-    });
-
     setLoadedVideos((prev) => new Set(prev).add(currentIndex));
   }, [currentIndex]);
 
@@ -29,7 +23,6 @@ export const MemberContent = ({ videos }: { videos?: Recording[] }) => {
   }, [videos?.length]);
 
   const handleThumbnailClick = useCallback((index: number) => {
-    trackEvent(Events.CONTENT.VIDEO_TILE_CLICK, undefined);
     setCurrentIndex(index);
   }, []);
 

@@ -1,20 +1,20 @@
 "use client";
 
-import { Popover } from "@ark-ui/react/popover";
-import { Dialog } from "@ark-ui/react/dialog";
-import { Menu } from "@ark-ui/react/menu";
-import { Portal } from "@ark-ui/react/portal";
-import { ColorModeButton } from "./ColorModeButton";
-import { UserAvatar } from "./UserAvatar";
-import { ConfYears, Events, useAnalytics } from "@/lib";
+import { ConfYears } from "@/lib";
 import useStore from "@/lib/store/useStore";
 import { useUserStore } from "@/lib/store/userStore";
+import { Dialog } from "@ark-ui/react/dialog";
+import { Menu } from "@ark-ui/react/menu";
+import { Popover } from "@ark-ui/react/popover";
+import { Portal } from "@ark-ui/react/portal";
 import { useAuth } from "@conferencesuite/react";
 import { ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthListener from "./AuthListener";
+import { ColorModeButton } from "./ColorModeButton";
+import { UserAvatar } from "./UserAvatar";
 
 const NAV_ITEMS: Array<NavItem> = [
   {
@@ -59,7 +59,6 @@ export default function Nav() {
   const router = useRouter();
   const path = usePathname();
   const store = useStore(useUserStore, (store) => store);
-  const { trackEvent } = useAnalytics();
 
   const handleLogout = () => {
     auth.signOut().finally(() => {
@@ -124,11 +123,6 @@ export default function Nav() {
                           {navItem.children.map((child) => (
                             <a
                               key={child.label}
-                              onClick={() =>
-                                trackEvent(Events.NAV.CONF_YEAR, {
-                                  to: child.label,
-                                })
-                              }
                               href={child.href}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -310,7 +304,6 @@ const MobileNavItem = ({
 }: MobileNavItemProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const router = useRouter();
-  const { trackEvent } = useAnalytics();
 
   if (children) {
     return (
@@ -333,11 +326,6 @@ const MobileNavItem = ({
             {children.map((child) => (
               <a
                 key={child.label}
-                onClick={() =>
-                  trackEvent(Events.NAV.CONF_YEAR, {
-                    to: child.label,
-                  })
-                }
                 href={child.href}
                 target="_blank"
                 rel="noopener noreferrer"

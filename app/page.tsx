@@ -1,11 +1,10 @@
 "use client";
 
-import { toaster } from "@/components/toaster";
 import { MembershipPlans } from "@/components/MembershipPlans";
 import { DnaHelix } from "@/components/svg/DnaHelix";
+import { toaster } from "@/components/toaster";
+import { membershipBenefits } from "@/lib/constants";
 import { useRegistrationStatus } from "@/lib/registration";
-import { Events, membershipBenefits } from "@/lib/constants";
-import { PageViewTracker } from "@/components/PageViewTracker";
 import {
   ArrowRight,
   CheckCircle,
@@ -51,7 +50,6 @@ export default function Page({
 
   return (
     <div>
-      <PageViewTracker event={Events.NAV.HOME} />
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-white dark:bg-zinc-900">
         {/* Background DNA Helix decorations */}

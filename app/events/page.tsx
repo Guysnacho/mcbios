@@ -1,8 +1,6 @@
-import { Tabs } from "@ark-ui/react/tabs";
 import { ConferenceRegistration } from "@/components/ConferenceRegistration";
-import { PageViewTracker } from "@/components/PageViewTracker";
-import { Events } from "@/lib/constants";
 import CareerDev from "@/public/images/banners/career-development.jpg";
+import { Tabs } from "@ark-ui/react/tabs";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,7 +12,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="mx-auto w-full px-4 md:px-6 lg:px-8 max-w-6xl py-10">
-      <PageViewTracker event={Events.NAV.EVENTS} />
       <div className="flex flex-col gap-10">
         <h2 className="font-semibold text-xl leading-tight text-center">
           Events

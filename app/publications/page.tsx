@@ -1,5 +1,3 @@
-import { PageViewTracker } from "@/components/PageViewTracker";
-import { Events } from "@/lib/constants";
 import { DnaHelix } from "@/components/svg/DnaHelix";
 import { Metadata } from "next";
 import { LuBookOpen, LuFileText, LuTrendingUp } from "react-icons/lu";
@@ -32,7 +30,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div>
-      <PageViewTracker event={Events.NAV.PUBLICATIONS} />
       {/* Hero Section */}
       <section className="pt-40 pb-16 bg-slate-50 dark:bg-zinc-900 relative overflow-hidden">
         <div className="absolute -right-[80px] top-[50%] [transform:translateY(-50%)_rotate(-10deg)] opacity-3 hidden lg:block">

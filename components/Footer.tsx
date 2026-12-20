@@ -1,6 +1,6 @@
 "use client";
 
-import { ConfYears, Events, useAnalytics } from "@/lib";
+import { ConfYears } from "@/lib";
 import NextLink from "next/link";
 
 const footerLinks = {
@@ -74,16 +74,9 @@ const socialLinks = [
 interface FooterLinkGroupProps {
   title: string;
   links: { label: string; href: string; external?: boolean }[];
-  analyticsEnabled?: boolean;
 }
 
-const FooterLinkGroup = ({
-  title,
-  links,
-  analyticsEnabled,
-}: FooterLinkGroupProps) => {
-  const { trackEvent } = useAnalytics();
-
+const FooterLinkGroup = ({ title, links }: FooterLinkGroupProps) => {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -93,13 +86,6 @@ const FooterLinkGroup = ({
         {links.map((link) => (
           <span
             key={link.label}
-            onClick={() => {
-              if (analyticsEnabled) {
-                trackEvent(Events.NAV.CONF_YEAR, {
-                  to: link.label,
-                });
-              }
-            }}
             className="text-sm text-zinc-600 underline-offset-2 hover:text-red-800 hover:underline dark:text-zinc-400 dark:hover:text-red-400"
           >
             {link.external ? (
@@ -165,7 +151,7 @@ export const Footer = () => {
             <FooterLinkGroup {...footerLinks.society} />
           </div>
           <div>
-            <FooterLinkGroup {...footerLinks.conferences} analyticsEnabled />
+            <FooterLinkGroup {...footerLinks.conferences} />
           </div>
           <div>
             <FooterLinkGroup {...footerLinks.resources} />
