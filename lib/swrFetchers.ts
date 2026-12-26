@@ -1,4 +1,4 @@
-import { getMembership } from "@conferencesuite/core/registration/member";
+import { getMembership } from "@conferencesuite/core";
 import { SupabaseClient } from "@supabase/supabase-js";
 import { getBaseServiceURL } from "./common";
 import { getOrgId } from "./org";
