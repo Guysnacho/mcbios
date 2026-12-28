@@ -163,6 +163,14 @@ export default function Page({
                 Your membership is now active. Check your email for next steps!
               </p>
             </div>
+            <div
+              role="alert"
+              className="mt-4 p-4 rounded-2xl border border-amber-300 bg-amber-50 text-sm text-center text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100"
+            >
+              <p>
+                Our emails come from conferencesuite.net. If you don&apos;t see one, check your spam and junk folders.
+              </p>
+            </div>
           </div>
         </section>
       )}
