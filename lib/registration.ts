@@ -1,5 +1,4 @@
-import { getCatalog } from "@conferencesuite/core/registration/api";
-import { resolveOrg } from "@conferencesuite/core/org";
+import { getCatalog, resolveOrg } from "@conferencesuite/core";
 import { useRegistrationState } from "@conferencesuite/react";
 import useSWR from "swr";
 import { suiteConfig } from "@/suite.config";
